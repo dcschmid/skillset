@@ -34,9 +34,23 @@ check("1 de-openers", {"de-filler-opener"} <= r)
 # 2 EN fillers
 check("2 en-fillers", "en-filler-opener" in rules("It's important to note: at its core, "
       "let's dive into the ever-evolving landscape.", "en"))
-# 3 artificial contrasts
-check("3 contrast-de", "contrast" in rules("Es geht nicht um Geschwindigkeit, sondern um Ruhe.", "de"))
-check("3 contrast-en", "contrast" in rules("It's not just a tool. It is a movement.", "en"))
+# 3 rhetorical density and exact punctuation evidence
+check("3 isolated contrast-de", "contrast" not in rules(
+    "Es geht nicht um Geschwindigkeit, sondern um Ruhe. Allerdings fiel sie schwer.", "de"))
+check("3 isolated contrast-en", "contrast" not in rules("It's not just a tool. It is a movement.", "en"))
+check("3 repeated contrast-de", "contrast" in rules(
+    "Es geht nicht um Geschwindigkeit, sondern um Ruhe. Es geht nicht um Beifall, sondern um Schlaf.", "de"))
+check("3 repeated contrast-en", "contrast" in rules("It's not just a tool. It is a movement. "
+    "It was not a slogan. It was a promise.", "en"))
+check("3 natural transition", "transition" not in rules("Das Fenster war offen. Jedoch zog es kaum.", "de"))
+check("3 broken join DE", "damaged-join" in rules("Es war still., aber das Licht brannte.", "de"))
+check("3 broken join EN", "damaged-join" in rules("It wasn't even ten yet., but it was warm.", "en"))
+check("3 code fence immunity", "damaged-join" not in rules(
+    "```text\nIt wasn't even ten yet., but it was warm.\n```", "en"))
+check("3 abbreviations keep their stops", "damaged-join" not in rules(
+    "Bring tools, cable, etc., but leave the big boxes at home.", "en"))
+check("3 curly marks are not German markers", detect_lang(
+    "“It was cold,” she said, and she shut the door. “It is later than I thought.”") == "en")
 # 4 promo vocab
 check("4 promo-de", "de-promo" in rules("Eine revolutionäre, bahnbrechende Lösung.", "de"))
 check("4 promo-en", "en-promo" in rules("A groundbreaking world-class platform.", "en"))

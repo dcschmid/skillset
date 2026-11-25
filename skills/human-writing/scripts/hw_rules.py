@@ -14,13 +14,15 @@ formatting-overuse, overexplaining, emotional-overstatement, repetition.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 
-from hw_text import PROTECT_RE, detect_lang, paragraphs, repeated_phrases, rhythm, sentences
+from hw_text import PROTECT_RE, damaged_joins, detect_lang, paragraphs, repeated_phrases, rhythm, sentences
 
 # id -> (category, default severity, why)
 # severity: high = near-always fix; med = context dependent; low = density-only.
 RULES: dict[str, tuple[str, str, str]] = {
+    "damaged-join": ("punctuation", "high", "A full stop interrupts the comma and conjunction."),
     "de-filler-opener": ("signposting", "low", "Filler opener: ceremony, no information."),
     "en-filler-opener": ("signposting", "low", "Filler opener: announces the sentence instead of saying it."),
     "de-promo": ("promotional-inflation", "med", "Marketing inflation without a checkable claim."),
@@ -114,7 +116,7 @@ _EN = {
 _CONTRAST = {
     "de": [r"nicht (?:nur|um \w+ zu) .{0,60},? sondern", r"es geht nicht um .{0,50},? sondern um",
            r"\w+ ist nicht \w+[,.]?\s+es ist \w+"],
-    "en": [r"not (?:just|about|only) .{0,60}, (?:but|it) ",
+    "en": [r"not (?:just|about|only) [^.!?\n]{0,60}, (?:but|it) ",
            r"\bit\s*['\u2019]?\s*(?:is|was|s)?\s*(?:not|never)\b[^.]{0,40}\.\s*it\s+(?:is|was|['\u2019]s)?\s?\w+",
            r"\w+ rather than \w+"],
 }
@@ -176,22 +178,38 @@ def scan(text: str, lang: str | None = None, max_findings: int = 400) -> list[Fi
         line, col = _locate(abspos, offs)
         out.append(Finding(rid, line, col, " ".join(matched.split())[:120], RULES[rid][2], fix))
 
-    for p in paragraphs(text):
-        ppos = text.find(p)
-        clean = PROTECT_RE.sub(" ", p)  # code/links stay out of prose matching
+    clean_text = PROTECT_RE.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), text)
+    for match in damaged_joins(clean_text):
+        emit("damaged-join", match[0], match.start(), "Keep the comma and remove the extra full stop.")
+    contrasts, transitions = [], []
+    end = 0
+    for clean in paragraphs(clean_text):
+        ppos = clean_text.find(clean, end)
+        end = ppos + len(clean)
+        p = text[ppos:end]
         for bucket, pats in lex.items():
             rid = _RULEID[bucket][0 if lang == "de" else 1]
             for pat in pats:
                 for m in re.finditer(pat, clean, re.I):
-                    emit(rid, m.group(0), ppos + m.start())
+                    if bucket == "transition":
+                        transitions.append((m[0], ppos + m.start()))
+                    else:
+                        emit(rid, m[0], ppos + m.start())
         for pat in _CONTRAST[lang]:
-            for m in re.finditer(pat, clean, re.I | re.S):
-                emit("contrast", m.group(0), ppos + m.start())
+            contrasts.extend((m[0], ppos + m.start()) for m in re.finditer(pat, clean, re.I))
         dashes = sum(clean.count(c) for c in ("—", "–"))
         if dashes >= 3:
             emit("formatting", f"{dashes}× dash", ppos, "One dash is fine; a dash every sentence is a habit.")
         if p.count("**") >= 4:
             emit("formatting", "bold ×" + str(p.count("**") // 2), ppos, "Bold every other word and none stand out.")
+
+    if len({position for _, position in contrasts}) >= 2:
+        for value, position in contrasts:
+            emit("contrast", value, position)
+    transition_counts = Counter(word.casefold().rstrip(",") for word, _ in transitions)
+    for value, position in transitions:
+        if len(transitions) >= 4 or transition_counts[value.casefold().rstrip(",")] >= 2:
+            emit("transition", value, position)
 
     if len(sentences(text)) >= 5:
         r = rhythm(text)

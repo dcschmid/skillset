@@ -15,7 +15,7 @@ description: >
 license: MIT
 metadata:
     author: danielschmid
-    version: "1.2.0"
+    version: "1.3.0"
 compatibility: Python 3.10+, stdlib only. Network only for public URL audits;
     all text analysis works offline. Fixtures mode for offline crawl tests.
 ---
@@ -92,7 +92,19 @@ patch JSON; `apply` validates protected spans and applies — dry-run unless
 activation, limitations and honest capability notes (Python never rewrites
 prose productively).
 
+## Language review
+
+Check grammar, tense, syntax, punctuation and idiom in the original language.
+Quote the exact affected passage and distinguish an error from an optional
+change. Look for literal translations, accidental repetition, damaged joins
+and empty framing. Inspect repeated contrast frames in context. Preserve
+isolated, purposeful contrasts, dialogue fragments and intentional repetition.
+
 ## Long-form fiction (Mode G)
+
+When available, use `story-writing` for story planning and canonical review,
+and `article-writing` for article structure, sources and fact checking. Keep
+the following workflow for existing fiction integrations.
 
 Use a versioned plan and evidence-backed continuity ledger. Review scenes,
 chapters and the manuscript for continuity, voice, pacing and repetition.

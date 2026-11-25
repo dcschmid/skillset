@@ -35,6 +35,7 @@ DOMAIN_SKILLS = {
     "refactoring": ["ultimate-code-quality-refactoring"],
     "design": ["design-authenticity"], "ui": ["design-authenticity"],
     "writing": ["human-writing"], "prose": ["human-writing"],
+    "fiction": ["story-writing"], "article": ["article-writing"],
 }
 DOMAIN_TOKENS = {
     "accessibility": ("accessib", "wcag", "barrier", "screenreader",
@@ -108,11 +109,27 @@ class RoutingPlan:
         }
 
 
+FICTION_TASK = re.compile(r"\b(?:story bible|story[ -]?bibel|kapitelplan\w*|chapter outline|"
+    r"(?:write|draft|continue|revise|plan|audit|check|schreib\w*|plan\w*|prüf\w*)\b[^.!?]{0,55}"
+    r"\b(?:novel|fiction|novelle|roman|geschichte|story|chapter|kapitel))\b", re.I)
+ARTICLE_TASK = re.compile(r"\b(?:write|draft|revise|plan|audit|fact.check|schreib\w*|überarbeit\w*|"
+    r"verfass\w*|prüf\w*)\b[^.!?]{0,55}\b(?:artikel|article|devlog|blog post|blogbeitrag)\b", re.I)
+NARRATIVE_CHECK = re.compile(r"\b(?:kontinuität|continuity)\b", re.I)
+
+
 def detect(task: str) -> tuple[list[str], list[str]]:
     low = task.lower()
     tech = sorted({t for t in TECH_SKILL_MAP if t in low and TECH_SKILL_MAP[t]})
     domains = sorted({d for d, toks in DOMAIN_TOKENS.items()
                       if any(t in low for t in toks)})
+    if ARTICLE_TASK.search(task):
+        domains.extend(("article", "writing"))
+    elif FICTION_TASK.search(task):
+        domains.append("fiction")
+        if NARRATIVE_CHECK.search(task):
+            domains = [domain for domain in domains if domain != "writing"]
+        else:
+            domains.append("writing")
     if any(t in low for t in GAME_DOMAIN):
         domains.append("game")
     if any(t in low for t in WEB_DOMAIN):

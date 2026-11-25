@@ -1,0 +1,22 @@
+---
+name: article-writing
+description: Plan, research, write, fact-check, and revise German and English articles, tutorials, interviews, editorials, devlogs, and technical or researched long-form pieces. Use for evidence-based editorial review and Markdown or MDX publishing.
+license: MIT
+metadata:
+  author: danielschmid
+  version: "1.0.0"
+---
+
+# Article Writing
+
+Use the intended audience, purpose and publication format to guide the work. Where available, use `human-writing` for language, voice and fidelity. Source passages and author-supplied experience bound what the draft can assert.
+
+| Task | References |
+| --- | --- |
+| Plan and draft | [Article planning](references/article-planning.md), [Article structure](references/article-structure.md) |
+| Prepare or use research | [Research integrity](references/research-integrity.md) |
+| Verify factual or technical claims | [Fact checking](references/fact-checking.md) |
+| Review and revise | [Editorial quality](references/editorial-quality.md), [Article revision](references/article-revision.md) |
+| Prepare publication | [Publishing](references/publishing.md) |
+
+Use an available research tool or the supplied dossier. If material evidence is missing, request focused research, omit the claim or label the gap in the article. Link a claim to a source passage that supports its scope and strength. Keep personal experience confined to what the author supplied.

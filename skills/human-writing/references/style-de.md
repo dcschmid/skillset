@@ -25,6 +25,11 @@ Formulierung Information? Behalten.
 
 - Deutsches Satzgefüge ist erlaubt und oft richtig: Verbletztzung, Rahmen,
   angemessene Nebensatzketzen. Nicht englische Kurz-satz-Häufung erzwingen.
+- Prüfe Kasus und Kongruenz nach Präpositionen, die Stellung des finiten
+  Verbs sowie die Abfolge der Zeiten. Ein beabsichtigter Tempuswechsel
+  kann die Zeitebene markieren. Vergleiche die Nachbarsätze.
+- Unterscheide einen unbeabsichtigten Satzbruch wie „Es war still., aber
+  …“ von einer Ellipse, einem Dialogabbruch oder einer Abkürzung.
 - Länge: Leitfaden 15–30 Wörter; über 40 nur wenn Struktur stimmt.
 - Idiomatik schlägt wörtliche Übersetzung: „wir liefern" statt „wir
   deployen" wo möglich; Fachwörter bleiben wo sie Fachwörter sind.

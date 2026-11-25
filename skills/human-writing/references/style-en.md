@@ -36,3 +36,10 @@ laptop", never "blazing fast").
 1. Is there a checkable claim here (number, name, mechanism, source)?
 2. Would a careful writer say it shorter to this reader?
 3. Does this paragraph repeat the previous one in other words?
+
+## Grammar in context
+
+Check subject–verb agreement, article choice, tense sequence and idiomatic
+prepositions in the surrounding passage. Keep a deliberate viewpoint or tense
+shift, rhetorical contrast and credible speech fragments. Flag damaged joins,
+such as a stray period immediately before a comma and conjunction.

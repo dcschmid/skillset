@@ -205,6 +205,8 @@ to your target project still need that project's own verification.
 | [design-system-ui](#design-system-ui) | Keep tokens, themes, and components consistent | private |
 | [figma-source-of-truth](#figma-source-of-truth) | Preserve Figma requirements in implementation | working |
 | [human-writing](#human-writing) | Write clear, natural prose | both |
+| [story-writing](skills/story-writing/README.md) | Plan, draft and review fiction and novels | both |
+| [article-writing](skills/article-writing/README.md) | Plan, fact-check and publish editorial articles | both |
 | [skill-orchestrator](#skill-orchestrator) | Inspect the collection and route tasks | both |
 
 ### `lowpoly-reference-to-blender`

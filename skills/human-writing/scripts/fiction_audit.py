@@ -9,6 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from hw_rules import scan
+from hw_text import PROTECT_RE, damaged_joins
 
 TOKEN = re.compile(r"[^\W_]+(?:[’'-][^\W_]+)*", re.UNICODE)
 DIMENSIONS = ("grammar", "punctuation", "naturalness", "pacing", "dialogue", "character", "continuity",
@@ -122,7 +123,6 @@ def validate_findings(findings, chapters):
 # Local indicators require an exact span. A model's severity is a claim until checked.
 CENTRAL = frozenset(("continuity", "character", "plot", "scene"))
 SENTENCE = re.compile(r"[^\s].*?(?:[.!?]+(?=\s|$)|(?=\n|$))")
-SEAM = re.compile(r"(?<![.])\.,(?=\s+(?:but|and|or|yet|aber|doch|und|oder|sondern)\b)", re.I)
 PROTECTED = re.compile(r'“[^”\n]+”|„[^“\n]+“|"[^"\n]+"|`[^`]+`|\[[^\]]+\]\([^)]*\)|\b\d+(?:[.,:]\d+)*\b')
 HOURS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
@@ -235,7 +235,7 @@ def local_quality(text, motifs=()):
     """Return evidence and minimal patches for mechanically provable repairs."""
     motifs = [normalized(motif) for motif in motifs]
     findings, edits = [], []
-    protected_spans = [m.span() for m in PROTECTED.finditer(text)]
+    protected_spans = [m.span() for pattern in (PROTECTED, PROTECT_RE) for m in pattern.finditer(text)]
     def editable(start, end, before):
         return not protected(before, motifs) and not any(start < b and end > a for a, b in protected_spans)
     def record(start, end, category, issue, correction, *, automatic=False, related=""):
@@ -247,7 +247,7 @@ def local_quality(text, motifs=()):
                          "status": "confirmed", "related_quote": related})
         if automatic:
             edits.append({"before": quote, "after": correction, "start": start})
-    for match in SEAM.finditer(text):
+    for match in damaged_joins(text):
         if editable(*match.span(), match[0]):
             record(*match.span(), "punctuation", "A full stop interrupts the comma and its conjunction.", ",", automatic=True)
     # A repeated tail introduced by a coordinating clause can be removed without deleting the distinct sentence lead.
@@ -263,7 +263,7 @@ def local_quality(text, motifs=()):
                     shared += 1
                 start, end = (line.start() + earlier.start() + n for n in tail.span())
                 # Require an identical long terminal clause and a nearby damaged seam as evidence of an accidental join.
-                if (shared >= 8 and len(old) - shared <= 6 and SEAM.search(later[0])
+                if (shared >= 8 and len(old) - shared <= 6 and any(damaged_joins(later[0]))
                         and editable(start, end, tail[0]) and not protected(later[0], motifs)):
                     record(start, end, "repetition", "An adjacent sentence repeats the same clause while keeping a distinct lead.",
                            "", automatic=True, related=later[0])
@@ -319,6 +319,8 @@ def audit(chapters, lang, motifs=()):
         local, _ = local_quality(text, motifs)
         findings.extend({**item, "chapter": identifier} for item in local)
         for finding in scan(text, lang):
+            if finding.rule == "damaged-join":
+                continue  # local_quality already reports exact punctuation spans
             span = evidence(text, finding.excerpt)
             if span and not protected(span["quote"], protected_words):
                 findings.append({**span, "chapter": identifier, "category": "naturalness", "rule": finding.rule,

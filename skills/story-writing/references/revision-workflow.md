@@ -1,0 +1,3 @@
+# Revision workflow
+
+Keep the draft and its canon and plan versions. Record each finding with the exact passage, category, reason, severity and a proposed correction. Confirm blockers independently against the same inputs. Change only the affected span when the established canon permits one interpretation. Review each candidate against the prior version and verify both adjoining passages. Reject a candidate that introduces a new conflict or damages a protected fact. Keep the strongest verified version after at most two automatic passes. Raise unresolved confirmed blockers and record discretionary observations for the editor.

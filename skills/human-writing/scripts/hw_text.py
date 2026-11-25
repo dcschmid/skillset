@@ -30,12 +30,23 @@ _LINKTEXT_RE = re.compile(r"^\[([^\]]+)\]\(", re.S)
 
 _ABBREV = {
     "z", "b", "etc", "i.e", "e.g", "cf", "vs", "u.s.w", "usw", "usf", "d.h",
-    "ca", "ff", "h.c", "Inc", "Jr", "Sr", "Dr", "Prof", "Mr", "Mrs", "Ms",
+    "ca", "ff", "h.c", "Inc", "Jr", "Sr", "Dr", "Prof", "Mr", "Mrs", "Ms", "bzw",
 }
+_ABBREVIATIONS = frozenset(value.casefold() for value in _ABBREV)
 _NUM_CTX = re.compile(r"\d[.,]\d|\d\s*$|^[.,]\d")
 
 _SENT_SPLIT = re.compile(r"(?<=[.!?。！？])\s+(?=[\"'“„»\(\[]?[A-ZÄÖÜÄÖÜß0-9„“])")
 _PARA_SPLIT = re.compile(r"\n\s*\n")
+DAMAGED_JOIN = re.compile(r"(?<![.])\.,(?=\s+(?:but|and|or|yet|aber|doch|und|oder|sondern)\b)", re.I)
+
+
+def damaged_joins(text: str):
+    """Yield exact punctuation spans, preserving ellipses and common abbreviations."""
+    for match in DAMAGED_JOIN.finditer(text):
+        lead = re.search(r"(\b[\w.]+)$", text[max(0, match.start() - 22):match.start()])
+        if lead and (len(lead[1]) == 1 or lead[1].casefold() in _ABBREVIATIONS):
+            continue
+        yield match
 
 
 def strip_code(text: str) -> str:
@@ -105,19 +116,21 @@ def words(text: str) -> list[str]:
 # ---------------------------------------------------------------- language
 _DE_MARKERS = re.compile(
     r"\b(der|die|das|und|ist|sind|nicht|ein|eine|mit|auf|für|von|den|dem|des|"
-    r"wird|werden|kann| muss|auch|wie|aber|wenn|dann|hier|diese|r|um|zu|zur|"
-    r"bei|aus|nach|über|unter|sehr|mehr|schon|noch|nur|oder|weil|dass|man)\b"
+    r"wird|werden|kann|muss|auch|wie|aber|wenn|dann|hier|diese|um|zu|zur|"
+    r"bei|aus|nach|über|unter|sehr|mehr|schon|noch|nur|oder|weil|dass|man)\b", re.I
 )
 _EN_MARKERS = re.compile(
     r"\b(the|and|is|are|of|to|that|this|with|for|you|your|it|its|from|have|"
     r"has|was|were|can|will|not|but|what|when|which|their|there)\b", re.I
 )
-_DE_HARD = re.compile(r"[äöüßÄÖÜ„“«»]|\bum\s+\w+\s+zu\b")
+_DE_HARD = re.compile(r"[äöüßÄÖÜ]|\bum\s+\w+\s+zu\b")
 
 
 def detect_lang(text: str) -> str:
     """'de' | 'en' | 'mixed' | 'unknown'. Markers only — honest heuristics."""
-    de = len(_DE_MARKERS.findall(text)) + len(_DE_HARD.findall(text)) * 3
+    text = PROTECT_RE.sub(" ", text)
+    de_markers = len(_DE_MARKERS.findall(text))
+    de = de_markers + min(de_markers, len(_DE_HARD.findall(text))) * 2
     en = len(_EN_MARKERS.findall(text))
     if de == 0 and en == 0:
         return "unknown"
