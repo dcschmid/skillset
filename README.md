@@ -1496,6 +1496,7 @@ Run from the repository root:
 
 ```bash
 python3 skills/human-writing/tests/test_lint_text.py
+python3 skills/human-writing/tests/test_fiction_audit.py
 ```
 
 ### `skill-orchestrator`

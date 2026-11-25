@@ -77,3 +77,19 @@ existing paths. Set up required programs before running the commands.
 python3 scripts/lint_text.py /path/to/README.md --lang de
 python3 scripts/project_audit.py audit /path/to/project
 ```
+
+## Long-form fiction in 1.2.0
+
+Use Mode G with a plan and the established facts for the story. The optional
+`fiction_audit.py` command reports repeated passages with chapter and character
+offsets. Pass `--motif` for deliberate repetitions. A semantic review assesses
+continuity, pacing, character knowledge and literary quality with exact quotations.
+Version 1.2.0 adds checks for damaged sentence joins, nearby repetitions,
+localized repairs, rough time intervals, and evidence quality. Each finding
+records a verification method and status. The article, website and project
+audit commands keep their existing interfaces.
+
+```bash
+python3 scripts/fiction_audit.py chapter-01.md chapter-02.md --lang en
+python3 tests/test_fiction_audit.py
+```

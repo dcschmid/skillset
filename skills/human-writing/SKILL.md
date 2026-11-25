@@ -15,7 +15,7 @@ description: >
 license: MIT
 metadata:
     author: danielschmid
-    version: "1.0.0"
+    version: "1.2.0"
 compatibility: Python 3.10+, stdlib only. Network only for public URL audits;
     all text analysis works offline. Fixtures mode for offline crawl tests.
 ---
@@ -41,6 +41,7 @@ activate for pure code edits, config, or commit messages with no prose intent.
 | Report problems, no edit | C Audit | `references/patterns-core.md` + linter |
 | Audit a live site | D Website Audit | `scripts/website_audit.py`, `references/website-audit.md` |
 | Rewrite site content | E Website Rewrite | D then `references/website-rewrite.md` |
+| Plan, audit or revise connected fiction | G Long-form fiction | `references/long-form-fiction.md` + `scripts/fiction_audit.py` |
 | Learn a user's voice | F Voice Calibration | `references/voice-calibration.md` |
 
 Before any write: internally settle genre, audience, language, intent. Load
@@ -90,6 +91,22 @@ patch JSON; `apply` validates protected spans and applies — dry-run unless
 `--write`. See `references/agent-integration.md` for Claude Code / Codex
 activation, limitations and honest capability notes (Python never rewrites
 prose productively).
+
+## Long-form fiction (Mode G)
+
+Use a versioned plan and evidence-backed continuity ledger. Review scenes,
+chapters and the manuscript for continuity, voice, pacing and repetition.
+Use the exact-quotation evidence contract in `references/long-form-fiction.md`.
+The offline CLI adds evidence for repeated wording and style candidates.
+Require exact excerpts, an actionable correction and a reason before acting
+on findings. Verify central conflicts independently and treat approximate
+clock expressions as ranges. Check the sentence boundaries around a patch
+and reject any candidate that introduces a new duplicate or breaks fidelity.
+Narrative judgment requires the supplied plan and a semantic review.
+
+```bash
+python3 scripts/fiction_audit.py chapter-01.md chapter-02.md --lang en
+```
 
 ## Reading list (load per task, not per session)
 
