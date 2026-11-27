@@ -94,8 +94,8 @@ export async function runKeyboard(o: KbOpts): Promise<number> {
     summary: { routes: 1, scenariosRun: 1, violationsAa: findings.length, violationsAaa: 0, needsManualReview: 3, passes: 0 },
     findings,
     manual: [
-      { sc: '2.4.3', scName: 'Focus Order (logical?)', level: 'AA', status: 'NEEDS MANUAL REVIEW', how: 'compare observed tab sequence against visual order' },
-      { sc: '2.1.2', scName: 'No Keyboard Trap', level: 'AA', status: 'NEEDS MANUAL REVIEW', how: 'heuristic only; confirm widgets release focus' },
+      { sc: '2.4.3', scName: 'Focus Order (logical?)', level: 'A', status: 'NEEDS MANUAL REVIEW', how: 'compare observed tab sequence against visual order' },
+      { sc: '2.1.2', scName: 'No Keyboard Trap', level: 'A', status: 'NEEDS MANUAL REVIEW', how: 'heuristic only; confirm widgets release focus' },
       { sc: '2.4.11', scName: 'Focus Not Obscured (Minimum)', level: 'AA', status: 'NEEDS MANUAL REVIEW', how: 'sticky headers/overlays may cover focus mid-scroll' },
     ],
     routes: [], gate: findings.length ? 'FAIL' : 'PASS',

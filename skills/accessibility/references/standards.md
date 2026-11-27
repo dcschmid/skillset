@@ -12,7 +12,8 @@ Probe date: 2026-11-14. Re-probe before any rules change (see audit-methodology.
 | ARIA APG | W3C guide, continuously updated | pattern recipes (informative) |
 | WCAG-EM 2.0 | W3C Group Note, 2026-07-23 (`NOTE-wcag-em-2-20260723`) | audit methodology (not normative SC) |
 | WCAG 3.0 | Working Draft 2026-09-10 (`WD-wcag-3.0-20260910`) | observation only — NEVER as WCAG 2.2 requirement |
-| EN 301 549 V3.2.1 (2021-03) | ETSI harmonised standard | legal mapping for EU procurement (see legal-context.md) |
+| EN 301 549 V4.1.1 (2026-09) | ETSI/CEN/CENELEC, published 2026-09-02; normative reference WCAG 2.2 | current edition; clauses 9 (web), 10 (documents), 11 (software) aligned to WCAG 2.2; Annex ZA/ZB map the EU directives |
+| EN 301 549 V3.2.1 (2021-03) | previous edition, references WCAG 2.1 | still relevant where V3.2.1 is the cited or contracted version (see legal-context.md) |
 | BITV 2.0 | in force (DE); cites EN 301 549 | DE public-sector mandate |
 | BFSG/EAA | DE implementation of EAA, applies from 2025-06-28 | product/service mandates, partial web overlap |
 
@@ -20,18 +21,21 @@ Probe date: 2026-11-14. Re-probe before any rules change (see audit-methodology.
 
 1. WCAG 2.2 A/AA are the only mandatory development target. AAA is a
    quality tier reported separately and NEVER allowed to mask an AA failure.
-2. Published vs harmonised: EN 301 549 3.2.1 references WCAG 2.1 AA; WCAG 2.2
-   adds 9 SC that EN 301 549 has not yet folded in. Meeting WCAG 2.2 AA ⊃
-   EN 301 549 web clauses (5.1–5.6 ≈ WCAG 2.1 AA), but the reverse is NOT true.
-   A "EN 301 549 pass" ≠ "WCAG 2.2 AA pass". Report both separately when the
+2. Edition matters: EN 301 549 V4.1.1 (2026-09) aligns clauses 9 (web), 10
+   (documents) and 11 (software) with WCAG 2.2; V3.2.1 references WCAG 2.1 and lacks
+   the 6 A/AA criteria WCAG 2.2 added. Meeting WCAG 2.2 AA covers the V3.2.1 web
+   clauses, but a "V3.2.1 pass" is not a "WCAG 2.2 AA pass". Name the edition in
+   every EN 301 549 statement. Report both separately when the
    legal context is procurement.
 3. WCAG 3 WD items (outcomes, methods, scores) must never appear as
    requirements. Cite as "WCAG 3 draft (2026-09-10)" if mentioned.
 4. Automated PASS ≠ conformance. No automated tool run, including this repo's
    `tooling/a11y-audit`, licenses a "WCAG conformant" statement without the
    manual slice (audit-methodology.md).
-5. axe-core 4.14.1 tags rules `wcag22aa`; it ships the 5 new WCAG 2.2 SC rules
-   (target-size = 2.5.8) and keeps AAA rules default-off — the tool enables
+5. axe-core 4.14.1 has exactly one rule tagged `wcag22aa`: `target-size` (2.5.8). The
+   other new WCAG 2.2 A/AA criteria (2.4.11, 2.5.7, 3.2.6, 3.3.7, 3.3.8) have no
+   automated rule and must be checked by hand; the tool lists them as manual items.
+   axe keeps AAA rules default-off — the tool enables
    them per level (tooling/a11y-audit/src/audit.ts).
 
 ## Version pin of the tool's rule engine

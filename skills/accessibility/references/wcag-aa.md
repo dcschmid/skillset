@@ -53,7 +53,10 @@ Full text: https://www.w3.org/TR/WCAG22/; rationale: Understanding docs.
 
 ## Robust
 
-- **4.1.1 Parsing (A)**: unique ids, complete tags (axe: duplicate-id*).
+- **4.1.1 Parsing**: obsolete in WCAG 2.2 (removed; listed only for 2.0/2.1, so still in
+  EN 301 549 V3.2.1). axe 4.14 marks `duplicate-id`/`duplicate-id-active` as deprecated
+  (`wcag2a-obsolete`). Duplicate ids that break ARIA references fail 4.1.2
+  (`duplicate-id-aria`).
 - **4.1.2 Name Role Value (A)**: controls expose name/role/state via native semantics first.
 - **4.1.3 Status Messages (AA)**: `role=status`/`aria-live` for async feedback.
 

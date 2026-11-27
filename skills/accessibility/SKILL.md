@@ -20,8 +20,9 @@ description: >
 
 Baselines (re-probe before rule changes; see `references/standards.md`):
 **WCAG 2.2** (Rec. 2024-12-12) A+AA binding, AAA advisory tier · **ARIA APG**
-current · **WCAG-EM 2.0** (Group Note 2026-07-23) for audits · **EN 301 549
-v3.2.1** for EU/BFSG/BITV mapping · axe-core 4.14.1 · WCAG 3.0 = Working
+current · **WCAG-EM 2.0** (Group Note 2026-07-23) for audits · **EN 301 549** for EU/BFSG/BITV mapping (V4.1.1 of 2026-09 is aligned to WCAG 2.2; V3.2.1
+of 2021 to WCAG 2.1; which one gives presumption of conformity depends on the EU
+Official Journal citation, see `references/legal-context.md`) · axe-core 4.14.1 · WCAG 3.0 = Working
 Draft, observation only, NEVER a requirement source.
 
 ## Scope

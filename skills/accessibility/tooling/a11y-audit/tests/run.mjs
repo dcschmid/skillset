@@ -67,6 +67,24 @@ try {
   ok('compare UNCHANGED on identical', cmp.includes('UNCHANGED'));
 } catch { ok('compare UNCHANGED on identical', false); }
 
+// 6b. levels come from axe tags / the official WCAG table, never a silent 'AA' default
+try {
+  const probe = execFileSync('node', ['--experimental-strip-types', '--no-warnings', '-e', `
+    import('./src/catalog.ts').then((c) => console.log(JSON.stringify([
+      c.levelOf('not-in-catalog', ['wcag2a', 'wcag412']), c.scName('not-in-catalog', ['wcag2a', 'wcag412']),
+      c.levelOf('valid-lang', ['wcag2aa', 'wcag312']), c.levelOf('region', ['best-practice']),
+      c.wcagLevel('3.3.8'), c.wcagLevel('4.1.1')])));`], { cwd: root, timeout: 30000 }).toString().trim();
+  ok('levels derived from axe tags', probe === JSON.stringify(['A', '4.1.2', 'AA', 'BP', 'AA', 'BP']), probe);
+} catch (e) { ok('levels derived from axe tags', false, String(e).slice(0, 200)); }
+try {
+  const rep = r1;   // the broken-fixture audit from step 1
+  const ahf = (rep.findings || []).filter((f) => f.ruleId === 'aria-hidden-focus');
+  ok('uncatalogued A rule reported as A', ahf.length > 0 && ahf.every((f) => f.level === 'A'), JSON.stringify(ahf.map((f) => f.level)));
+  const manual = Object.fromEntries((rep.manual || []).map((m) => [m.sc, m.level]));
+  ok('manual list has WCAG 2.2 criteria with official levels',
+    manual['2.4.11'] === 'AA' && manual['3.3.8'] === 'AA' && manual['3.2.6'] === 'A' && manual['1.2.1'] === 'A', JSON.stringify(manual));
+} catch (e) { ok('report level checks', false, String(e).slice(0, 200)); }
+
 // 7. SR verdict artifact (environment-declared, never fabricated)
 const sr = join(root, 'out', 'sr-verdict.txt');
 ok('SR verdict file exists', existsSync(sr) ? readFileSync(sr, 'utf8').includes('SR_') : 'absent (run tests/screenreader-orca.ts)');

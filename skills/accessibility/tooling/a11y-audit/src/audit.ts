@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import type { AuditResult, Config, Finding, Level, RouteResult, StepDef, ManualItem } from './types.ts';
 import { writeHtml, writeJunit, writeSarif } from './reports.ts';
-import { scName, levelOf, fixHint } from './catalog.ts';
+import { scName, levelOf, fixHint, wcagLevel } from './catalog.ts';
 
 export interface AuditOpts {
   url?: string; config?: string; out: string; level: Level; strictAaa: boolean;
@@ -74,7 +74,7 @@ async function runSteps(page: Page, steps: StepDef[], repro: string[]): Promise<
 }
 
 interface AxeNodeLike { target: string[] | string; html?: string }
-interface AxeRuleLike { id: string; help: string; impact?: string | null; nodes: AxeNodeLike[] }
+interface AxeRuleLike { id: string; help: string; impact?: string | null; tags?: string[]; nodes: AxeNodeLike[] }
 interface AxeResultLike {
   violations: AxeRuleLike[]; incomplete: AxeRuleLike[];
   passes: unknown[]; inapplicable: unknown[];
@@ -108,8 +108,8 @@ async function axeRun(page: Page, level: Level, route: string, viewport: string,
   const findings: Finding[] = [];
   const incomplete: Finding[] = [];
   const toFinding = (v: AxeRuleLike, n: AxeNodeLike, manual: boolean): Finding => ({
-    ruleId: v.id, sc: v.id, scName: scName(v.id),
-    level: levelOf(v.id), impact: v.impact ?? 'unknown',
+    ruleId: v.id, sc: v.id, scName: scName(v.id, v.tags),
+    level: levelOf(v.id, v.tags), impact: v.impact ?? 'unknown',
     route, viewport, scenario, message: v.help,
     selector: nodeTargets(n), html: (n.html ?? '').slice(0, 300),
     fix: manual ? undefined : fixHint(v.id), repro: [...repro], manualVerification: manual,
@@ -124,6 +124,10 @@ const MANUAL_CRITERIA: [string, string][] = [
   ['1.2.1', 'audio-only/video-only prerequisites'], ['1.2.4', 'live captions'],
   ['2.4.5', 'multiple ways (headings/links/labels correct?)'], ['3.1.1', 'page language programmatically set'],
   ['3.3.2', 'instructions/labels present where needed'], ['3.3.3', 'error suggestions where recoverable'],
+  // New in WCAG 2.2 at A/AA and not covered by any axe-core 4.14 rule (only 2.5.8 is):
+  ['2.4.11', 'focus not obscured by sticky headers/overlays'], ['2.5.7', 'dragging movements have a single-pointer alternative'],
+  ['3.2.6', 'help mechanisms in a consistent order'], ['3.3.7', 'no re-entry of information already given'],
+  ['3.3.8', 'authentication without a cognitive function test'],
 ];
 
 export async function runAudit(o: AuditOpts): Promise<number> {
@@ -187,7 +191,7 @@ export async function runAudit(o: AuditOpts): Promise<number> {
   const aaaFindings = findings.filter((f) => f.level === 'AAA' && !f.manualVerification);
 
   const manualList: ManualItem[] = MANUAL_CRITERIA.map(([sc, name]) => ({
-    sc, scName: name, level: 'AA', status: 'NEEDS MANUAL REVIEW',
+    sc, scName: name, level: wcagLevel(sc), status: 'NEEDS MANUAL REVIEW',
     how: 'Not decidable from DOM alone — verify per WCAG-EM sample with AT/user. See references/audit-methodology.md',
   }));
 
