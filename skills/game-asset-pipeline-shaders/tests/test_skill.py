@@ -104,6 +104,13 @@ r = run("gltf_validate.py", FIX / "extensions.gltf")
 check("gltf.extensions_reported", r.returncode == 0
       and "KHR_texture_basisu" in r.stdout and "domain=mesh-geometry" in r.stdout,
       r.stdout[-300:])
+# skin joints are node indices (3 nodes, 1 accessor: joints [1, 2] are valid, [1, 7] is not)
+r = run("gltf_validate.py", FIX / "skin_meshopt.gltf")
+check("gltf.skin_joints_are_nodes", r.returncode == 0 and "skin" not in r.stdout.split("extensions:")[0].lower().replace("skin_meshopt", ""), r.stdout[-300:])
+check("gltf.meshopt_is_buffer_codec", "KHR_meshopt_compression" in r.stdout and "domain=buffer-compression" in r.stdout)
+check("gltf.archived_extension_flagged", "archived in the Khronos registry" in r.stdout)
+r = run("gltf_validate.py", FIX / "skin_bad_joint.gltf")
+check("gltf.skin_bad_joint_blocks", r.returncode == 1 and "joint node 7" in r.stdout, r.stdout[-300:])
 bad = Path(tempfile.mkdtemp()) / "broken.glb"
 bad.write_bytes(b"glTF" + b"\x02\x00\x00\x00" + b"\x00" * 8)
 r = run("gltf_validate.py", bad)

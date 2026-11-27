@@ -16,9 +16,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pipeline_lib import Report, read_gltf, walk_gltf, usage  # noqa: E402
 
-MESH_EXTS = {"KHR_draco_mesh_compression", "EXT_meshopt_compression",
-             "KHR_mesh_quantization", "EXT_mesh_gpu_instancing"}
+# Domains (glTF extension registry, read 2026-11-27): Draco and quantization act on mesh
+# geometry; meshopt (KHR_ and the older EXT_ form) compresses any bufferView, so it also
+# covers animation and instancing data; basisu covers textures only.
+MESH_EXTS = {"KHR_draco_mesh_compression", "KHR_mesh_quantization", "EXT_mesh_gpu_instancing"}
+BUFFER_CODEC_EXTS = {"EXT_meshopt_compression", "KHR_meshopt_compression"}
 TEX_EXTS = {"KHR_texture_basisu"}
+# Archived in the Khronos registry: still found in old exports, no longer evolving.
+ARCHIVED = {"KHR_materials_pbrSpecularGlossiness": "use KHR_materials_specular + KHR_materials_ior",
+            "KHR_techniques_webgl": "no current replacement; bake to PBR materials"}
 
 
 def main(argv):
@@ -43,12 +49,24 @@ def main(argv):
     req = set(str(e) for e in (doc.get("extensionsRequired") or []))
     for e in sorted(ext | req):
         dom = "mesh-geometry" if e in MESH_EXTS else \
+              "buffer-compression" if e in BUFFER_CODEC_EXTS else \
               "textures" if e in TEX_EXTS else "material/other"
         sev = "High" if e in req else "Medium"
         rep.add(path, "extension", sev, f"{e} {'required' if e in req else 'used'} — domain={dom}",
                 fix=f"adapter-gate: verify engine+version decode support before shipping "
                     f"({'never conflate with ' + ('textures' if dom != 'textures' else 'mesh codecs')})",
                 validation="STATIC") if (ext or req) else None
+
+    for e, hint in ARCHIVED.items():
+        if e in ext | req:
+            rep.add(path, "extension", "Medium", f"{e} is archived in the Khronos registry",
+                    fix=hint, validation="STATIC")
+    both = [i for i, bv in enumerate(doc.get("bufferViews") or [])
+            if {"EXT_meshopt_compression", "KHR_meshopt_compression"} <= set((bv.get("extensions") or {}))]
+    if both:
+        rep.add(path, "extension", "Critical",
+                f"bufferView {both[0]} uses both EXT_ and KHR_meshopt_compression (mutually exclusive)",
+                fix="re-export with one meshopt extension", validation="STATIC")
 
     defs = doc.get("buffers") or []
     for i, b in enumerate(defs):
@@ -124,12 +142,16 @@ def main(argv):
         rep.add(path, "geometry", "Medium", g, fix="recompute normals before export",
                 validation="STATIC")
     for i, s in enumerate(doc.get("skins") or []):
-        jn = s.get("joints") or []
-        accs = doc.get("accessors") or []
-        for j in jn:
-            if j >= len(accs):
-                rep.add(path, "skin", "Critical", f"skin[{i}] joint accessor {j} >= {len(accs)}",
+        # glTF 2.0: skin.joints are NODE indices; inverseBindMatrices is an accessor index
+        nnodes, accs = len(doc.get("nodes") or []), doc.get("accessors") or []
+        for j in s.get("joints") or []:
+            if not isinstance(j, int) or not 0 <= j < nnodes:
+                rep.add(path, "skin", "Critical", f"skin[{i}] joint node {j} not in 0..{nnodes - 1}",
                         validation="STATIC")
+        ibm = s.get("inverseBindMatrices")
+        if ibm is not None and not (isinstance(ibm, int) and 0 <= ibm < len(accs)):
+            rep.add(path, "skin", "Critical",
+                    f"skin[{i}] inverseBindMatrices accessor {ibm} >= {len(accs)}", validation="STATIC")
     for i, a in enumerate(doc.get("animations") or []):
         for ch in a.get("channels") or []:
             if (ch.get("target") or {}).get("node", 0) >= len(doc.get("nodes") or []):
