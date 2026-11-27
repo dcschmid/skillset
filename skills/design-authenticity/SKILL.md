@@ -78,6 +78,27 @@ Sources: source files, design tokens/CSS, components, docs, screenshots, any
 sentence internal discovery. Large/greenfield → full pass; if direction is
 ambiguous, draft **2-3 distinct** directions and pick the most defensible (state why).
 
+## Composition check (binding before any page or section markup)
+
+The default is no longer the violet gradient. Today it is one split hero, and models
+produce it with or without this skill: eyebrow label over a two-tone headline, a
+filled + an outlined button, a row of facts or "no credit card" microcopy on the left;
+a tilted paper card, receipt or phone mockup with a stamp or overlapping card on the
+right; cream background with a rust/orange accent (`anti-ai-patterns.md` K).
+Using a product artifact (the timesheet, the lending slip) does not escape it when the
+artifact is just the tilted card on the right.
+
+1. Write the layout you would reach for by default, in one line.
+2. Change the **structure**, not the props: what does the visitor of THIS product
+   need first, and what form shows it? Examples: the inventory or schedule IS the
+   first screen; a full-width photo of the place; a text-only opening with one
+   action; a table, map or timeline instead of a hero; one CTA, not a pair.
+3. Sketch at least two structurally different first screens, pick one with a
+   one-line reason tied to the product, then build.
+4. Keep the default only with a product-specific reason, and say so in the summary.
+5. After building, `node scripts/slop_scan.mjs <files>`: a K hit means the default
+   came back; redo step 2 unless the reason from step 4 holds.
+
 ## Design Identity Engine (CREATE)
 
 Define, per product — do not reuse a house style. Details in `references/`:
@@ -106,7 +127,7 @@ Systematic scan of existing and new surfaces. Categories A-K and finding schema
 (finding → severity → component → observation → rationale → fix → optional
 before/after) in `references/anti-ai-patterns.md`. Start with the machine scan:
 `node scripts/slop_scan.mjs <changed files or src/>` lists candidates for A, B, C, D, G,
-H, J with file:line (E, F, I stay manual). Candidates are not findings: run the
+H, J, K with file:line (E, F, I stay manual). Candidates are not findings: run the
 classification filter below on each before reporting or fixing.
 
 **Classify every finding** as real design problem / deliberate style choice /

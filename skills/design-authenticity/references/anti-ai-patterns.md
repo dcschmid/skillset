@@ -112,26 +112,32 @@ report few real findings over many marginal ones.
 - Legal: multiple accents ARE the data-viz encoding; separate apps in one repo
   may differ.
 
-### K. The current default landing template (observed 2026-11)
-The violet look of A/D is no longer what models default to. Four generated landing
-pages for one product (two with this skill, two without) all shared one composition:
-- an eyebrow pill above the H1 ("● <category> für <audience>");
-- a two-tone headline: first clause dark, second clause in the accent color;
-- a filled + an outlined CTA side by side ("30 Tage kostenlos testen" + "So funktioniert's");
-- a trust line under the CTAs ("Keine Kreditkarte nötig · monatlich kündbar · ...");
-- a phone mockup on the right, overlapped by a dashboard card with progress bars;
-- a "Built for:" strip of categories/logos below the fold line;
-- warm off-white "paper" background with one orange/amber accent.
-Each element is fine on its own. Together, as the unexamined default, they are the
-current template look: the product could be swapped without changing the page.
-- Heuristic: `scripts/slop_scan.mjs` reports K when 3+ markers (pill, two-tone H1,
-  filled+outline CTA pair, trust microcopy) meet in one file. The mockup + overlapping
-  card needs a look at the render.
-- Legal: a deliberate choice argued from the product (the app screen IS the pitch);
-  keep it then, but change what makes it generic (real artifact, real copy, one CTA).
-- Fix direction: derive the first screen from the product's own artifact or moment
-  (for time tracking: the day timeline, the paper timesheet it replaces, a before/after
-  of Friday's typing), not from the hero skeleton. See CREATE phase 2.
+### K. The current default: the split hero (observed 2026-11)
+The violet look of A/D is no longer what models default to. Ten generated landing
+pages for two unrelated products (a time-tracking app, a neighbourhood tool library),
+with and without this skill, came out with one composition in nine cases:
+- left column: an eyebrow label or pill above the H1; a two-tone headline (second
+  clause in the accent color, underlined or highlighted); a filled + an outlined
+  button side by side; a proof line under them ("no credit card · cancel anytime") or
+  a row of three small label/value facts ("Sa 10–13 Uhr · 1 Woche · 140+ Dinge");
+- right column: a tilted paper artifact (receipt, lending slip, ticket) with a rubber
+  stamp, or a phone mockup overlapped by a dashboard card;
+- below: a strip of categories, logos or a marquee;
+- palette: cream "paper" background with one rust/orange/amber accent, sometimes a
+  dotted or grid texture.
+Each element is fine alone. Together, as the unexamined default, they are the current
+template: swap the product and the page barely changes. A product artifact on the
+right (the "derive it from the product" advice) does not escape it; models already
+do that, always as the same tilted card.
+- Heuristic: `scripts/slop_scan.mjs` reports K when 4 of 7 markers meet in one file
+  (eyebrow, two-tone H1, CTA pair, proof/fact row, split hero, tilted card or device
+  mockup, cream + rust/orange palette). Confirm on the render.
+- Legal: a split hero argued from the product (the screen IS the pitch). Then break
+  what makes it generic: one CTA, real copy, no stamp, a palette from the brand.
+- Fix direction: change the structure, not the props. Let the first screen be the
+  thing the visitor needs first in its own form: the inventory as a list, the opening
+  hours and address as the headline, a full-width photo of the place, a schedule or
+  map, a text-only opening with one action. See SKILL.md "Composition check".
 
 ## Severity + score coupling
 

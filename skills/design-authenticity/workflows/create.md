@@ -11,12 +11,9 @@ minutes; full site = all phases, real reviews).
    one (or 2–3 distinct candidates → pick with a one-line why). Write the 3
    concrete decisions it forces (type pair, color strategy, layout rhythm).
    Existing system present → direction must extend it, not replace.
-   **Composition check:** write down the layout you would reach for by default (today
-   usually: eyebrow pill, two-tone H1, filled+outline CTA pair, trust line, device mockup
-   with an overlapping card, logo strip; `anti-ai-patterns.md` K). Then derive the first
-   screen from the product's own artifact, moment or proof instead, and sketch at least
-   one structurally different option. The default stays only with a one-line reason
-   tied to this product.
+   **Composition check** (SKILL.md, binding): name the default split hero, change the
+   structure rather than the props, sketch two structurally different first screens and
+   pick one with a product reason (`anti-ai-patterns.md` K).
 3. **Design System.** Author/extend tokens + component contracts:
    `typography.md`, `color-and-composition.md`, `design-principles.md`. In an
    existing system: additions over replacements; token-value edits need a reason.

@@ -41,19 +41,37 @@ const FILLER = /\b(?:unlock|unleash|seamless(?:ly)?|effortless(?:ly)?|empower(?:
 const CLASS_ATTR = /class(?:Name)?=["'`]([^"'`]{20,})["'`]/g;
 const GRID3 = /\b(?:sm:|md:|lg:)?grid-cols-3\b/g;
 // K — the current default landing template: count co-occurring hero markers
-// eyebrow: a small label (pill or bordered tag) in the ~700 chars before the first <h1>
-const kPill = (t) => { const i = t.search(/<h1/i); if (i < 0) return false; const w = t.slice(Math.max(0, i - 700), i);
-  return [...w.matchAll(/class(?:Name)?=["'`]([^"'`]*)["'`]/g)].some(([, c]) =>
-    /\b(?:text-(?:xs|sm)|uppercase)\b/.test(c) && /\b(?:rounded-full|border)\b/.test(c)); };
-// two-tone: a <span> inside the <h1> carrying a text color (any token, not a size/alignment)
+// Markers of the default split hero. Each is legal alone; K reports when 4 of 7 meet.
+const heroWindow = (t, before, after) => { const i = t.search(/<h1/i); return i < 0 ? null : t.slice(Math.max(0, i - before), i + after); };
+// eyebrow: a small/uppercase/pill label just above the H1 (not the site header or nav)
+const kEyebrow = (t) => { const i = t.search(/<h1/i); if (i < 0) return false; const w = t.slice(Math.max(0, i - 500), i);
+  return [...w.matchAll(/class(?:Name)?=["'`]([^"'`]*)["'`]/g)].some((m) =>
+    /\b(?:uppercase|text-xs|tracking-wide(?:st)?|rounded-full)\b/.test(m[1]) && !/<\/header>|<main\b|<nav\b/i.test(w.slice(m.index))); };
+// two-tone: a styled <span>/<em> inside the H1 (accent color, underline, highlight, italic)
 const kTwoTone = (t) => { const m = t.match(/<h1[\s\S]*?<\/h1>/i); if (!m) return false;
-  return [...m[0].matchAll(/<span[^>]*class(?:Name)?=["'`]([^"'`]*)["'`]/gi)].some(([, c]) =>
+  return [...m[0].matchAll(/<(?:span|em)[^>]*class(?:Name)?=["'`]([^"'`]*)["'`]/gi)].some(([, c]) =>
+    /\b(?:underline|decoration-\S+|italic|relative|bg-\S+)\b/.test(c) ||
     c.split(/\s+/).some((x) => /^text-/.test(x) && !/^text-(?:xs|sm|base|lg|[2-9]?xl|left|center|right|justify|balance|pretty|wrap|nowrap|ellipsis|clip|\[)/.test(x))); };
-// CTA pair: two links/buttons side by side right after the headline (classes vary:
-// utilities or component classes like btn-primary / btn-secondary)
+// CTA pair: two links/buttons side by side right after the headline
 const kCtaPair = (t) => { const i = t.search(/<\/h1>/i); if (i < 0) return false;
   return /<\/(?:a|button)>\s*<(?:a|button)\b/i.test(t.slice(i, i + 1600)); };
+// proof line: trust microcopy or a row of 3+ small label/value facts under the CTAs
 const K_TRUST = /\b(?:no credit card(?: required)?|cancel anytime|keine kreditkarte(?: nötig| erforderlich)?|ohne zahlungsdaten|keine zahlungsdaten|monatlich kündbar|jederzeit kündbar)\b/i;
+const kProof = (t) => { const i = t.search(/<\/h1>/i); if (i < 0) return false; const w = t.slice(i, i + 3500);
+  return K_TRUST.test(w) || (w.match(/<dt\b/gi) || []).length >= 3
+    || (w.match(/class(?:Name)?=["'`][^"'`]*\b(?:uppercase|text-xs|text-\[1[01]px\])\b[^"'`]*["'`][^>]*>[^<]{2,24}</g) || []).length >= 3; };
+// split hero: the H1 sits in a two-column grid/flex row
+const kSplit = (t) => { const w = heroWindow(t, 2000, 0); return !!w && /\b(?:(?:sm|md|lg|xl):)?grid-cols-(?:2\b|\[)|\b(?:md|lg|xl):flex-row\b/.test(w); };
+// tilted card or device mockup beside it
+const kArtifact = (t) => /(?:^|[\s"'`])-?rotate-(?:[1-6]|\[-?(?:[0-9]|1[0-4])(?:\.\d+)?deg\])(?=[\s"'`])|rotate\(\s*-?(?:[1-9]|1[0-4])(?:\.\d+)?deg\)|rounded-\[(?:2|3)(?:\.\d+)?rem\][^"'`]*border-\[(?:[6-9]|1[0-4])px\]/.test(t);
+// warm paper palette: cream background + rust/orange accent
+const hexes = (t) => [...t.matchAll(/#([0-9a-f]{6})\b/gi)].map(([, h]) => [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)));
+const kPaper = (t) => { const hs = hexes(t);
+  const cream = hs.some(([r, g, b]) => r >= 0xee && g >= 0xe2 && b >= 0xc8 && b <= 0xee && r - b >= 0x0c) || /\bbg-(?:stone|amber|orange)-50\b/.test(t);
+  const rust = hs.some(([r, g, b]) => r >= 0x9a && g >= 0x2a && g <= 0x70 && b <= 0x45 && r - g >= 0x50) || /\b(?:bg|text)-orange-[5-8]00\b/.test(t);
+  return cream && rust; };
+const K_MARKERS = [['eyebrow label', kEyebrow], ['two-tone headline', kTwoTone], ['CTA pair', kCtaPair], ['proof/fact row', kProof],
+  ['split hero', kSplit], ['tilted card/device mockup', kArtifact], ['cream + rust/orange palette', kPaper]];
 // J — scale drift
 const RADIUS_ANY = /\brounded(?:-(?:none|sm|md|lg|xl|2xl|3xl|full|\[[^\]]+\]))?\b/g;
 const ACCENT = /\b(?:bg|text|border)-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[1-9]00\b/g;
@@ -116,9 +134,8 @@ function scan(paths) {
       const at = text.toLowerCase().indexOf(m[0].toLowerCase());
       add('G', rel, text, at >= 0 ? at : 0, `filler phrase "${m[0]}"`);
     }
-    const kHits = [['eyebrow label above H1', kPill], ['two-tone headline', kTwoTone], ['two CTAs side by side', kCtaPair], ['trust microcopy', (x) => K_TRUST.test(x)]]
-      .filter(([, f]) => f(text)).map(([n]) => n);
-    if (kHits.length >= 3) { const at = text.search(/<h1/i); add('K', rel, text, at >= 0 ? at : 0, `default landing template (${kHits.length}/4: ${kHits.join(', ')}); check the render for a device mockup with an overlapping card`); }
+    const kHits = K_MARKERS.filter(([, f]) => f(text)).map(([n]) => n);
+    if (kHits.length >= 4) { const at = text.search(/<h1/i); add('K', rel, text, at >= 0 ? at : 0, `default split-hero template (${kHits.length}/7: ${kHits.join(', ')})`); }
     for (const m of text.matchAll(RADIUS_ANY)) radii.add(m[0]);
     for (const m of text.matchAll(ACCENT)) accents.add(m[1]);
   }
