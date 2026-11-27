@@ -13,8 +13,9 @@ STABLE_ANNOUNCE  = https://defold.com/2026-11-10/Defold-1-14-1/
 
 Previous stable: 1.14.0 (2026-10-12, `d295ed4`); before that 1.13.2
 (2026-09-29, `8620195`). Verified via the GitHub releases API
-(`api.github.com/repos/defold/defold/releases`) on 2026-11-13: newest stable
-tag is still 1.14.1; 1.14.2 exists only on the alpha channel. Re-verify with
+(`api.github.com/repos/defold/defold/releases`) on 2026-11-27: newest stable
+tag is still 1.14.1; 1.14.2-beta and 1.14.3-alpha (both 2026-11-24) exist only on
+the pre-release channels. Re-verify with
 `scripts/check_version.py` before pinning anything else.
 
 ## Channel discipline

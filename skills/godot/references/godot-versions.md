@@ -12,11 +12,21 @@ RELEASES_ARCHIVE = https://godotengine.org/download/archive/
 DOCS_PIN         = https://docs.godotengine.org/en/4.7/
 ```
 
-Verified 2026-11-13 against https://godotengine.org/download/archive/:
-4.7 line is `stable`; 4.7.2 is the newest 4.7 patch; the official notice
-reports **no known incompatibilities with 4.7.1**; 4.8 is `beta3`
-(2026-11-09) — pre-release, never a default. Previous stables: 4.7.1, 4.7
+Verified 2026-11-13 against https://godotengine.org/download/archive/ and re-checked
+2026-11-27 (GitHub releases API: 4.7.2-stable, 2026-08-18, is still the newest
+stable): 4.7 line is `stable`; 4.7.2 is the newest 4.7 patch; the official notice
+reports **no known incompatibilities with 4.7.1**; 4.8 is at `beta4` (2026-11-18;
+the announcement calls it "potentially even the last" beta) — pre-release, never a
+default. Previous stables: 4.7.1, 4.7
 (2026-06-18, `5b4e0cb`, feature release, compat-preserving), 4.6.x, 4.5.x.
+
+## 4.8 preview facts (beta only, from the 4.8 beta 4 announcement, 2026-11-18)
+
+Not a default and not a reason to change a 4.7 project. Worth knowing before an
+upgrade decision: the **.NET build of 4.8 requires .NET 10.0 or newer** (the minimum
+moves from .NET 8 to 10), so C# projects need their SDK and CI images updated first.
+Beta 4 is built from commit `b070e63b1`; it reports 123 fixes since beta 3, mostly
+regression fixes.
 
 ## Channel discipline
 

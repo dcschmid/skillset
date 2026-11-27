@@ -1,7 +1,7 @@
 ---
 name: astro
 description: >
-  Universal, project-type-agnostic web development with Astro (baseline: Astro 7.4.12
+  Universal, project-type-agnostic web development with Astro (baseline: Astro 7.4.13
   stable, 2026-11; version-gated against npm at task time). Use for ANY task inside an Astro
   project (astro.config.*, src/pages/, .astro files, content collection config) or any Astro
   question: portfolio/blog/docs/marketing/product/SSR/dashboard sites, SSG vs on-demand vs
@@ -17,7 +17,7 @@ description: >
 
 # Astro Development (universal)
 
-Target baseline: **Astro 7.4.12 stable** (npm `latest`, verified 2026-11-14;
+Target baseline: **Astro 7.4.13 stable** (npm `latest`, verified 2026-11-27;
 7.0 shipped 2026-06-22: Rust compiler, Sätteri Markdown pipeline, Vite 8 +
 Rolldown, route caching stabilized). Baselines rot — the version gate, update
 routine, and per-feature version floors live in `references/versions.md`.

@@ -1,8 +1,18 @@
 # Vitest unit & integration (framework-agnostic)
 
-Vitest 5.1.0 baseline; peer `vite ^6.4.0 || ^7 || ^8` — a project on older
+Vitest 5.1.2 baseline; peer `vite ^6.4.0 || ^7 || ^8` — a project on older
 Vite installs the matching Vitest major instead. Config in `vitest.config.*`
 or the `test` block of `vite.config.*` (existing wins).
+
+## Zero tests is not a pass
+
+A run that exits 0 after executing no tests (empty glob, wrong working directory,
+a failed global setup) proves nothing. Gate on the number of executed tests as well
+as the exit code, and report a run with zero tests as NOT TESTED. Vitest 5.1.2 reports
+global-setup errors instead of a bare "no test files"; on 5.1.0 and 5.1.1 a broken
+setup can look like an empty suite, so check the count there. Also new in 5.1.2: a
+warning when two projects attach the same file, and per-instance failure screenshots
+in browser mode.
 
 ## Layers
 

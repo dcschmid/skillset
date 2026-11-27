@@ -20,7 +20,7 @@ description: >
 
 Target baseline: **Godot 4.7.2 stable** (2026-08-18, commit `ed1daf0b`,
 no known incompatibilities with 4.7.1 per the official maintenance-release
-notice). 4.8 is in beta3 (2026-11-09) — never a default. Version gates, channel
+notice). 4.8 is in beta4 (2026-11-18, announced as possibly the last beta) — never a default. Version gates, channel
 discipline, and the update routine live in `references/godot-versions.md`.
 This skill is **not** tied to any genre, art style, perspective, or asset tool:
 identify those first, then load only what the task needs.

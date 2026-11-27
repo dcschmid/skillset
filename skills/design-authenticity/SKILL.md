@@ -8,7 +8,7 @@ description: >
   AI-generated patterns (default gradients, hero+card layouts, glass/glow blobs, template
   typography, decoration without purpose). Modes: CREATE, REVIEW, REFACTOR, GUARD. Enforces
   product-context-first design, a Design Identity Engine, Anti-AI-Slop detection, a
-  100-point visual gate (target >=90), screenshot review when a browser exists, WCAG AA as
+  100-point visual gate (target at least 90), screenshot review when a browser exists, WCAG AA as
   hard floor. Framework skills own architecture; accessibility owns a11y engineering; this
   skill owns visual originality, coherence, product-fit. Existing projects: zero-code
   audits, prioritized audit-and-fix, brand-preserving modernization, before/after regression

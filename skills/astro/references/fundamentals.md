@@ -97,8 +97,10 @@ rolling, then strip what the project does not need.
 
 ## Runtime truth
 
-- Node.js >= 18.17 required on 7.x (verify docs per release; Astro tracks a
-  recent LTS band). Rolldown/Rust toolchains ship platform binaries — native
+- Node.js: the floor is a recent Node 22 patch, not 18.17. `astro@7.4.13` declares
+  `engines.node >=22.23.4` and the floor has been raised in patch releases for Node
+  security fixes (details: `references/versions.md`). Read it from the installed
+  package. Rolldown/Rust toolchains ship platform binaries — native
   deps for platform-specific builds.
 - Frontmatter runs on server at build (static) or per request (on-demand);
   `getStaticPaths` runs at build; framework components hydrate client-side

@@ -1,15 +1,15 @@
-# Standards & live-probed versions (probe date 2026-11-14, npm registry + engine CLIs on this machine)
+# Standards & live-probed versions (probe date 2026-11-14; npm rows re-probed 2026-11-27, release notes read for the four that changed)
 
 ## Library baselines (npm `latest` at probe time — RE-PROBE against the project lockfile before use)
 | lib | version | role |
 |---|---|---|
 | i18next / react-i18next | 27.1.1 / 18.0.1 | framework-agnostic / React |
-| next-intl | 4.15.1 | Next.js App Router |
+| next-intl | 4.16.2 | Next.js App Router |
 | intl-messageformat / @formatjs/* | 12.1.5 | ICU MessageFormat runtime |
-| vue-i18n | 11.4.20 | Vue/Nuxt |
-| @nuxtjs/i18n | 10.6.0 | Nuxt routing+i18n |
+| vue-i18n | 11.4.24 | Vue/Nuxt (**>= 11.4.22** if `escapeParameter` is relied on, see web-frameworks.md) |
+| @nuxtjs/i18n | 10.7.0 | Nuxt routing+i18n |
 | svelte-i18n | 4.0.1 | Svelte |
-| astro | 7.4.12 | native i18n routing (no lib needed) |
+| astro | 7.4.13 | native i18n routing (no lib needed) |
 
 Never claim a version works that was not probed. Verify maintenance, license
 and bundle size on the project's own constraints first (skillset rule: no

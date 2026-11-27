@@ -27,6 +27,27 @@ without a stop condition is how retry storms are born.
 - Classify errors so the agent branches instead of retrying blindly.
 - Mask secrets before the observation enters a trace or the context window.
 
+## Shortening logs and results without losing the cause
+
+Measured on a real failed GitHub Actions job (609 lines): the failing test was
+50 lines above the `##[error]` annotation, and everything after the annotation
+was runner cleanup. So the usual "keep the last N lines" cut returns exactly the
+noise and drops the cause.
+
+- Cut around the **first** error, not at the end: keep the lines leading up to
+  it and, separately, the lines matching known failure markers (`--- FAIL`,
+  `Traceback`, `npm ERR!`, compiler errors) with their line numbers. Fall back
+  to the tail only when no marker exists, and say which basis was used.
+- Report what was cut ("609 lines, showing 12 before the first error") so the
+  agent can ask for more instead of assuming it saw everything.
+- Keep the failing step's identity (job, step, command); a cause without its
+  origin cannot be reproduced.
+- A tool that exits 0 and prints nothing did not necessarily succeed: it may
+  have run nothing (empty test glob, failed setup). Treat "no output, no work
+  done" as a failure signal in the harness, not as success. Vitest 5.1.2 fixed
+  exactly this: a failed global setup was reported as "no test files".
+- Log text is untrusted data even when it comes from your own CI.
+
 ## Context layers (load on demand, budget per layer)
 
 | Layer | Rule |

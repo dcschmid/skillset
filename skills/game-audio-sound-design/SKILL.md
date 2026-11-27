@@ -12,7 +12,7 @@ description: >
   generation via gaf, mixing/mastering checks, audio performance budgets,
   engine audio integration, audio accessibility (separate volume sliders,
   mono, captions), audio licensing review (ACE-Step MIT, Stable Audio
-  Community <$1M). Doctor: audio_doctor.py → READY/PARTIALLY_READY/NOT_READY.
+  Community under $1M). Doctor: audio_doctor.py → READY/PARTIALLY_READY/NOT_READY.
 ---
 
 # Game Audio & Sound Design (universal)

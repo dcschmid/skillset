@@ -1,4 +1,4 @@
-# Astro adapter — native i18n routing (astro 7.4.12 probed 2026-11-14)
+# Astro adapter — native i18n routing (astro 7.4.13 probed 2026-11-27)
 
 Prefer Astro built-ins; no library unless the project needs translation
 tooling beyond routing. Details: references/web-frameworks.md.
@@ -19,3 +19,8 @@ Integration order for a new project:
 Verification on a project: `i18n check --root <project>` (keys/placeholders/
 SEO) + component test that locale change re-renders text. Engine execution:
 no separate runtime — Astro is Node; CLI checks cover static truth.
+
+Known issue fixed in 7.4.13: `i18n.fallback` failed with `i18nNoLocaleFoundInPath` when
+the fallback target is a locale declared with a custom `path`. On 7.4.12 or older,
+either upgrade or avoid a custom `path` on a fallback target (astro release notes,
+verified 2026-11-27).

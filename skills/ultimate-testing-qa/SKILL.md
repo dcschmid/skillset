@@ -10,7 +10,7 @@ description: >
   regressions, test forms, check APIs, reproduce bugs, FIX root causes in editable source,
   re-test after fixes, generate QA reports, wire CI/CD gates. Ships a zero-dep Node analyzer
   (scripts/qa.mjs: analyze|report) detecting framework, package manager, runners, routes, CI
-  - evidence-only reports. When source is editable: reproduce -> locate -> fix -> retest ->
+  - evidence-only reports. When source is editable: reproduce → locate → fix → retest →
   regression. Existing setups extended, never replaced without cause. Automated PASS !=
   quality claim: untested paths report NOT TESTED.
 ---
@@ -18,9 +18,10 @@ description: >
 # Ultimate Testing & QA (universal)
 
 Baselines (probe live; never trust these over the project's lockfile):
-**Playwright 1.65.1** · **Vitest 5.1.0** · **axe-core 4.14.0** ·
-**MSW 3.0.5** · **Lighthouse 13.6.0 / @lhci/cli 0.16.1** · Node 22 LTS ·
-probed 2026-11-14 (`references/standards.md`).
+**Playwright 1.65.1** · **Vitest 5.1.2** · **axe-core 4.14.1** ·
+**MSW 3.0.8** · **Lighthouse 13.6.0 / @lhci/cli 0.16.1** · Node 22 LTS ·
+probed 2026-11-14; Vitest, axe-core, MSW and Astro re-probed 2026-11-27
+(`references/standards.md`).
 
 ## Scope
 
@@ -33,7 +34,7 @@ Testing and QA of web projects. Do not use it for security audits
 Extend, never replace. Analyze what exists before adding anything. Fix the
 root cause in source, not the symptom in a test. Every report line maps to
 evidence: a run, a screenshot, a trace, a diff. Missing coverage is NOT
-TESTED, never PASS. No framework migrations to impose a personal standard.
+TESTED, never PASS; so is a run that executed zero tests. No framework migrations to impose a personal standard.
 
 ## Mode gate (pick the spine first)
 

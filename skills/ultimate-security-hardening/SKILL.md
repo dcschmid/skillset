@@ -10,8 +10,8 @@ description: >
   minimal safe diffs, verify each fix with regression tests and a re-scan. Orchestrates
   local tools (semgrep, gitleaks, osv-scanner, trivy, ZAP, framework auditors) with
   zero-dependency fallback scanners; a missing tool is a coverage gap, never a pass. Spine:
-  DISCOVER -> THREAT MODEL -> AUDIT -> VALIDATE -> PRIORITIZE -> FIX -> REGRESSION TEST ->
-  RE-SCAN -> REPORT. Never claims 'secure', never leaks secrets, never destroys user
+  DISCOVER → THREAT MODEL → AUDIT → VALIDATE → PRIORITIZE → FIX → REGRESSION TEST →
+  RE-SCAN → REPORT. Never claims 'secure', never leaks secrets, never destroys user
   changes; errors surface as INCOMPLETE.
 ---
 

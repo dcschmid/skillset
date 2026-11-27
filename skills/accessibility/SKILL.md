@@ -22,7 +22,7 @@ description: >
 Baselines (re-probe before rule changes; see `references/standards.md`):
 **WCAG 2.2** (Rec. 2024-12-12) A+AA binding, AAA advisory tier · **ARIA APG**
 current · **WCAG-EM 2.0** (Group Note 2026-07-23) for audits · **EN 301 549
-v3.2.1** for EU/BFSG/BITV mapping · axe-core 4.14.0 · WCAG 3.0 = Working
+v3.2.1** for EU/BFSG/BITV mapping · axe-core 4.14.1 · WCAG 3.0 = Working
 Draft, observation only, NEVER a requirement source.
 
 ## Scope

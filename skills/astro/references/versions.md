@@ -3,8 +3,8 @@
 ## Central version config
 
 ```
-BASELINE          = astro 7.4.12 (stable, npm dist-tag "latest")
-BASELINE_PROBE    = 2026-11-14 via `npm view astro version`
+BASELINE          = astro 7.4.13 (stable, npm dist-tag "latest")
+BASELINE_PROBE    = 2026-11-27 via `npm view astro version`
 ASTRO_7_0         = 2026-06-22 (Rust compiler, Sätteri, Vite 8 + Rolldown)
 DOCS              = https://docs.astro.build/ (versioned per release)
 RELEASES          = https://github.com/withastro/astro/releases
@@ -64,3 +64,29 @@ npm view astro version && npm view @astrojs/node version \
 Then diff docs for the new version's "upgrade to vX" guide, update
 `BASELINE`, feature floors, and run `tests/test_skill.py`. Adapters ship with
 Astro-compatible majors — an Astro major usually means adapter majors too.
+
+## Node.js floor moves in patch releases (verified 2026-11-27)
+
+Astro's Node.js policy lets the core team raise the minimum Maintenance LTS in a
+**patch** release when a Node security flaw affects Astro. It has happened on
+7.x: 7.4.0 raised the minimum to 22.22.0; 7.4.2 raised it to **22.23.4**. The
+installed package is authoritative: `npm view astro@<version> engines.node`
+(7.4.13 declares `>=22.23.4`) or `node_modules/astro/package.json`. A project
+that pins an older Node 22 patch fails the engines check after a routine
+`npm update`; fix the Node install, not the check.
+
+## Patch notes worth knowing (astro 7.4.13, 2026-11-18)
+
+- `i18n.fallback` no longer fails with `i18nNoLocaleFoundInPath` when the
+  fallback target is a locale defined with a custom `path`.
+- `<Font preload>` now emits preload links when the requested weight range
+  (`"400 700"`) sits inside a variable font file's range (`"400 900"`).
+- A `security.allowedDomains` entry with an explicit default `port` (for
+  example `443`) no longer blocks cross-origin requests to the dev server;
+  `BaseApp.validateForwardedHost()` honors it.
+- Hydration of framework components with sparse-array props serializes holes
+  as `undefined`.
+- Server bundles no longer include every renderable collection entry when no
+  server route calls `render()` from `astro:content`.
+- Dev toolbar a11y audit: `a11y-missing-content` ignores `visibility: hidden`
+  and `aria-hidden` subtrees; it no longer re-fetches `loading="lazy"` images.

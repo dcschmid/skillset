@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * audit_astro_project.mjs — read-only Astro project auditor.
- * Node >= 18.17, stdlib only, non-destructive. Prints a census a coding agent
+ * Node >= 18.17 to run this script, stdlib only, non-destructive. Prints a census a coding agent
  * can act on; exits 0 on any readable project, 1 only on unreadable input.
  * Usage: node scripts/audit_astro_project.mjs [project_dir]
  */
@@ -34,6 +34,21 @@ const pm = existsSync(join(root, 'pnpm-lock.yaml')) ? 'pnpm'
 out.push(`project: ${root}`);
 out.push(`package-manager: ${pm}  lockfile: ${pm !== 'unknown'}`);
 out.push(`astro: ${deps.astro ?? 'ABSENT'}  node-engine: ${pkg.engines?.node ?? 'unset'}`);
+
+// 1b. The Node running this audit vs the installed astro's own engines.node. The floor
+// has been raised in patch releases (7.4.0, 7.4.2), so an old Node 22 patch breaks after a
+// routine update. Only the plain ">=x.y.z" form is compared; anything else is reported, not guessed.
+const astroPkg = (() => { try { return JSON.parse(read('node_modules/astro/package.json') ?? 'null'); } catch { return null; } })();
+const needNode = astroPkg?.engines?.node;
+const parts = (s) => s.replace(/^v/, '').split('.').map(Number);
+const atLeast = (a, b) => { for (let i = 0; i < 3; i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0); return true; };
+const floor = needNode && /^>=\s*(\d+\.\d+\.\d+)$/.exec(needNode.trim());
+out.push(!astroPkg ? 'node-vs-astro: astro not installed in node_modules (NOT CHECKED)'
+  : !needNode ? `node-vs-astro: ${process.version}, installed astro declares no engines.node (NOT CHECKED)`
+  : !floor ? `node-vs-astro: ${process.version}, astro engines.node "${needNode}" (range not auto-compared)`
+  : atLeast(parts(process.version), parts(floor[1]))
+    ? `node-vs-astro: ${process.version} satisfies >=${floor[1]}`
+    : `node-vs-astro: BELOW MINIMUM — ${process.version} < >=${floor[1]} declared by astro@${astroPkg.version}; update Node, do not bypass the engines check`);
 
 // 2. Config census
 const cfgName = ['astro.config.mjs', 'astro.config.ts', 'astro.config.mts', 'astro.config.js']
