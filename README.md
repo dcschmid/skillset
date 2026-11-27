@@ -1592,12 +1592,19 @@ python3 skills/skill-orchestrator/tests/test_orchestrator.py
 ```bash
 python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --skill semgrep-security
 python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --all
+python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --all --baseline
+python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --skill ci-triage --triggers
 ```
 
 Runs the cases in `skills/<name>/tests/evals.json` through `claude -p` or
 `codex exec`. A case passes only if every expected string appears in the
-answer; a run without expectations is `SKIPPED`. Results come from model
-output, can vary, and do not count toward the static audit score.
+answer (`expect_exact` is case-sensitive); a run without expectations is
+`SKIPPED`. `--baseline` repeats each case with all skills disabled, so a case
+that also passes without the skill is flagged `NON-DISCRIMINATING`. `--triggers`
+checks whether a skill's installed description makes the agent load it. Results
+come from model output, can vary, and do not count toward the static audit score.
+`audit --all` also prints how much of Claude Code's skill listing budget the
+collection uses.
 
 ## Validate and maintain the collection
 

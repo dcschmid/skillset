@@ -10,36 +10,97 @@
    ---
    name: <kebab-name>            # identical to the directory name
    description: >
-       One paragraph: what it does, when to trigger, requirements.
+       What it does and when to use it. Put the key use case first.
    ---
    ```
+   - It must parse as YAML. An unquoted `: ` inside the description (for example
+     `... requested changes: fetch the threads`) is a syntax error and the skill
+     does not load. Use a `>` block scalar as above.
+   - **The description is the trigger.** Claude Code lists every skill's name and
+     description in context on every turn. Each entry (`description` plus
+     `when_to_use`) is cut at 1,536 characters, and the whole listing is held to a
+     budget of 1% of the context window; on overflow the descriptions of the
+     least-used skills are dropped, which removes the keywords used for matching.
+     So: key use case first, trigger phrases ("Use when ..."), near-miss exclusions,
+     and no padding. `skill-orchestrator audit --all` prints the collection's
+     listing size; `/doctor` shows the real number for a session.
+   - No `<` or `>` in the description: Claude Code shows them as `&lt;` / `&gt;`.
+     Write `→`, "at least 90" or square brackets.
+   - Portable fields are `name`, `description`, `license`, `compatibility`,
+     `metadata`, `allowed-tools`. Claude Code accepts more (`argument-hint`,
+     `disable-model-invocation`, `user-invocable`, `model`, `context`, `agent`,
+     `hooks`, `paths`, `when_to_use`, ...), but claude.ai uploads and the Skills API
+     reject unexpected keys with a hard error. Skills here are installed by symlink,
+     so extensions are fine; know that they cost portability. The orchestrator scores
+     them as a warning under the default `portable` profile and as host-tier info
+     under `--profile claude`.
 
 3. **SKILL.md = the workflow spine.** Trigger conditions, the ordered steps
    an agent must follow, binding quality rules, parameters with defaults,
-   environment truths for the host. Anything longer than ~150 lines belongs
-   in `references/`, linked from the step that needs it.
+   environment truths for the host. Keep it under 500 lines (this repo's own
+   rule of thumb is ~150); anything longer belongs in `references/`, linked from
+   the step that needs it. Include a short "When to use / Do not use" section so
+   routing has a negative example. Explain *why* a rule exists instead of
+   shouting it; the model follows reasons better than capitals.
+   - Every file in `references/` must be linked from SKILL.md. An unlinked
+     reference is never loaded, so it is dead weight. References over ~300 lines
+     get a table of contents.
+   - If a result vocabulary matters (verdict words, status words), define it in
+     SKILL.md itself, not only in a reference.
 
 4. **scripts/ must execute on this machine** against the real installed
    versions (probe first; record versions in AGENTS.md). Split host vs
    embedded interpreters explicitly (e.g. Blender Python vs system Python).
+   Test a script against real data once (a public repo, a real log) before
+   trusting fixtures: real formats differ from what you expect.
 
 5. **tests/** at minimum one reproducible end-to-end run covering the skill's
    core promise, runnable headless, printing a parseable verdict.
+   - A test runner that exits 0 without executing a single test is a failure,
+     not a pass. `tools/verify.sh` reports it as one.
+   - A check for a missing tool is SKIP with the reason, never PASS.
+   - Anything not run against a live system (another CI provider, a forge you
+     cannot reach) is labelled UNVERIFIED in the docs.
 
-6. **Install + verify**
+6. **Behavior evals (optional, for skills with checkable output)**
+   - `tests/evals.json`: `[{"name", "prompt", "expect": [...]}]`. `expect` is
+     case-insensitive; use `expect_exact` (case-sensitive) when the vocabulary is
+     also ordinary English (`DEPENDENCY`, `KEEP`).
+   - A case counts only if it **discriminates**: run `skill-orchestrator eval
+     --skill <name> --baseline`. It repeats every case with all skills disabled; a
+     case that passes either way proves nothing about the skill. In this repo's first
+     round, 5 of 13 cases failed that test: natural words as expectations, or an
+     answer given away in the prompt.
+   - Evals run `claude -p` in an empty directory without permission to read files,
+     so a case can only assert what `SKILL.md` itself says; the prompt must be
+     self-contained.
+   - `tests/triggers.json`: `[{"query", "should_trigger"}]`, at least one of each.
+     Write realistic, detailed requests (file names, backstory, casual phrasing) and
+     make the negatives near-misses from neighbouring skills, not obviously
+     unrelated. `skill-orchestrator eval --skill <name> --triggers` checks whether
+     the installed description makes the agent load the skill. Simple one-step
+     requests may never trigger a skill, so keep the queries substantive.
+   - Eval results come from a model and vary between runs. They never raise the
+     static audit score.
+
+7. **Install + verify**
 
    ```bash
    tools/install-skills.sh
-   blender -b --python skills/<name>/tests/test_*.py   # or its own runner
-   python3 -m py_compile skills/<name>/scripts/*.py
+   tools/verify.sh <name>                         # that skill's tests
+   skills/skill-orchestrator/scripts/skill-orchestrator audit --skill <name>
    ```
 
-7. **Project specifics** go in `profiles/`, never in the skill body.
+8. **Project specifics** go in `profiles/`, never in the skill body.
 
 ## Checklist
 
-- [ ] name == directory; description mentions trigger phrases
+- [ ] name == directory; frontmatter parses as YAML; description leads with the
+      key use case, has trigger phrases, no `<` `>`, well under 1,536 characters
 - [ ] works with zero prior context beyond SKILL.md
+- [ ] "When to use / Do not use" section; every reference linked from SKILL.md
 - [ ] all gates produce PASS/FAIL/REVIEW_REQUIRED, not vibes
 - [ ] non-destructive outputs; collisions get dated suffixes
+- [ ] tests print a verdict and execute at least one test; unrun paths say UNVERIFIED
+- [ ] evals (if any) discriminate against the `--baseline` control
 - [ ] installer picks it up automatically (it globs `skills/*/SKILL.md`)

@@ -107,22 +107,34 @@ def agent_binary(which: str) -> str | None:
 
 def run_agent_eval(root, skill_id: str, prompt: str,
                    expect: list[str] | None = None,
-                   name: str = "behavior") -> list[TestResult]:
+                   name: str = "behavior",
+                   baseline: bool = False,
+                   expect_exact: list[str] | None = None) -> list[TestResult]:
     """Behavior eval through a real installed agent CLI. If neither
     claude nor codex is installed → UNAVAILABLE (documented, not fake).
-    Without `expect` nothing is asserted, so the result is SKIPPED, not PASS."""
-    label = f"{skill_id}:{name}"
+    Without `expect` nothing is asserted, so the result is SKIPPED, not PASS.
+    `baseline` runs the same prompt with every skill disabled (claude
+    --disable-slash-commands): the control that shows whether the skill, and
+    not the model's own knowledge, produced the expected answer.
+    `expect` matches case-insensitively; `expect_exact` is case-sensitive, for
+    vocabulary that is also ordinary English (DEPENDENCY, PERMISSION): lowercase
+    prose then cannot satisfy it by accident."""
+    label = f"{skill_id}:{name}" + (":baseline" if baseline else "")
     cli = agent_binary("claude") or agent_binary("codex")
     if not cli:
         return [TestResult("agent-eval", label, "UNAVAILABLE",
                            "no supported agent CLI on PATH; "
                            "install claude or codex to enable")]
     agent = "claude" if "claude" in cli else "codex"
+    if baseline and agent != "claude":
+        return [TestResult("agent-eval", label, "UNAVAILABLE",
+                           "baseline needs the claude CLI (--disable-slash-commands)")]
     with tempfile.TemporaryDirectory(prefix="so-eval-") as td:
         workdir = Path(td)
         try:
             proc = subprocess.run(
                 [cli, "-p", prompt, "--output-format", "json"]
+                + (["--disable-slash-commands"] if baseline else [])
                 if agent == "claude" else [cli, "exec", prompt],
                 cwd=workdir, capture_output=True, text=True, timeout=300)
         except (subprocess.TimeoutExpired, OSError) as exc:
@@ -134,11 +146,12 @@ def run_agent_eval(root, skill_id: str, prompt: str,
                                f"{proc.stderr[:200]}")]
         out = _answer_text(proc.stdout)
         touched = [p for p in workdir.iterdir()]
-        if not expect:
+        if not expect and not expect_exact:
             return [TestResult("agent-eval", label, "SKIPPED",
                                f"agent={agent} ran, but no expectations were "
                                "given: behavior NOT asserted")]
-        missing = [e for e in expect if e.lower() not in out.lower()]
+        missing = ([e for e in (expect or []) if e.lower() not in out.lower()]
+                   + [e for e in (expect_exact or []) if e not in out])
         return [TestResult("agent-eval", label,
                            "PASS" if not missing else "FAIL",
                            f"agent={agent} expected_missing={missing or '-'} "
@@ -184,26 +197,144 @@ def load_cases(root, skill_id: str) -> tuple[list[dict], str | None]:
         return [], f"{f.name}: expected a non-empty list of cases"
     seen = set()
     for i, c in enumerate(cases):
+        lists = ([c.get(k) for k in ("expect", "expect_exact") if c.get(k) is not None]
+                 if isinstance(c, dict) else [])
         ok = (isinstance(c, dict) and isinstance(c.get("name"), str)
               and isinstance(c.get("prompt"), str) and c["prompt"].strip()
-              and isinstance(c.get("expect"), list) and c["expect"]
-              and all(isinstance(e, str) and e.strip() for e in c["expect"]))
+              and bool(lists) and any(lists)
+              and all(isinstance(x, list) and all(isinstance(e, str) and e.strip() for e in x)
+                      for x in lists))
         if not ok:
-            return [], (f"{f.name}: case {i} needs name, prompt and a "
-                        "non-empty list of expect strings")
+            return [], (f"{f.name}: case {i} needs name, prompt and a non-empty "
+                        "list of expect (case-insensitive) or expect_exact strings")
         if c["name"] in seen:
             return [], f"{f.name}: duplicate case name {c['name']!r}"
         seen.add(c["name"])
     return cases, None
 
 
-def run_skill_evals(root, skill_id: str) -> list[TestResult]:
+def run_skill_evals(root, skill_id: str, baseline: bool = False) -> list[TestResult]:
+    """Run a skill's cases. With `baseline`, every case also runs with skills
+    disabled; the detail then says whether the case discriminates (passes with
+    the skill, fails without) or not (passes either way: it proves nothing
+    about the skill)."""
     cases, err = load_cases(root, skill_id)
     if err:
         return [TestResult("agent-eval", f"{skill_id}:evals.json", "FAIL", err)]
     res: list[TestResult] = []
     for c in cases:
-        res += run_agent_eval(root, skill_id, c["prompt"], c["expect"], c["name"])
+        with_skill = run_agent_eval(root, skill_id, c["prompt"], c.get("expect"), c["name"],
+                                    expect_exact=c.get("expect_exact"))
+        res += with_skill
+        if not baseline:
+            continue
+        control = run_agent_eval(root, skill_id, c["prompt"], c.get("expect"), c["name"],
+                                 baseline=True, expect_exact=c.get("expect_exact"))[0]
+        w = with_skill[0]
+        if control.status in ("UNAVAILABLE", "FAIL") and "expected_missing" not in control.detail:
+            res.append(control)          # the control itself did not run
+        elif w.status == "PASS":
+            verdict = ("DISCRIMINATING: fails without the skill" if control.status == "FAIL"
+                       else "NON-DISCRIMINATING: passes without the skill too")
+            res.append(TestResult("agent-eval", f"{skill_id}:{c['name']}:control",
+                                  "PASS" if control.status == "FAIL" else "SKIPPED", verdict))
+        else:
+            res.append(TestResult("agent-eval", f"{skill_id}:{c['name']}:control",
+                                  "SKIPPED", f"with-skill run {w.status}; control not interpreted"))
+    return res
+
+
+# -- trigger evals: does the installed description make the agent load the skill?
+
+def detect_trigger(events, skill_id: str) -> bool | None:
+    """True/False at the first tool call of a claude stream-json event stream
+    (True only if it is the Skill tool naming `skill_id`); False when the
+    agent answers without any tool; None if the stream ends inconclusively."""
+    for ev in events:
+        if ev.get("type") == "assistant":
+            for item in ev.get("message", {}).get("content", []):
+                if item.get("type") == "tool_use":
+                    inp = item.get("input") or {}
+                    return item.get("name") == "Skill" and str(inp.get("skill", "")).split(":")[-1] == skill_id
+        elif ev.get("type") == "result":
+            return False
+    return None
+
+
+def _stream_events(proc):
+    for line in proc.stdout:
+        try:
+            yield json.loads(line)
+        except json.JSONDecodeError:
+            continue
+
+
+def run_trigger_query(query: str, skill_id: str, timeout: int = 120) -> bool | None:
+    """One claude -p run in an empty temp dir; stopped at the first tool call."""
+    import os
+    import threading
+    env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
+    with tempfile.TemporaryDirectory(prefix="so-trigger-") as td:
+        proc = subprocess.Popen(
+            ["claude", "-p", query, "--output-format", "stream-json", "--verbose"],
+            cwd=td, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
+        timer = threading.Timer(timeout, proc.kill)
+        timer.start()
+        try:
+            return detect_trigger(_stream_events(proc), skill_id)
+        finally:
+            timer.cancel()
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait()
+
+
+def load_triggers(root, skill_id: str) -> tuple[list[dict], str | None]:
+    f = Path(root) / "skills" / skill_id / "tests" / "triggers.json"
+    if not f.is_file():
+        return [], None
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [], f"cannot read {f.name}: {exc}"
+    if not isinstance(data, list) or not data:
+        return [], f"{f.name}: expected a non-empty list"
+    for i, c in enumerate(data):
+        if not (isinstance(c, dict) and isinstance(c.get("query"), str) and c["query"].strip()
+                and isinstance(c.get("should_trigger"), bool)):
+            return [], f"{f.name}: item {i} needs a query string and a boolean should_trigger"
+    if not any(c["should_trigger"] for c in data) or all(c["should_trigger"] for c in data):
+        return [], f"{f.name}: needs both should-trigger and should-not-trigger queries"
+    return data, None
+
+
+def skills_with_triggers(root) -> list[str]:
+    base = Path(root) / "skills"
+    if not base.is_dir():
+        return []
+    return sorted(d.name for d in base.iterdir() if (d / "tests" / "triggers.json").is_file())
+
+
+def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
+    cases, err = load_triggers(root, skill_id)
+    if err:
+        return [TestResult("trigger-eval", f"{skill_id}:triggers.json", "FAIL", err)]
+    if not agent_binary("claude"):
+        return [TestResult("trigger-eval", f"{skill_id}:triggers", "UNAVAILABLE",
+                           "needs the claude CLI (stream-json tool events)")]
+    res: list[TestResult] = []
+    for i, c in enumerate(cases, 1):
+        outcomes = [run_trigger_query(c["query"], skill_id) for _ in range(max(1, runs))]
+        known = [o for o in outcomes if o is not None]
+        label = f"{skill_id}:{'should' if c['should_trigger'] else 'should-not'}-trigger-{i}"
+        if not known:
+            res.append(TestResult("trigger-eval", label, "FAIL",
+                                  f"inconclusive (no tool event or result): {c['query'][:60]}"))
+            continue
+        rate = sum(known) / len(known)
+        ok = (rate >= 0.5) == c["should_trigger"]
+        res.append(TestResult("trigger-eval", label, "PASS" if ok else "FAIL",
+                              f"triggered {sum(known)}/{len(known)}: {c['query'][:70]}"))
     return res
 
 

@@ -99,6 +99,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--skill", default=None)
     p.add_argument("--all", action="store_true",
                    help="run tests/evals.json of every skill that ships one")
+    p.add_argument("--baseline", action="store_true",
+                   help="also run each case with skills disabled (control)")
+    p.add_argument("--triggers", action="store_true",
+                   help="run tests/triggers.json: does the description load the skill?")
+    p.add_argument("--runs", type=int, default=1,
+                   help="runs per trigger query (>=50%% must agree)")
     p.add_argument("--prompt", default=None)
     p.add_argument("--expect", action="append", default=[])
     p = sub.add_parser("fix", help="repair proposals; dry-run unless --apply")
@@ -189,6 +195,7 @@ def _audit(args, root, out) -> int:
         audit = audit_all(root, args.profile, only=only or None)
     audit["regressions"] = reporting.compare_snapshot(audit, root,
                                                       out and str(out))
+    audit["listing"] = reporting.listing_budget(audit)
     if args.save:
         p = reporting.save_snapshot(audit, root, out and str(out))
         print(f"snapshot → {p}")
@@ -224,6 +231,15 @@ def _print_audit(audit):
         print(f"cycles: {audit['cycles']}")
     for r in audit.get("regressions") or []:
         print(f"regression: {r}")
+    lb = audit.get("listing")
+    if lb and lb["skills"] > 1:
+        big = ", ".join(f"{x['id']} {x['chars']}" for x in lb["largest"][:3])
+        print(f"listing: {lb['skills']} skills add {lb['description_chars']} description chars "
+              f"(≈{lb['est_tokens']} tokens, chars/4) to every session; largest: {big}")
+        print("         Claude Code caps an entry at 1,536 chars and the listing at 1% of the "
+              "context window, dropping the least-used descriptions on overflow; /doctor shows your number")
+        if lb["over_entry_cap"]:
+            print(f"         OVER the entry cap: {', '.join(lb['over_entry_cap'])}")
 
 
 def _overlap(args, root, out) -> int:
@@ -298,20 +314,27 @@ def _eval(args, root) -> int:
         print("eval: --prompt applies to a single --skill")
         return 2
     res = []
-    if args.all:
+    if args.triggers:
+        skills = (evaluator.skills_with_triggers(root) if args.all else [args.skill])
+        if not skills:
+            print("no skill ships tests/triggers.json; nothing to run")
+            return 0
+        for sid in skills:
+            res += evaluator.run_trigger_evals(root, sid, args.runs)
+    elif args.all:
         skills = evaluator.skills_with_evals(root)
         if not skills:
             print("no skill ships tests/evals.json; nothing to run")
             return 0
         for sid in skills:
-            res += evaluator.run_skill_evals(root, sid)
+            res += evaluator.run_skill_evals(root, sid, args.baseline)
     elif args.prompt:
         res = evaluator.run_agent_eval(root, args.skill, args.prompt,
                                        args.expect)
     else:
         cases, err = evaluator.load_cases(root, args.skill)
         if cases or err:
-            res = evaluator.run_skill_evals(root, args.skill)
+            res = evaluator.run_skill_evals(root, args.skill, args.baseline)
         else:
             res = evaluator.run_agent_eval(
                 root, args.skill,
@@ -321,6 +344,10 @@ def _eval(args, root) -> int:
         print(json.dumps([r.to_dict() for r in res], indent=1))
     for r in res:
         print(f"{r.status:<11} {r.name}: {r.detail}")
+    weak = [r for r in res if r.name.endswith(":control") and r.detail.startswith("NON-DISC")]
+    if weak:
+        print(f"note: {len(weak)} case(s) also pass without the skill; "
+              "they do not show that the skill matters")
     return 1 if any(r.status == "FAIL" for r in res) else 0
 
 

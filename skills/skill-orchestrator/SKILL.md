@@ -53,9 +53,13 @@ skills/skill-orchestrator/scripts/skill-orchestrator doctor
    with file+line evidence. Similarity scores are signals, never proof.
 5. `test --all` → static, routing, conflict, integration tiers run for real.
    `eval --skill X` / `eval --all` run the cases in `skills/X/tests/evals.json`
-   (`{name, prompt, expect[]}`) through an installed agent CLI; without one
-   it reports UNAVAILABLE, and a run with no expectations is SKIPPED —
-   fabricated passes are forbidden. Eval results never raise the static score.
+   (`{name, prompt, expect[] | expect_exact[]}`) through an installed agent CLI;
+   without one it reports UNAVAILABLE, and a run with no expectations is SKIPPED —
+   fabricated passes are forbidden. `--baseline` repeats each case with all skills
+   disabled: a case that passes either way is NON-DISCRIMINATING and proves nothing
+   about the skill. `--triggers` runs `tests/triggers.json` and checks whether the
+   installed description makes the agent load the skill. Eval results never raise the
+   static score.
 
 Only then, with approval:
 

@@ -304,6 +304,150 @@ homepage: https://x.dev
                     r = evaluator.run_agent_eval(root, "alpha", "p", None, "smoke")
                     self.assertEqual(r[0].status, "SKIPPED")
 
+    # 16c baseline control: discriminating vs non-discriminating, honest gating
+    def test_baseline_control_and_trigger_detection(self):
+        import json as _json
+        import subprocess as _sp
+        from unittest import mock
+        from skill_orchestrator import evaluator
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            tdir = root / "skills" / "alpha" / "tests"
+            tdir.mkdir(parents=True)
+            (tdir / "evals.json").write_text(_json.dumps(
+                [{"name": "c1", "prompt": "p", "expect": ["NEEDS-DECISION"]}]))
+
+            def run_with(answer_with, answer_without):
+                def fake(cmd, **kw):
+                    ans = answer_without if "--disable-slash-commands" in cmd else answer_with
+                    return mock.Mock(returncode=0, stderr="",
+                                     stdout=_json.dumps({"result": ans}))
+                return fake
+            with mock.patch.object(evaluator, "agent_binary", lambda w: "/usr/bin/claude"):
+                with mock.patch.object(_sp, "run", run_with("NEEDS-DECISION", "I would ask")):
+                    r = evaluator.run_skill_evals(root, "alpha", baseline=True)
+                    self.assertEqual([x.status for x in r], ["PASS", "PASS"])
+                    self.assertIn("DISCRIMINATING: fails", r[1].detail)
+                with mock.patch.object(_sp, "run", run_with("NEEDS-DECISION", "NEEDS-DECISION")):
+                    r = evaluator.run_skill_evals(root, "alpha", baseline=True)
+                    self.assertEqual(r[1].status, "SKIPPED")
+                    self.assertIn("NON-DISCRIMINATING", r[1].detail)
+                # no baseline requested -> no control row
+                with mock.patch.object(_sp, "run", run_with("NEEDS-DECISION", "x")):
+                    self.assertEqual(len(evaluator.run_skill_evals(root, "alpha")), 1)
+            # codex cannot run the control: UNAVAILABLE, never a fake result
+            with mock.patch.object(evaluator, "agent_binary",
+                                   lambda w: None if w == "claude" else "/usr/bin/codex"):
+                r = evaluator.run_agent_eval(root, "alpha", "p", ["x"], "c1", baseline=True)
+                self.assertEqual(r[0].status, "UNAVAILABLE")
+
+        skill_call = {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "ci-triage"}}]}}
+        other_skill = {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Skill", "input": {"skill": "review-followup"}}]}}
+        bash_call = {"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "name": "Bash", "input": {"command": "ls"}}]}}
+        text_only = {"type": "assistant", "message": {"content": [{"type": "text", "text": "hi"}]}}
+        done = {"type": "result"}
+        d = evaluator.detect_trigger
+        self.assertIs(d([skill_call], "ci-triage"), True)
+        self.assertIs(d([{"type": "system"}, skill_call], "ci-triage"), True)
+        self.assertIs(d([other_skill], "ci-triage"), False)
+        self.assertIs(d([bash_call, skill_call], "ci-triage"), False)   # first tool decides
+        self.assertIs(d([text_only, done], "ci-triage"), False)         # answered without tools
+        self.assertIsNone(d([text_only], "ci-triage"))                  # stream ended early
+
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "skills" / "alpha" / "tests"
+            f.mkdir(parents=True)
+            good = [{"query": "a", "should_trigger": True}, {"query": "b", "should_trigger": False}]
+            (f / "triggers.json").write_text(_json.dumps(good))
+            self.assertEqual(evaluator.load_triggers(Path(td), "alpha")[1], None)
+            self.assertEqual(evaluator.skills_with_triggers(Path(td)), ["alpha"])
+            for bad in ([], [{"query": "a", "should_trigger": True}],     # no negatives
+                        [{"query": "a", "should_trigger": "yes"}, {"query": "b", "should_trigger": False}],
+                        [{"query": " ", "should_trigger": True}, {"query": "b", "should_trigger": False}]):
+                (f / "triggers.json").write_text(_json.dumps(bad))
+                self.assertTrue(evaluator.load_triggers(Path(td), "alpha")[1], bad)
+            (f / "triggers.json").write_text(_json.dumps(good))
+            with mock.patch.object(evaluator, "agent_binary", lambda w: "/usr/bin/claude"):
+                with mock.patch.object(evaluator, "run_trigger_query",
+                                       lambda q, s, timeout=120: q == "a"):
+                    r = evaluator.run_trigger_evals(Path(td), "alpha")
+                    self.assertEqual([x.status for x in r], ["PASS", "PASS"])
+                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120: True):
+                    r = evaluator.run_trigger_evals(Path(td), "alpha")
+                    self.assertEqual([x.status for x in r], ["PASS", "FAIL"])  # negative fired
+                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120: None):
+                    self.assertEqual(evaluator.run_trigger_evals(Path(td), "alpha")[0].status, "FAIL")
+
+    # 16d expect_exact is case-sensitive; expect is not; validation accepts either
+    def test_expect_exact_is_case_sensitive(self):
+        import json as _json
+        import subprocess as _sp
+        from unittest import mock
+        from skill_orchestrator import evaluator
+
+        def fake(answer):
+            return mock.Mock(returncode=0, stderr="", stdout=_json.dumps({"result": answer}))
+        with mock.patch.object(evaluator, "agent_binary", lambda w: "/usr/bin/claude"):
+            with mock.patch.object(_sp, "run", return_value=fake("this is a dependency problem")):
+                r = evaluator.run_agent_eval(Path("."), "x", "p", ["DEPENDENCY"], "a")
+                self.assertEqual(r[0].status, "PASS")                    # case-insensitive
+                r = evaluator.run_agent_eval(Path("."), "x", "p", None, "a",
+                                             expect_exact=["DEPENDENCY"])
+                self.assertEqual(r[0].status, "FAIL")                    # prose is not the token
+            with mock.patch.object(_sp, "run", return_value=fake("Cause: DEPENDENCY")):
+                r = evaluator.run_agent_eval(Path("."), "x", "p", None, "a",
+                                             expect_exact=["DEPENDENCY"])
+                self.assertEqual(r[0].status, "PASS")
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "skills" / "alpha" / "tests"
+            f.mkdir(parents=True)
+            ok = [{"name": "c", "prompt": "p", "expect_exact": ["X"]}]
+            (f / "evals.json").write_text(_json.dumps(ok))
+            self.assertEqual(evaluator.load_cases(Path(td), "alpha")[1], None)
+            for bad in ([{"name": "c", "prompt": "p"}],
+                        [{"name": "c", "prompt": "p", "expect_exact": []}],
+                        [{"name": "c", "prompt": "p", "expect_exact": [""]}],
+                        [{"name": "c", "prompt": "p", "expect_exact": "X"}]):
+                (f / "evals.json").write_text(_json.dumps(bad))
+                self.assertTrue(evaluator.load_cases(Path(td), "alpha")[1], bad)
+
+    # 16e Claude Code extension fields: warn when portable, host-tier info under claude;
+    #     angle brackets in a description are reported (Claude Code shows them escaped)
+    def test_claude_code_fields_and_angle_brackets(self):
+        text = VALID.format(name="alpha").replace(
+            "name: alpha", "name: alpha\nargument-hint: \"[mode]\"", 1)
+        repo = make_repo(self.tmp, {"alpha": text})
+        (repo / "skills/alpha/references").mkdir()
+        (repo / "skills/alpha/references/one.md").write_text("# one")
+        sk = Discovery(repo).skills()["alpha"]
+        portable = [f for f in validate_skill(sk, "portable").findings if "argument-hint" in f.message]
+        claude = [f for f in validate_skill(sk, "claude").findings if "argument-hint" in f.message]
+        self.assertEqual([(f.check, f.severity) for f in portable], [("meta.unknown-field", "warn")])
+        self.assertIn("hard error", portable[0].message)
+        self.assertEqual([(f.check, f.severity) for f in claude], [("host.claude-code-field", "info")])
+
+        bad = VALID.format(name="beta").replace("description:", "description: score >= 90 and a -> b.", 1)
+        repo2 = make_repo(Path(tempfile.mkdtemp(prefix="so-test-")), {"beta": bad})
+        self.addCleanup(shutil.rmtree, repo2, ignore_errors=True)
+        (repo2 / "skills/beta/references").mkdir()
+        (repo2 / "skills/beta/references/one.md").write_text("# one")
+        found = [f.check for f in validate_skill(Discovery(repo2).skills()["beta"]).findings]
+        self.assertIn("content.angle-brackets", found)
+
+    # 16f listing budget counts descriptions and flags entries over the 1,536 cap
+    def test_listing_budget(self):
+        from skill_orchestrator.reporting import listing_budget
+        audit = {"catalog": {"skills": [
+            {"id": "a", "description": "x " * 10}, {"id": "b", "description": "y" * 2000}]}}
+        lb = listing_budget(audit)
+        self.assertEqual(lb["skills"], 2)
+        self.assertEqual(lb["over_entry_cap"], ["b"])
+        self.assertEqual(lb["largest"][0], {"id": "b", "chars": 2000})
+        self.assertEqual(lb["est_tokens"], lb["description_chars"] // 4)
+
     # 17 bad symlink → skipped, no crash
     def test_bad_symlink(self):
         repo = make_repo(self.tmp, {"alpha": VALID.format(name="alpha")})

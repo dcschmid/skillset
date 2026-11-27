@@ -143,3 +143,24 @@ def _tasks(audit: dict):
     for cyc in audit["cycles"]:
         out.append(("P0", f"break dependency cycle {'→'.join(cyc)}"))
     return out
+
+
+# Claude Code lists every skill's name and description in context on every turn.
+# Docs (code.claude.com/docs/en/skills, verified 2026-11-27): each entry's
+# description + when_to_use is cut at 1,536 characters, and the whole listing is
+# held to a budget of 1% of the context window; on overflow the descriptions of
+# the least-used skills are dropped, which removes the keywords used for matching.
+LISTING_ENTRY_CAP = 1536
+
+
+def listing_budget(audit: dict) -> dict:
+    """Size of the skill listing this collection adds. Token figures are a
+    chars/4 estimate, not a measurement: /doctor shows the real number."""
+    rows = sorted(
+        ((len(" ".join(str(s.get("description") or "").split())), s["id"])
+         for s in audit["catalog"]["skills"]), reverse=True)
+    total = sum(c for c, _ in rows)
+    return {"skills": len(rows), "description_chars": total,
+            "est_tokens": total // 4,
+            "over_entry_cap": [n for c, n in rows if c > LISTING_ENTRY_CAP],
+            "largest": [{"id": n, "chars": c} for c, n in rows[:5]]}

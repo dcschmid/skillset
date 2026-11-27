@@ -83,15 +83,40 @@ tests and evaluating agent behavior are separate steps.
 ```bash
 python3 scripts/skill-orchestrator eval --skill semgrep-security
 python3 scripts/skill-orchestrator eval --all
+python3 scripts/skill-orchestrator eval --all --baseline      # control: skills disabled
+python3 scripts/skill-orchestrator eval --skill ci-triage --triggers --runs 2
 python3 scripts/skill-orchestrator eval --skill X --prompt "..." --expect WORD
 ```
 
 A skill ships cases in `skills/<name>/tests/evals.json`: a list of
-`{"name", "prompt", "expect": ["..."]}`. A case passes only when every expected
-string appears in the agent's answer (case-insensitive; for `claude`, the
-`result` field, not run metadata). A run without expectations is `SKIPPED`,
-because nothing was asserted. Results are model output and can vary between
-runs; they are not counted in the static audit score. Prompts must be
-self-contained, since the agent starts in an empty directory. In `claude -p`
-the agent is not granted permission to read files, so it cannot open a skill's
+`{"name", "prompt", "expect": ["..."]}`. `expect` matches case-insensitively;
+`expect_exact` is case-sensitive, for vocabulary that is also ordinary English. A
+case passes only when every expected string appears in the agent's answer (for
+`claude`, the `result` field, not run metadata). A run without expectations is
+`SKIPPED`, because nothing was asserted. Results are model output and can vary
+between runs; they are not counted in the static audit score. Prompts must be
+self-contained, since the agent starts in an empty directory. In `claude -p` the
+agent is not granted permission to read files, so it cannot open a skill's
 `references/`: a case can only assert what `SKILL.md` itself states.
+
+**Baseline control (`--baseline`, Claude CLI only).** Every case is repeated with all
+skills disabled (`--disable-slash-commands`). The extra `:control` row says
+`DISCRIMINATING` (passes with the skill, fails without) or `NON-DISCRIMINATING`
+(passes either way, so it does not show that the skill matters). In this
+collection's first round 5 of 13 cases were non-discriminating: ordinary English
+words as expectations, or the answer given away in the prompt.
+
+**Trigger evals (`--triggers`).** `tests/triggers.json` is a list of
+`{"query", "should_trigger"}`. Each query runs once (`--runs N` for a majority
+vote) in an empty directory; the result is PASS when the agent's first tool call is
+the Skill tool naming this skill exactly when `should_trigger` says so. It tests
+the *installed* description in competition with every other installed skill, so
+write realistic requests and near-miss negatives.
+
+## Listing budget
+
+`audit --all` ends with a `listing:` line: how many description characters the
+collection adds to every session (chars/4 as a token estimate). Claude Code caps
+each entry (`description` plus `when_to_use`) at 1,536 characters and holds the
+listing to 1% of the context window, dropping the least-used descriptions on
+overflow. `/doctor` shows the real number for a session.

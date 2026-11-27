@@ -22,6 +22,15 @@ from pathlib import Path
 STANDARD_FIELDS = {"name", "description", "license", "compatibility",
                    "metadata", "allowed-tools"}
 CLAUDE_EXTRA = {"allowed-tools"}          # also in standard but Claude-first
+# Claude Code accepts these on top of the open standard (code.claude.com/docs/en/skills,
+# frontmatter reference, verified 2026-11-27). claude.ai uploads, the Skills API and
+# package_skill.py accept only the standard's fields and fail with a hard error
+# ("Unexpected key(s) in SKILL.md frontmatter: argument-hint").
+CLAUDE_CODE_FIELDS = {
+    "argument-hint", "arguments", "when_to_use", "disable-model-invocation",
+    "user-invocable", "disallowed-tools", "hooks", "model", "effort", "context",
+    "agent", "background", "shell", "paths",
+}
 CODEX_HINT_PATH = "agents/openai.yaml"
 REPO_CONVENTIONS_DOC = "AGENTS.md"
 
@@ -142,6 +151,12 @@ def _check_description(rep, fm_data):
                                     "error",
                                     f"`description` exceeds {DESC_MAX} chars",
                                     f"len={len(desc)}"))
+    if re.search(r"[<>]", desc):
+        rep.findings.append(Finding(
+            "content.angle-brackets", "repo", "info",
+            "description contains `<` or `>`: Claude Code lists them as "
+            "`&lt;` / `&gt;` (docs); use words, `→` or square brackets",
+            ", ".join(sorted(set(re.findall(r".{0,14}[<>].{0,14}", desc)))[:2])))
     low = desc.lower()
     if not any(h in low for h in DESC_TRIGGER_HINTS):
         rep.findings.append(Finding(
@@ -198,6 +213,20 @@ def _check_fields(rep, fm_data, profile):
         if profile == "codex" and key in ("metadata",):
             rep.findings.append(Finding("host.codex-metadata", "host", "info",
                                         "metadata carries Codex host data"))
+            continue
+        if key in CLAUDE_CODE_FIELDS:
+            if profile == "claude":
+                rep.findings.append(Finding(
+                    "host.claude-code-field", "host", "info",
+                    f"`{key}` is a Claude Code extension: valid here, but "
+                    "claude.ai uploads and the Skills API reject it", key))
+            else:
+                rep.findings.append(Finding(
+                    "meta.unknown-field", "unknown", "warn",
+                    f"`{key}` is a Claude Code extension, not part of the open "
+                    "standard: claude.ai uploads and the Skills API reject "
+                    "unexpected keys with a hard error (Claude Code docs). Fine "
+                    "for Claude Code; use --profile claude to treat it as host-tier", key))
             continue
         rep.findings.append(Finding(
             "meta.unknown-field", "unknown", "warn",
