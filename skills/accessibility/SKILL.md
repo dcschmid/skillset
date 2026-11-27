@@ -25,6 +25,12 @@ current · **WCAG-EM 2.0** (Group Note 2026-07-23) for audits · **EN 301 549
 v3.2.1** for EU/BFSG/BITV mapping · axe-core 4.14.0 · WCAG 3.0 = Working
 Draft, observation only, NEVER a requirement source.
 
+## Scope
+
+Owns the accessibility layer on any surface. Do not use it for framework
+idioms (the framework skills own those) or for visual-originality review;
+it checks accessibility only.
+
 ## Prime Directive
 
 Fix the source, not the scanner. Accessibility is decided by semantics,

@@ -22,6 +22,12 @@ Baselines (probe live; never trust these over the project's lockfile):
 **MSW 3.0.5** · **Lighthouse 13.6.0 / @lhci/cli 0.16.1** · Node 22 LTS ·
 probed 2026-11-14 (`references/standards.md`).
 
+## Scope
+
+Testing and QA of web projects. Do not use it for security audits
+(ultimate-security-hardening) or for reviewing a diff's quality
+(ultimate-code-review), and do not migrate a project's test framework.
+
 ## Prime Directive
 
 Extend, never replace. Analyze what exists before adding anything. Fix the

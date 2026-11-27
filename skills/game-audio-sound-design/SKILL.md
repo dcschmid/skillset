@@ -68,6 +68,7 @@ stays `NOT_TESTED`; creative quality → `AUDIO_REVIEW_REQUIRED` always.
 | Task | Read | Run |
 |---|---|---|
 | setup unknown / "is audio ready?" | references/installation.md | `audio_doctor.py` |
+| project lifecycle, which stage/tool comes next | references/audio-pipeline.md | stage scripts |
 | SFX/music generation, prompts | references/sound-design.md, music-production.md, game-audio-forge.md | `gaf_adapter.py` |
 | adaptive/interactive music | references/adaptive-music.md | audit+plan |
 | spatial/positional/split-screen | references/spatial-audio.md | engine adapter |
@@ -82,6 +83,8 @@ stays `NOT_TESTED`; creative quality → `AUDIO_REVIEW_REQUIRED` always.
 
 ## Boundaries (hard)
 
+- Do not use it for non-audio asset pipelines (textures, meshes, shaders:
+  game-asset-pipeline-shaders) or to pick a game engine.
 - Generation belongs to game-audio-forge ONLY — no second platform, no
   model weights in this repo, no touching backend files unasked.
 - `--bpm` does not move ACE-Step tempo (measured): for sync work trust

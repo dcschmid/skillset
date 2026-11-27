@@ -90,7 +90,9 @@ makes prioritization honest.
 Run applicable modules from `references/audit-modules.md` (§A auth, §B
 authz, §C injection, §D XSS, §E browser/CSRF, §F API, §G secrets,
 §H crypto, §I config, §J errors/logging) + dependency layer
-(`references/dependency-security.md`). Tool orchestration and exact CLI
+(`references/dependency-security.md`). Judgment calls for auth/authz:
+`references/auth-security.md`; client-side sinks per stack (§D/§E):
+`references/frontend-security.md`. Tool orchestration and exact CLI
 syntax: `references/security-tooling.md`. Fallback scanners in
 `scripts/run-security-audit.sh` run everywhere; tools upgrade coverage,
 their absence never cancels a check.
@@ -134,6 +136,9 @@ Write `security-report.md`, `security-findings.json`, `security-fixes.md`,
 → dated suffix). Release verdict is only `PASS` when every critical check
 actually ran; gaps ⇒ `INCOMPLETE`. Secrets masked, commit pinned, untested
 areas named. Templates: `templates/`.
+Cite OWASP/ASVS/CWE/CVSS and other standards only with the version and
+status listed in `references/security-standards.md` (probe before citing;
+draft or RC editions are labelled, never mixed in silently).
 
 ## Binding gates (all modes)
 

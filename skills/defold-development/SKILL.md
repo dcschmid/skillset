@@ -23,6 +23,12 @@ future releases live in `references/version-compatibility.md`. This skill is
 **not** tied to any genre or art style: identify both first, then load only
 what the task needs.
 
+## Scope
+
+Defold projects and Defold questions only. Do not use it for Godot or other
+engines (engine skills are exclusive), or for engine-agnostic texture,
+shader-cost or glTF pipeline rules (game-asset-pipeline-shaders).
+
 ## Prime Directive
 
 Before changing anything: **read the actual project**. `game.project`,

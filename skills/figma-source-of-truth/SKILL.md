@@ -45,6 +45,13 @@ This policy binds only where Figma is the authority. Establish that first:
 5. Divergence is a report, not a redesign: state where code and design
    disagree, which side should change, and let the design owner decide.
 
+## Verdict
+
+A UI change is `PASS` only when every token, variant and component traces to
+a Figma node or Code Connect component. An untraceable value is `FAIL`. A
+disagreement between design and code that only the design owner can settle is
+`REVIEW_REQUIRED`. State the verdict with the nodes or files that back it.
+
 ## Evidence
 
 - **Read:** Figma files/exports, Code Connect config, existing component

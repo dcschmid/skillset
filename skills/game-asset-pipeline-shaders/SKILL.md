@@ -32,6 +32,13 @@ Engine-specific detail lives ONLY in adapters
 engine compatibility ships unverified. No original asset is mutated without
 dry-run + backup. A test that did not run is reported as not run.
 
+## When to use
+
+Use when assets move between creation and the engine: material, texture,
+shader, glTF/GLB, import-setting and GPU/VRAM-budget work, in any engine. Do
+not use it for modeling or rigging, engine gameplay code, or audio assets;
+the ownership table below says who does.
+
 ## Ownership boundaries (do not duplicate other skills)
 
 | Area | Owner |

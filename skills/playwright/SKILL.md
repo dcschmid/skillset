@@ -2,8 +2,10 @@
 name: playwright
 description: >
     Automate a real browser from the terminal for UI exploration, navigation,
-    snapshots and interaction debugging. Triggers on "open this page", UI
-    reproduction, screenshot evidence, and manual-flow debugging.
+    snapshots and interaction debugging. Use when asked to open a page in a
+    real browser, reproduce a UI interaction, or capture screenshot or trace
+    evidence. Triggers on "open this page", UI reproduction, and manual-flow
+    debugging.
 ---
 # Browser automation with Playwright
 

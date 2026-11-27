@@ -48,7 +48,14 @@ Take the first rung that fully solves the task:
 
 Understand before editing: read the code paths involved — callers, tests,
 config, interfaces, data flow, blast radius. A decision is never made on
-line count alone.
+line count alone. Rung details, the floor and per-stack clauses:
+[references/engineering-ladder.md](references/engineering-ladder.md).
+
+## Scope
+
+Applies to code and technical-change tasks. Do not apply it to prose, design
+or plain questions, and do not use it to talk the user out of something they
+explicitly asked for: explicit requests and repository rules outrank it.
 
 ## Never cut
 
@@ -66,6 +73,8 @@ proportionate test or assert-based self-check.
 | full (default) | Ladder + codebase understanding + leanest complete solution + side-effect check + proportionate tests. |
 | ultra | Full + audit the request itself: name over-engineering, cut unrequested features/config, prefer deleting code — never cut explicitly requested functionality. |
 | off | Lean rules silent; project and safety rules stay active. |
+
+Mode and per-platform behavior: [references/modes.md](references/modes.md).
 
 ## Commands
 
@@ -85,6 +94,9 @@ ownership of their domain checks (code review → ultimate-code-review, quality
 ultimate-testing-qa, security → ultimate-security-hardening, framework and
 engine skills their stacks). Works standalone when those are absent. Deletion
 beats addition; addition must earn its place.
+
+Worked scenarios S1–S10 that the rules are checked against:
+[references/scenarios.md](references/scenarios.md).
 
 Shortcut with a known limit → comment
 `shortcut: <the limit>, <when to upgrade>`.

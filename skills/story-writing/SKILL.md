@@ -11,6 +11,13 @@ metadata:
 
 Use the author's requested language and point of view. Where available, compose with the general `human-writing` skill for language and fidelity. Author decisions and confirmed canon govern every phase.
 
+## When to use
+
+Use for fiction: short stories and novels, their arcs, bibles, chapter and
+scene plans, characters, dialogue, pacing and continuity. Do not use it for
+articles or other factual writing (article-writing), or for polishing the
+prose of a text that has no story structure to plan or check (human-writing).
+
 | Task | References |
 | --- | --- |
 | Plan a story or discuss changes | [Story planning](references/story-planning.md), [Story bible](references/story-bible.md) |

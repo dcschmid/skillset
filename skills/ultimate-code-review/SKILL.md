@@ -20,6 +20,13 @@ Read-only toward the project unless `--fix` is explicitly asked. The
 deterministic layer is `scripts/` (stdlib Python 3, zero deps); judgment is
 axis agents. Reports render only what ran.
 
+## Scope
+
+Reviews a diff, commit, range, file, repo or PR. Do not use it to implement
+changes (only `--fix` after a review and an explicit ask), to answer reviewer
+comments on your own PR (review-followup), or to diagnose a failing pipeline
+(ci-triage).
+
 ## Prime rules
 
 1. **Evidence or it's a lead.** Every finding cites `file:line` + quoted
@@ -85,7 +92,10 @@ arbitrary pick. Full flag list + mapping: `README.md`.
 needs-verification`. Gate blocks only open + confirmed/strong-evidence at
 the level; unverified = warning. Details + examples:
 `references/severity-model.md`. Axis briefs: `agents/`. Deeper method docs
-loaded only when an axis runs: `references/`.
+loaded only when needed: `references/review-methodology.md` (axis
+independence, how to judge), `references/report-schema.md` (finding/report
+contract behind `validate_findings.py`), `references/skill-integrations.md`
+(optional one-way delegation to sibling skills).
 
 ## Scripts (stdlib-only, read-only toward the project)
 

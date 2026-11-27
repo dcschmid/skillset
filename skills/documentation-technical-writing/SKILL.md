@@ -10,6 +10,12 @@ Code is the source of truth; docs follow it. Extend existing doc systems and
 toolchains — never impose a new one. Every claim carries an evidence tier; a
 check that never ran is NOT RUN, never a fake PASS.
 
+## Scope
+
+Documentation that describes a project: READMEs, API docs, ADRs, guides.
+Do not use it to edit source code (only on an explicit request) or for
+articles and prose-voice work (article-writing, human-writing).
+
 ## Mode gate (pick the spine first)
 
 | Action | Trigger | Spine |

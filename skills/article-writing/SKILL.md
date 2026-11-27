@@ -11,6 +11,14 @@ metadata:
 
 Use the intended audience, purpose and publication format to guide the work. Where available, use `human-writing` for language, voice and fidelity. Source passages and author-supplied experience bound what the draft can assert.
 
+## When to use
+
+Use for articles, tutorials, interviews, editorials, devlogs and researched
+long-form pieces that make factual or technical claims. Do not use it for
+fiction (story-writing), for reworking the voice of a text that needs no
+research or claim checking (human-writing), or for README and API
+documentation.
+
 | Task | References |
 | --- | --- |
 | Plan and draft | [Article planning](references/article-planning.md), [Article structure](references/article-structure.md) |
