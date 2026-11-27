@@ -151,15 +151,21 @@ def repeated_phrases(text: str, n: int = 3, min_count: int = 2, max_report: int 
     """Repeated word n-grams (default trigrams) worth flagging. Stopword-only
     grams and protected spans are noise and dropped."""
     clean, _ = strip_code(text)
-    toks = [w.lower() for w in WORD_RE.findall(clean)]
     counts: dict[str, int] = {}
-    for i in range(len(toks) - n + 1):
-        gram = toks[i : i + n]
-        if all(_STOP.match(t) for t in gram):
+    # Prose blocks only: headings and table rows repeat by design (templated docs), and an
+    # n-gram must not run across a block boundary into the next paragraph.
+    for block in re.split(r"\n\s*\n", clean):
+        b = block.lstrip()
+        if b.startswith(("#", "|")):
             continue
-        if any(len(t) > 20 for t in gram):
-            continue
-        counts[" ".join(gram)] = counts.get(" ".join(gram), 0) + 1
+        toks = [w.lower() for w in WORD_RE.findall(block)]
+        for i in range(len(toks) - n + 1):
+            gram = toks[i : i + n]
+            if all(_STOP.match(t) for t in gram):
+                continue
+            if any(len(t) > 20 for t in gram):
+                continue
+            counts[" ".join(gram)] = counts.get(" ".join(gram), 0) + 1
     hits = [(g, c) for g, c in counts.items() if c >= min_count]
     hits.sort(key=lambda gc: -gc[1])
     return hits[:max_report]

@@ -218,9 +218,8 @@ def scan(text: str, lang: str | None = None, max_findings: int = 400) -> list[Fi
             out.append(Finding("rhythm", line, col, f"cv={r['cv']} mean={r['mean']}w",
                                RULES["rhythm"][2], "Vary sentence length; split or merge one or two."))
     for gram, cnt in repeated_phrases(text, min_count=3):
-        first = gram.split()[0]
-        at = text.lower().find(first.lower())
-        line, col = _locate(max(at, 0), offs)
+        m = re.search(r"\W+".join(re.escape(w) for w in gram.split()), text, re.I)
+        line, col = _locate(m.start() if m else 0, offs)
         out.append(Finding("repetition", line, col, f"\u201c{gram}\u201d ×{cnt}", RULES["repetition"][2],
                            "Keep one instance or merge the duplicates."))
     if len(re.findall(r"!", text)) >= 4:

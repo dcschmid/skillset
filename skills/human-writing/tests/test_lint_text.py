@@ -121,6 +121,12 @@ r3 = subprocess.run([sys.executable, str(HERE.parent / "scripts/lint_text.py"), 
                     capture_output=True, text=True)
 check("cli-missing-file", r3.returncode == 2)
 
+# repetition: templated headings/tables repeat by design; real prose repeats are reported at the phrase
+templ = "# Install and examples\n\nBody one.\n\n## Install and examples\n\nBody two.\n\n## Install and examples\n\nBody three.\n"
+check("repetition-ignores-headings", repeated_phrases(templ, min_count=3) == [])
+rep = "Intro line here.\n\n" + "We ship the audit tool daily. " * 3
+reps = [f for f in scan(rep, "en") if f.rule == "repetition"]
+check("repetition-located-at-phrase", bool(reps) and all(f.line == 3 for f in reps), str(reps[:1]))
 sev = {"high": 3, "med": 2, "low": 1}
 check("rules-meta", all(len(v) == 3 for v in RULES.values()))
 print("VERDICT " + ("PASS" if not FAILS else f"FAIL {len(FAILS)}: {FAILS}"))
