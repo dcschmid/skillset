@@ -126,7 +126,7 @@ templ = "# Install and examples\n\nBody one.\n\n## Install and examples\n\nBody 
 check("repetition-ignores-headings", repeated_phrases(templ, min_count=3) == [])
 rep = "Intro line here.\n\n" + "We ship the audit tool daily. " * 3
 reps = [f for f in scan(rep, "en") if f.rule == "repetition"]
-check("repetition-located-at-phrase", bool(reps) and all(f.line == 3 for f in reps), str(reps[:1]))
+check("repetition-located-at-phrase", bool(reps) and all(f.line == 3 for f in reps))
 sev = {"high": 3, "med": 2, "low": 1}
 check("rules-meta", all(len(v) == 3 for v in RULES.values()))
 print("VERDICT " + ("PASS" if not FAILS else f"FAIL {len(FAILS)}: {FAILS}"))
