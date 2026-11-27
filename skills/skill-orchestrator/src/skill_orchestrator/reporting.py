@@ -150,7 +150,12 @@ def _tasks(audit: dict):
 # description + when_to_use is cut at 1,536 characters, and the whole listing is
 # held to a budget of 1% of the context window; on overflow the descriptions of
 # the least-used skills are dropped, which removes the keywords used for matching.
+# Codex (learn.chatgpt.com/docs/build-skills, read 2026-11-27): the initial list (names,
+# descriptions, file paths) uses at most 2% of the context window, or 8,000 characters
+# when the window is unknown; descriptions are shortened first, then skills omitted.
+# `skills.max_context_tokens` raises the budget up to 10,000 tokens.
 LISTING_ENTRY_CAP = 1536
+CODEX_FALLBACK_CHARS = 8000
 
 
 def listing_budget(audit: dict) -> dict:
@@ -163,4 +168,5 @@ def listing_budget(audit: dict) -> dict:
     return {"skills": len(rows), "description_chars": total,
             "est_tokens": total // 4,
             "over_entry_cap": [n for c, n in rows if c > LISTING_ENTRY_CAP],
+            "over_codex_fallback": total > CODEX_FALLBACK_CHARS,
             "largest": [{"id": n, "chars": c} for c, n in rows[:5]]}

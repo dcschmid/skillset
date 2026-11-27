@@ -238,6 +238,10 @@ def _print_audit(audit):
               f"(≈{lb['est_tokens']} tokens, chars/4) to every session; largest: {big}")
         print("         Claude Code caps an entry at 1,536 chars and the listing at 1% of the "
               "context window, dropping the least-used descriptions on overflow; /doctor shows your number")
+        if lb.get("over_codex_fallback"):
+            print("         Codex gives the list 2% of the context window (8,000 characters if unknown) and "
+                  "shortens descriptions first: this collection alone exceeds the fallback, so front-load "
+                  "the use case (config: skills.max_context_tokens, up to 10,000)")
         if lb["over_entry_cap"]:
             print(f"         OVER the entry cap: {', '.join(lb['over_entry_cap'])}")
 

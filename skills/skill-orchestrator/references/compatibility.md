@@ -20,24 +20,30 @@ fields → tier `unknown`, severity `warn` — portability note, not failure.
 | allowed-tools | optional (experimental) | native | native |
 | anything else | unknown-tier warn | warn unless registered | warn unless registered |
 
-## This repository's verified state (last probe 2026-11-14)
+## This repository's verified state (measured 2026-11-27)
 
-- 13 collection skills: `name`+`description` only.
-- `human-writing`: adds `license`, `metadata`, `compatibility` — all
-  standard-optional; clean under every profile.
-- No skill currently uses host-only fields → `portable` is the honest
-  default profile; `claude`/`codex` matter once host fields appear.
-- Known genuine standard findings: several descriptions exceed the
-  1024-char standard limit (reported as blocker-class errors, not hidden).
+- 29 skills. All have `name` and `description`; 4 add `license`, 3 `metadata`, 1
+  `compatibility` (standard-optional); 1 adds `argument-hint` (Claude Code only,
+  reported as a warning under `portable`).
+- No description exceeds the standard's 1024 characters (longest: 1020).
+- Re-measure with `audit --all`; do not trust these counts after skills change.
 
 ## Hosts
 
-- Claude Code: reads SKILL.md frontmatter; skills symlinked under
-  `~/.claude/skills` (this repo's installer).
-- Codex: reads SKILL.md; `agents/openai.yaml` supported alongside —
-  the orchestrator skill ships one; other skills do not need it.
-- Open-standard hosts (agentskills.io clients): portable profile is the
-  contract.
+- Standard (agentskills.io/specification): `name` ≤64, lowercase letters, digits and single
+  hyphens, no edge hyphen, equal to the directory; `description` ≤1024; `compatibility`
+  ≤500; `metadata` string map; `allowed-tools` space-separated, experimental.
+- Claude Code: reads SKILL.md frontmatter; skills symlinked under `~/.claude/skills`
+  (this repo's installer). Each listing entry is cut at 1,536 characters; the listing is
+  held to 1% of the context window.
+- Codex (learn.chatgpt.com/docs/build-skills): scans `.agents/skills` from the working
+  directory up to the repository root, `$HOME/.agents/skills` and `/etc/codex/skills`,
+  follows symlinked skill folders. The initial list (names, descriptions, paths) uses at
+  most 2% of the context window, or 8,000 characters when unknown; descriptions are
+  shortened first and skills may be omitted with a warning
+  (`skills.max_context_tokens`, up to 10,000). Explicit invocation: `/skills` or `$name`.
+  `agents/openai.yaml` is optional (appearance and dependencies); two skills here ship one.
+- Open-standard hosts (agentskills.io clients): portable profile is the contract.
 
 ## skills-ref (official validator)
 

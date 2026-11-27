@@ -480,6 +480,9 @@ homepage: https://x.dev
         self.assertEqual(lb["over_entry_cap"], ["b"])
         self.assertEqual(lb["largest"][0], {"id": "b", "chars": 2000})
         self.assertEqual(lb["est_tokens"], lb["description_chars"] // 4)
+        self.assertFalse(lb["over_codex_fallback"])
+        audit["catalog"]["skills"] += [{"id": f"s{i}", "description": "z" * 1000} for i in range(7)]
+        self.assertTrue(listing_budget(audit)["over_codex_fallback"])
 
     # 17 bad symlink → skipped, no crash
     def test_bad_symlink(self):
