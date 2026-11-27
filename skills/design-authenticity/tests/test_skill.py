@@ -148,6 +148,7 @@ if _sh.which("node"):
     check("manual categories stay manual", set(_bad["manual"]) == {"E", "F", "I"})
     _tpl = _json.loads(_sp.run(["node", str(_scan), str(skill / "tests/fixtures/template-hero.html"), "--json"], capture_output=True, text=True).stdout)
     check("slop_scan K flags the current default hero template", _tpl["categories"]["K"]["count"] == 1, str(_tpl["categories"]["K"]))
+    check("SKILL.md carries the headline check", "## Headline check" in (skill / "SKILL.md").read_text(encoding="utf-8"))
     check("SKILL.md carries the composition check itself", "## Composition check" in (skill / "SKILL.md").read_text(encoding="utf-8"))
     check("slop_scan K quiet on the considered page", _good["categories"]["K"]["count"] == 0)
 else:

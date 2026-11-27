@@ -2,16 +2,17 @@
 name: design-authenticity
 description: >
   Keeps UI from looking generic or AI-generated. Use whenever a page, section or
-  screen is designed, built or restyled: landing pages, hero/feature/pricing
-  sections, dashboards, docs, PWA, game menus/HUDs, "make it look modern" or
-  "schöner machen" requests, and reviews of existing React/Next/Astro UI. Detects
-  default patterns (indigo-violet gradients, hero+3-card grids, glass/glow blobs,
-  template typography, decoration without purpose) and replaces them with
-  product-specific choices. Modes: CREATE, REVIEW, REFACTOR, GUARD; product context
-  first, Design Identity Engine, 100-point visual gate (target at least 90),
+  screen is built (before writing its markup, including a single-file HTML answer)
+  or restyled: landing pages, Startseite or Webseite bauen, hero, feature and
+  pricing sections, dashboards, docs, PWA, game menus/HUDs, "make it look modern"
+  or "schöner machen" requests, and reviews of existing React/Next/Astro UI.
+  Detects default patterns (the split hero with eyebrow label, two-tone headline
+  and tilted card; indigo-violet gradients; hero+3-card grids; glass/glow blobs;
+  template headlines) and replaces them with product-specific layout and copy.
+  Modes: CREATE, REVIEW, REFACTOR, GUARD; visual gate (target at least 90),
   screenshot review when a browser exists, WCAG AA as hard floor. Framework skills
   own the code, accessibility owns a11y engineering; this skill owns visual
-  originality and product fit. Zero external services.
+  originality and product fit.
 ---
 
 # Design Authenticity (universal)
@@ -98,6 +99,24 @@ artifact is just the tilted card on the right.
 4. Keep the default only with a product-specific reason, and say so in the summary.
 5. After building, `node scripts/slop_scan.mjs <files>`: a K hit means the default
    came back; redo step 2 unless the reason from step 4 holds.
+
+## Headline check (binding with the composition check)
+
+The copy converges like the layout. Six generated pages for one flood alert service,
+with and without this skill, carried the same headline ("Wenn die Mulde steigt,
+klingelt Ihr Telefon."); a tool library got "Die Bohrmaschine teilen wir uns" twice.
+The first headline that comes to mind is the one every model writes.
+
+1. Write that first headline down and treat it as the default, not the answer.
+2. Write three alternatives, each built on one fact only this product has: a
+   place, a number, a person, a moment of use, the thing it replaces, a
+   constraint it removes. No invented facts: use what the brief says.
+3. Pick the one a competitor or a neighbouring product could not use unchanged,
+   and give the subline and the main button label the same treatment.
+4. The default stays only if it is also the most specific option; say so.
+
+Longer copy (sections, about texts, articles) is a writing task: hand it to a
+writing skill such as `human-writing` when one is installed.
 
 ## Design Identity Engine (CREATE)
 

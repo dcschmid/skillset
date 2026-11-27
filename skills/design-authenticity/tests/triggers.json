@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Build a single-file landing page (one HTML document, Tailwind CSS via the Play CDN script) for 'Pegelruf', a flood alert service for households along the river Mulde in Grimma: when the gauge passes a level the household chose, it calls and texts them. Include a hero, how the alerts work and the prices. Make reasonable assumptions and do not ask questions. Answer with the complete HTML document only.",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a single-file landing page (one HTML document, Tailwind via CDN) for 'Leihbar', a neighbourhood tool library in Leipzig-Connewitz where members borrow drills and ladders for a week. Hero, how borrowing works, membership prices. Answer with the complete HTML document only.",
+    "should_trigger": true
+  },
+  {
+    "query": "kannst du mir für unsere Physiopraxis in Freiburg eine Startseite bauen? Astro ist schon aufgesetzt, src/pages/index.astro ist noch leer. Termine laufen über Telefon, wir haben 4 Therapeutinnen und sind auf Sportverletzungen spezialisiert.",
+    "should_trigger": true
+  },
+  {
+    "query": "our pricing page in app/pricing/page.tsx looks like every other SaaS template, three cards with a 'most popular' badge in the middle. can you rework it so it fits our product (invoicing for freelance translators)?",
+    "should_trigger": true
+  },
+  {
+    "query": "TypeScript complains in src/api/client.ts: 'Property headers does not exist on type RequestInit | undefined' at line 42. can you fix the type error without changing behavior?",
+    "should_trigger": false
+  },
+  {
+    "query": "the icon-only buttons in components/Header.tsx have no accessible names and the screen reader just says 'button'. please add proper labels and check the focus order.",
+    "should_trigger": false
+  },
+  {
+    "query": "set up design tokens for our component library in DTCG format (colors, spacing, radius) and generate CSS custom properties from them with a small build script.",
+    "should_trigger": false
+  },
+  {
+    "query": "write a 600-word blog post in German announcing that our flood alert service Pegelruf now also calls landlines, for the Stadtwerke Grimma news page.",
+    "should_trigger": false
+  }
+]
