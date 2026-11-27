@@ -6,7 +6,10 @@ gets ZERO hreflang findings (no false SEO work).
 ## hreflang contract (Google localized-versions docs)
 - every localized page lists ALL its locale alternates + itself (self-reference)
 - valid tags only: canonical BCP-47; `x-default` optional for language
-  picker/redirect pages; one x-default max
+  picker/redirect pages; one x-default max. Google's page (read 2026-11-27) calls it the
+  fallback for users whose language matches no version and says it was designed for
+  language selector pages; it needs no language code. Country-only tags such as `UK` or
+  `UN` have no effect on Google Search
 - absolute URLs, no file extensions where the site uses clean URLs
 - bidirectional: if A links B, B links A (audit checks within discovered set)
 - no hreflang to pages that 404/redirect — crawl-check with the site's own
