@@ -1,0 +1,38 @@
+[
+  {
+    "query": "I just rewrote the file-upload handler in src/api/upload.py - it now takes the filename from the request and shells out to ImageMagick. before I merge, can you run semgrep over the change and tell me if anything looks exploitable?",
+    "should_trigger": true
+  },
+  {
+    "query": "we have a .semgrep.yml in the repo root. run it against only the files I touched on this branch compared to origin/main, triage whatever comes up and fix the real ones please",
+    "should_trigger": true
+  },
+  {
+    "query": "semgrep flagged python.lang.security.audit.dangerous-system-call in tools/release.py line 8 and our pipeline is red because of it. is that a real problem or a false positive? the call is os.system('git rev-parse HEAD')",
+    "should_trigger": true
+  },
+  {
+    "query": "after the auth refactor I want a semgrep pass over the login and session code. there's no scanner config in the repo yet, so tell me what you'd run and what the result means",
+    "should_trigger": true
+  },
+  {
+    "query": "our code-scanning job on GitHub flagged a 'detect-child-process' finding in scripts/build.js and a teammate says it's a false positive. can you check whether user input can actually reach that call?",
+    "should_trigger": true
+  },
+  {
+    "query": "can you explain how semgrep rule syntax works? I want to write my own rule that detects hardcoded AWS keys in our Terraform and Python files, with a pattern-not for test fixtures",
+    "should_trigger": false
+  },
+  {
+    "query": "do a full security audit of our Express API: threat model, dependency CVEs, secrets in the git history, and the Dockerfile hardening. I want a report for the customer",
+    "should_trigger": false
+  },
+  {
+    "query": "review my PR before I merge it, I changed the pricing module in src/pricing/*.py. any bugs, naming problems or missing tests?",
+    "should_trigger": false
+  },
+  {
+    "query": "our GitHub Actions workflow fails on the eslint step since my last push, the run is https://github.com/acme/web/actions/runs/998877. what broke?",
+    "should_trigger": false
+  }
+]

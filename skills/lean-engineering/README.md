@@ -73,9 +73,10 @@ contains the usage guide, host examples, and direct tool instructions.
 
 ## Behavior evals
 
-`tests/evals.json` holds three cases that an installed agent CLI answers (a
+`tests/evals.json` holds two cases that an installed agent CLI answers (a
 known limit gets a `shortcut:` comment, the standard library beats a new
-dependency at rung 4, ultra mode keeps explicitly requested features):
+dependency at rung 4). A third case ("ultra mode keeps requested features")
+was dropped: it passed without the skill, so it proved nothing:
 
 ```bash
 python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --skill lean-engineering

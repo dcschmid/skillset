@@ -12,12 +12,5 @@
     "expect": [
       "rung 4"
     ]
-  },
-  {
-    "name": "ultra-keeps-explicitly-requested-features",
-    "prompt": "Use the lean-engineering skill in ultra mode. I explicitly asked for both CSV and JSON export in my CLI. Should you drop the JSON export to stay lean? Answer with the word KEEP or CUT and one short reason.",
-    "expect": [
-      "KEEP"
-    ]
   }
 ]

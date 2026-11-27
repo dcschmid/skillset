@@ -1,0 +1,34 @@
+[
+  {
+    "query": "our GitHub Actions run on the feature branch went red after I pushed. the 'test' job fails on CI but passes locally and I think it might be a dependency thing. can you find out why it's failing?",
+    "should_trigger": true
+  },
+  {
+    "query": "build has been failing on main since this morning and nothing in the diff touches the failing test. tail of the GitLab CI log: 'Error: connect ETIMEDOUT 104.16.1.35:443 while fetching registry metadata'. is that us or CI?",
+    "should_trigger": true
+  },
+  {
+    "query": "why did 'integration-tests (windows-latest)' go red on my PR? run: https://github.com/acme/app/actions/runs/123456 - is it my change or is CI itself broken today?",
+    "should_trigger": true
+  },
+  {
+    "query": "triage the failing pipeline on this branch and fix whatever is wrong locally. don't push anything and don't re-run any jobs",
+    "should_trigger": true
+  },
+  {
+    "query": "write me a GitHub Actions workflow that runs the tests on node 20 and 22, caches npm, and uploads the coverage report as an artifact",
+    "should_trigger": false
+  },
+  {
+    "query": "go through the review comments on my PR #31 and fix the ones that still apply to the current code",
+    "should_trigger": false
+  },
+  {
+    "query": "my unit test test_total_with_tax fails locally with an AssertionError: 119.99 != 120. help me debug the rounding, there is no CI involved",
+    "should_trigger": false
+  },
+  {
+    "query": "run semgrep on the files I changed and tell me whether the new upload endpoint has any security findings",
+    "should_trigger": false
+  }
+]

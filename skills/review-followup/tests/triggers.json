@@ -1,0 +1,38 @@
+[
+  {
+    "query": "reviewer left 7 comments on PR #88 on GitHub, mostly nits and one saying the retry logic in sync.py is wrong. go through them against the current code, fix what's valid and tell me which ones are already outdated",
+    "should_trigger": true
+  },
+  {
+    "query": "can you work through this review feedback? 1) api.py:42 'rename tmp to buffer' 2) api.py:90 'this should raise, not return None' 3) utils.py:12 'unused import'. I rebased since then so some of it probably doesn't apply anymore",
+    "should_trigger": true
+  },
+  {
+    "query": "two reviewers disagree on my MR - one wants get_user() to return None for a missing user, the other wants it to raise UserNotFound. figure out what is still open and what I actually have to decide",
+    "should_trigger": true
+  },
+  {
+    "query": "address the requested changes on https://github.com/acme/billing/pull/412 locally. don't push and don't reply on the threads yet, I want to look at the diff first",
+    "should_trigger": true
+  },
+  {
+    "query": "I'm back from vacation and my MR has a pile of threads from three people. tell me which are still relevant after the rebase and which ones contradict each other, then handle the clear ones",
+    "should_trigger": true
+  },
+  {
+    "query": "please review this diff for me and tell me what you'd flag: the change moves the session cache from memory to redis and adds a TTL setting",
+    "should_trigger": false
+  },
+  {
+    "query": "write a polite reply to my coworker's comment on the PR explaining why I used a mutex here instead of a channel. I don't want to change the code",
+    "should_trigger": false
+  },
+  {
+    "query": "the pipeline on my merge request is red, the build job fails with exit code 1 after the dependency install. can you find out why?",
+    "should_trigger": false
+  },
+  {
+    "query": "set up branch protection for main so PRs need two approvals and a passing CI run, and require linear history",
+    "should_trigger": false
+  }
+]

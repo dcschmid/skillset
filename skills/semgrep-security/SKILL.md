@@ -1,6 +1,13 @@
 ---
 name: semgrep-security
-description: Run Semgrep as a deterministic security check after security-relevant code changes (auth, input handling, file/network/crypto/SQL/template code). Find the project's own rules, scan the changed scope, triage every finding from the data flow, fix confirmed ones, rescan. A missing, partial or unconfigured scan is reported as such, never counted as a pass. Not a full security audit.
+description: >
+    Run Semgrep as a deterministic security check after security-relevant code
+    changes (auth, input handling, file/network/crypto/SQL/template code), or judge
+    a Semgrep finding someone else reported (CI, code scanning): is it a real
+    problem or a false positive? Find the project's own rules, scan the changed
+    scope, triage every finding from the data flow, fix confirmed ones, rescan. A
+    missing, partial or unconfigured scan is reported as such, never counted as a
+    pass. Not a full security audit.
 ---
 
 # Semgrep security lane
