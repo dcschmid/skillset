@@ -66,6 +66,7 @@ per mode: `references/version-policy.md` §modes.
 |---|---|
 | any version/probe question | `references/version-policy.md` (ALSO on first contact with any project) |
 | running dev server, `/_next/mcp`, prerender errors, official Next skills, agent options | `references/agent-workflows.md` |
+| **new or restyled UI: pages, landing/hero/pricing sections, dashboards, "make it look modern/nicer"** | load the `design-authenticity` skill (CREATE or REVIEW) **before writing markup**, so the result does not default to the generic AI look; this skill then owns the React/Next code |
 | components, hooks, composition | `references/react-core.md` |
 | `use`, `useOptimistic`, `useActionState`, `useEffectEvent`, `<Activity>`, `<ViewTransition>`, transition APIs | `references/react-modern-apis.md` |
 | memoization, Compiler adoption | `references/react-compiler.md` |

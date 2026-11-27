@@ -83,6 +83,7 @@ scores. Report the exact command the user runs for any level you cannot run.
 | components, props/`Astro.props` typing, slots, server islands | `references/components.md` |
 | Content Collections, Content Layer, loaders, schemas, MDX, CMS intake | `references/content-cms.md` |
 | client islands, `client:*` directives, Actions, forms, minimal JS | `references/islands-interactivity.md` |
+| **new or restyled UI: pages, landing/hero/pricing sections, dashboards, "make it look modern/nicer"** | load the `design-authenticity` skill (CREATE or REVIEW) **before writing markup**, so the result does not default to the generic AI look; this skill then owns the Astro code |
 | design, CSS strategy, tokens, Tailwind, dark mode, container queries | `references/ui-ux-styling.md` |
 | meta/OG/schema.org/sitemap/RSS/canonical/robots | `references/seo.md` |
 | Core Web Vitals, bundle budgets, images, fonts, build timings | `references/performance.md` |

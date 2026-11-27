@@ -1,18 +1,17 @@
 ---
 name: design-authenticity
 description: >
-  Universal design authenticity and anti-AI-slop discipline for any UI surface (websites,
-  SaaS, dashboards, docs, PWA, game menus/HUDs; audits existing React/Next/Astro projects
-  too). Use when designing or building UI, redesigning interfaces, authoring design systems,
-  defining visual identity (typography, color, layout), or reviewing designs for generic
-  AI-generated patterns (default gradients, hero+card layouts, glass/glow blobs, template
-  typography, decoration without purpose). Modes: CREATE, REVIEW, REFACTOR, GUARD. Enforces
-  product-context-first design, a Design Identity Engine, Anti-AI-Slop detection, a
-  100-point visual gate (target at least 90), screenshot review when a browser exists, WCAG AA as
-  hard floor. Framework skills own architecture; accessibility owns a11y engineering; this
-  skill owns visual originality, coherence, product-fit. Existing projects: zero-code
-  audits, prioritized audit-and-fix, brand-preserving modernization, before/after regression
-  review. Zero external services.
+  Keeps UI from looking generic or AI-generated. Use whenever a page, section or
+  screen is designed, built or restyled: landing pages, hero/feature/pricing
+  sections, dashboards, docs, PWA, game menus/HUDs, "make it look modern" or
+  "schöner machen" requests, and reviews of existing React/Next/Astro UI. Detects
+  default patterns (indigo-violet gradients, hero+3-card grids, glass/glow blobs,
+  template typography, decoration without purpose) and replaces them with
+  product-specific choices. Modes: CREATE, REVIEW, REFACTOR, GUARD; product context
+  first, Design Identity Engine, 100-point visual gate (target at least 90),
+  screenshot review when a browser exists, WCAG AA as hard floor. Framework skills
+  own the code, accessibility owns a11y engineering; this skill owns visual
+  originality and product fit. Zero external services.
 ---
 
 # Design Authenticity (universal)

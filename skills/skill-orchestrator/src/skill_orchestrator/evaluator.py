@@ -246,16 +246,23 @@ def run_skill_evals(root, skill_id: str, baseline: bool = False) -> list[TestRes
 
 # -- trigger evals: does the installed description make the agent load the skill?
 
-def detect_trigger(events, skill_id: str) -> bool | None:
-    """True/False at the first tool call of a claude stream-json event stream
-    (True only if it is the Skill tool naming `skill_id`); False when the
-    agent answers without any tool; None if the stream ends inconclusively."""
+def detect_trigger(events, skill_id: str, window: int = 3) -> bool | None:
+    """True if the Skill tool naming `skill_id` is among the first `window` tool
+    calls of a claude stream-json event stream; False when the agent answers or
+    uses `window` tools without it; None if the stream ends inconclusively.
+    A window of 3 reflects real routing: a framework skill (astro) or a quick
+    `ls` often comes first and the design skill second."""
+    seen = 0
     for ev in events:
         if ev.get("type") == "assistant":
             for item in ev.get("message", {}).get("content", []):
                 if item.get("type") == "tool_use":
                     inp = item.get("input") or {}
-                    return item.get("name") == "Skill" and str(inp.get("skill", "")).split(":")[-1] == skill_id
+                    if item.get("name") == "Skill" and str(inp.get("skill", "")).split(":")[-1] == skill_id:
+                        return True
+                    seen += 1
+                    if seen >= window:
+                        return False
         elif ev.get("type") == "result":
             return False
     return None

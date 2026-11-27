@@ -352,8 +352,10 @@ homepage: https://x.dev
         d = evaluator.detect_trigger
         self.assertIs(d([skill_call], "ci-triage"), True)
         self.assertIs(d([{"type": "system"}, skill_call], "ci-triage"), True)
-        self.assertIs(d([other_skill], "ci-triage"), False)
-        self.assertIs(d([bash_call, skill_call], "ci-triage"), False)   # first tool decides
+        self.assertIs(d([other_skill, done], "ci-triage"), False)
+        self.assertIsNone(d([other_skill], "ci-triage"))                # stream cut before a verdict
+        self.assertIs(d([bash_call, skill_call], "ci-triage"), True)    # within the first 3 tool calls
+        self.assertIs(d([bash_call, bash_call, bash_call, skill_call], "ci-triage"), False)  # too late
         self.assertIs(d([text_only, done], "ci-triage"), False)         # answered without tools
         self.assertIsNone(d([text_only], "ci-triage"))                  # stream ended early
 
