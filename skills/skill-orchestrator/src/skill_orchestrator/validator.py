@@ -115,6 +115,7 @@ def validate_skill(skill, profile: str = "portable",
     _check_fields(rep, fm_data, profile)
     if repo_conventions:
         _check_repo_conventions(rep, fm_data, skill)
+        _check_reachable_paths(rep, skill)
     _check_structure(rep, skill)
     _check_content(rep, skill)
     _check_security(rep, skill)
@@ -326,6 +327,35 @@ def _check_reference_toc(rep, f):
             "structure.reference-toc", "repo", "info",
             f"references/{f.name} has {len(lines)} lines and no table of contents "
             "(official guidance: add one over 100 lines so partial reads show the scope)"))
+
+
+_SKILL_DIRS = ("references", "scripts", "profiles", "project-profiles", "templates",
+               "workflows", "agents", "schemas")
+_PATH_RE = re.compile(r"(?<![\w/.-])`((?:" + "|".join(_SKILL_DIRS) + r")/[A-Za-z0-9_./-]+)`")
+
+
+def _check_reachable_paths(rep, skill):
+    """Backticked skill-relative paths must exist inside the skill: only
+    skills/<name> is installed, so anything else is unreachable at run time.
+    assets/ and tests/ are skipped: projects use those names for their own files."""
+    root = skill.path
+    docs = [root / "SKILL.md"] + sorted(root.glob("references/*.md")) + sorted(root.glob("workflows/*.md"))
+    for f in docs:
+        try:
+            lines = f.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            continue
+        for n, line in enumerate(lines, 1):
+            for m in _PATH_RE.finditer(line):
+                p = m.group(1).rstrip(".,;:")
+                before = line[:m.start()]
+                if any(c in p for c in "*<>") or re.search(r"(skills/[\w-]+/|skill's\s*)$", before):
+                    continue
+                if not (root / p.rstrip("/")).exists():
+                    rep.findings.append(Finding(
+                        "structure.unreachable-path", "repo", "warn",
+                        f"{f.relative_to(root)}:{n} names `{p}`, which does not exist in the skill "
+                        "(only skills/<name> is installed)", p))
 
 
 # -- content ------------------------------------------------------------------

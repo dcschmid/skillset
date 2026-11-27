@@ -28,4 +28,4 @@ unranked with "insufficient ranking basis".
 - `wontfix` is a valid terminal state with a one-line reason (intentional
   duplication, frozen legacy module, size does not earn ceremony).
 - The backlog lives in the project (docs/ or issue tracker), not in the
-  skill; the skill seeds it from `templates/technical-debt-backlog.md`.
+  skill; the skill seeds it from `assets/technical-debt-backlog.md`.

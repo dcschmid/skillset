@@ -148,7 +148,7 @@ Accept these when provided in the prompt; use defaults when absent.
 | `output_dir` | `./out/` relative to scene file |
 | `views` | Front, Side, Back |
 
-For Riff Racers: load `profiles/riff-racers.md` after reading this file.
+For Riff Racers: load `profiles/riff-racers.md` (inside this skill) after reading this file.
 The profile overrides polygon budgets and identity priorities only for that project.
 
 ---

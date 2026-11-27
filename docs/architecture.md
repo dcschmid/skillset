@@ -6,7 +6,7 @@
 skillset (git, source of truth)
  ├── skills/<name>/ ──symlink──> ~/.claude/skills/<name>   (Claude Code)
  │                └──symlink──> ~/.agents/skills/<name>   (Codex)
- ├── profiles/<project>.md      loaded only when named by an invocation
+ 
  ├── tools/                     installer, uninstaller, installer tests
  └── docs/                      this guide, adding-new-skills.md
 ```
@@ -34,7 +34,9 @@ SKILL.md stays a router; depth lives one hop away.
 
 ## Profiles
 
-`profiles/*.md` are overlays (polygon budgets, priorities, engine targets).
+`skills/<name>/profiles/*.md` are overlays (polygon budgets, priorities, engine
+targets). They live inside the skill because only `skills/<name>` is symlinked into
+the agent roots; a repository-level `profiles/` would never be installed.
 A base skill must behave identically with no profile; a profile changes
 numbers and emphasis, never the gates. This keeps Riff Racers specifics out
 of unrelated projects.

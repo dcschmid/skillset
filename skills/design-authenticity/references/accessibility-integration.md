@@ -45,7 +45,7 @@ is failed design, not bold design.
 
 ## Reading list for the a11y skill (do not copy)
 
-`skills/accessibility/SKILL.md` mode gate; its `references/do-dont.md` for
+`skills/accessibility/SKILL.md` mode gate; `skills/accessibility/references/do-dont.md` for
 surface rules; `tooling/a11y-audit` for runs. This skill never blocks on it; if
 the a11y skill is unavailable (independent use), the floors above still apply
 with the same severity.

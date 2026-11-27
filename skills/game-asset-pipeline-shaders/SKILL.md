@@ -60,7 +60,7 @@ slash commands shipped by the host.
 | Mode | Does | Script entry |
 |---|---|---|
 | `audit` | whole-project asset inventory + findings | `scripts/asset_audit.py` |
-| `validate` | single asset/group checks | `scripts/asset_validate.py` |
+| `validate` | single asset/group checks | `scripts/pipeline_runner.py validate` |
 | `fix` | safe repairs, dry-run first | `scripts/pipeline_runner.py fix` |
 | `optimize` | textures/meshes/materials budget passes | `scripts/pipeline_runner.py optimize` |
 | `material` | material audit/create | `scripts/material_audit.py` |

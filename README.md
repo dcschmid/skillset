@@ -161,7 +161,8 @@ skills/<name>/references/  Detail loaded only when needed
 skills/<name>/scripts/     Executable tools, where provided
 skills/<name>/assets/      Templates and support files, where provided
 skills/<name>/tests/       Self-tests and validation
-profiles/                 Optional project requirements
+skills/<name>/profiles/    Optional project overlays, where provided
+
 tools/                    Installation, routing, and installer tests
 docs/                     Architecture and authoring guidance
 ```

@@ -14,8 +14,10 @@ symlink, never copied, into `~/.claude/skills` (Claude Code) and
   `references/` = deep guidance; `scripts/` = code that runs; `assets/` =
   templates; `tests/` = validation. No empty placeholders.
 - Skills are independent: one skill must work without reading another.
-- Project specifics live in `profiles/<project>.md` and load only when the
-  skill invocation names that project.
+- Project specifics live inside the skill that uses them, in
+  `skills/<name>/profiles/<project>.md` (Defold: `project-profiles/`), and load only
+  when the skill invocation names that project. Only `skills/<name>` is installed, so a
+  profile outside the skill directory is unreachable for an installed skill.
 
 ## Format truth (verified on this machine)
 

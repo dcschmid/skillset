@@ -98,7 +98,10 @@
    skills/skill-orchestrator/scripts/skill-orchestrator audit --skill <name>
    ```
 
-8. **Project specifics** go in `profiles/`, never in the skill body.
+8. **Project specifics** go in `skills/<name>/profiles/<project>.md`, never in the skill
+   body and never outside the skill directory: only `skills/<name>` is installed, so a
+   repository-level file is unreachable. Personal or employer-internal overlays stay in
+   the project itself (for example a git-ignored project skill), not in this repository.
 
 ## Checklist
 

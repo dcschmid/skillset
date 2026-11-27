@@ -57,7 +57,7 @@ skills/skill-orchestrator/scripts/skill-orchestrator doctor
    without one it reports UNAVAILABLE, and a run with no expectations is SKIPPED —
    fabricated passes are forbidden. `--baseline` repeats each case with all skills
    disabled: a case that passes either way is NON-DISCRIMINATING and proves nothing
-   about the skill. `--triggers` runs `tests/triggers.json` and checks whether the
+   about the skill. `--triggers` runs `skills/X/tests/triggers.json` and checks whether the
    installed description makes the agent load the skill. Eval results never raise the
    static score.
 

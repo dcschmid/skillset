@@ -452,6 +452,22 @@ homepage: https://x.dev
         checks = {f.check for f in validate_skill(Discovery(repo).skills()["gamma"]).findings}
         self.assertNotIn("structure.reference-toc", checks)
 
+    # 16h skill-relative paths must exist inside the skill (only skills/<name> is installed)
+    def test_unreachable_paths(self):
+        text = VALID.format(name="delta") + "Load `profiles/acme.md` and run `scripts/missing.py`;\n" \
+            "see the accessibility skill's `tooling/x` and `skills/other/references/y.md`.\n"
+        repo = make_repo(self.tmp, {"delta": text})
+        (repo / "skills/delta/references").mkdir()
+        (repo / "skills/delta/references/one.md").write_text("# one")
+        found = [f.evidence for f in validate_skill(Discovery(repo).skills()["delta"]).findings
+                 if f.check == "structure.unreachable-path"]
+        self.assertEqual(sorted(found), ["profiles/acme.md", "scripts/missing.py"])
+        (repo / "skills/delta/profiles").mkdir()
+        (repo / "skills/delta/profiles/acme.md").write_text("# acme")
+        found = [f.evidence for f in validate_skill(Discovery(repo).skills()["delta"]).findings
+                 if f.check == "structure.unreachable-path"]
+        self.assertEqual(found, ["scripts/missing.py"])
+
     # 16f listing budget counts descriptions and flags entries over the 1,536 cap
     def test_listing_budget(self):
         from skill_orchestrator.reporting import listing_budget

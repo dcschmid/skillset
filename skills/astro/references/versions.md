@@ -1,5 +1,16 @@
 # Version Gate — Astro
 
+## Contents
+
+- Central version config
+- Detecting the project version
+- Feature floors (verify before use on older projects)
+- CLI flags that help agents and CI (7.x)
+- Channel discipline
+- Update routine (refresh this skill's baseline)
+- Node.js floor moves in patch releases (verified 2026-11-27)
+- Patch notes worth knowing (astro 7.4.13, 2026-11-18)
+
 ## Central version config
 
 ```
