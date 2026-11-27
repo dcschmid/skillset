@@ -49,7 +49,27 @@ python3 skills/semgrep-security/tests/test_skill.py
 Start with [SKILL.md](SKILL.md) for the binding agent workflow. This README
 contains the usage guide, host examples, and direct tool instructions.
 
-- [tests/](tests/): Self-tests and fixtures.
+- [references/triage.md](references/triage.md): How to judge a finding and write a verdict.
+- [scripts/run_semgrep.py](scripts/run_semgrep.py): Runs Semgrep and reports one honest status.
+- [tests/](tests/): Self-test, fixtures, and `evals.json` behavior cases.
+
+## Run the scan directly
+
+Run from the project you are checking; adjust the path to this skill.
+
+```bash
+python3 skills/semgrep-security/scripts/run_semgrep.py --config .semgrep.yml src/
+python3 skills/semgrep-security/scripts/run_semgrep.py --baseline-commit origin/main
+python3 skills/semgrep-security/scripts/run_semgrep.py --json-out /tmp/semgrep.json
+```
+
+The first output line is the status: `PASS`, `FINDINGS`, `INCOMPLETE` or
+`NOT RUN` (exit codes 0, 1, 2, 3; exit 2 also covers a missing Semgrep). `PASS`
+means the configured rules found nothing in the scanned scope, not that the code
+is secure. Metrics are always off. Rules come from `--config` or from
+`.semgrep.yml`, `.semgrep/` in the current directory. With neither, the script
+stops with `NOT RUN` and prints existing Semgrep lines from CI files as hints;
+it never falls back to `--config auto` (needs metrics, uses registry rules).
 
 ## Choose the scan configuration
 
@@ -57,3 +77,15 @@ This skill does not bundle or install Semgrep. Find the repository configuration
 and existing CI invocation first, then use the same rules and exclusions locally.
 If no configuration exists, choose rules to match the requested scope rather
 than presenting an invented default as project policy.
+
+## Behavior evals
+
+`tests/evals.json` holds three cases (missing scan is not a pass, a real
+data flow is `CONFIRMED`, a constant argument is `FALSE-POSITIVE`). They run
+through an installed agent CLI and cost model calls:
+
+```bash
+python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --skill semgrep-security
+```
+
+The self-test above is static plus the script contract; it does not run these.

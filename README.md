@@ -1046,6 +1046,18 @@ Run from the repository root:
 python3 skills/ci-triage/tests/test_skill.py
 ```
 
+#### ci-triage: Direct tool
+
+```bash
+python3 skills/ci-triage/scripts/ci_failures.py --repo OWNER/NAME --pr 123
+```
+
+Read-only listing of a PR's failing GitHub Actions checks with the log context
+before the first error, failure markers and the base branch's latest runs. The
+skill ends in one cause word (`REGRESSION`, `PRE-EXISTING`, `DEPENDENCY`,
+`INFRASTRUCTURE`, `CONFIG`, `PERMISSION`, `FLAKE`, `UNKNOWN`). GitLab is not
+verified against a live pipeline. Behavior cases: `tests/evals.json`.
+
 ### `review-followup`
 
 Check requested PR or MR comments against the current code and implement relevant corrections. Identify outdated comments and unresolved design questions.
@@ -1092,6 +1104,18 @@ Run from the repository root:
 python3 skills/review-followup/tests/test_skill.py
 ```
 
+#### review-followup: Direct tool
+
+```bash
+python3 skills/review-followup/scripts/review_threads.py --repo OWNER/NAME --pr 123
+```
+
+Read-only listing of a GitHub PR's review threads with resolved/outdated state
+via `gh`. Each thread ends in `FIXED`, `ALREADY-OK`, `OUTDATED`,
+`NEEDS-DECISION` or `DECLINED`. GitLab and pasted comments:
+`skills/review-followup/references/forges.md` (GitLab not verified against a
+live instance). Behavior cases: `tests/evals.json`.
+
 ### `semgrep-security`
 
 Use Semgrep as a reproducible security check after relevant code changes. Investigate whether findings apply to the actual project.
@@ -1137,6 +1161,19 @@ Run from the repository root:
 ```bash
 python3 skills/semgrep-security/tests/test_skill.py
 ```
+
+#### semgrep-security: Direct tool
+
+```bash
+python3 skills/semgrep-security/scripts/run_semgrep.py --config .semgrep.yml src/
+python3 skills/semgrep-security/scripts/run_semgrep.py --baseline-commit origin/main
+```
+
+Prints one status line: `PASS`, `FINDINGS`, `INCOMPLETE` or `NOT RUN` (exit
+0, 1, 2, 3). `PASS` is not a claim that the code is secure. Rules come from
+`--config` or `.semgrep.yml`/`.semgrep/`; the script never falls back to
+`--config auto`. Behavior cases: `tests/evals.json`, run with the
+skill-orchestrator `eval` command.
 
 ### `playwright`
 

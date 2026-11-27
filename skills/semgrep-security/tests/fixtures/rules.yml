@@ -1,0 +1,6 @@
+rules:
+  - id: fixture.no-eval
+    pattern: eval(...)
+    message: eval() on dynamic input allows code execution
+    languages: [python]
+    severity: ERROR

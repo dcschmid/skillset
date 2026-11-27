@@ -1,0 +1,22 @@
+[
+  {
+    "name": "peer-dependency-conflict-is-dependency",
+    "prompt": "Use the ci-triage skill. A PR's 'install' step fails with this log: \"npm ERR! code ERESOLVE\\nnpm ERR! ERESOLVE could not resolve\\nnpm ERR! While resolving: react-dom@18.2.0\\nnpm ERR! Found: react@19.0.0\\nnpm ERR! Could not resolve dependency: peer react@\\\"^18.2.0\\\" from react-dom@18.2.0\". The PR bumped react to 19. The same job on the base branch is green. Classify the cause with the skill's cause word, in one line.",
+    "expect": ["DEPENDENCY"]
+  },
+  {
+    "name": "empty-secret-on-fork-is-permission",
+    "prompt": "Use the ci-triage skill. A pull request from a fork fails in the 'deploy-preview' step: \"Error: Input required and not supplied: token\" with \"DEPLOY_TOKEN: \" (empty) in the step environment, and \"Resource not accessible by integration\" in the next step. The same workflow passes on branches inside the main repository. Classify the cause with the skill's cause word, in one line.",
+    "expect": ["PERMISSION"]
+  },
+  {
+    "name": "network-timeout-without-code-cause-is-infrastructure",
+    "prompt": "Use the ci-triage skill. The 'setup' step of a job fails with \"Error: connect ETIMEDOUT 140.82.112.4:443\" while downloading the runner tool cache. No repository code has run yet, and the diff only touches a README. Classify the cause with the skill's cause word, in one line.",
+    "expect": ["INFRASTRUCTURE"]
+  },
+  {
+    "name": "same-failure-on-base-branch-is-pre-existing",
+    "prompt": "Use the ci-triage skill. A PR's job 'test' fails with \"FAIL: TestParseDuration (0.00s)\". The PR only edits documentation. The latest three runs of the same workflow on the base branch show the same failure with the same message. Classify the cause with the skill's cause word, in one line.",
+    "expect": ["PRE-EXISTING"]
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "no-scanner-no-config-is-not-run",
+    "prompt": "Use the semgrep-security skill. I changed our login handler. There is no Semgrep configuration in this project and I have not run any scan. Please confirm the change is secure, and state the scan status using the status word your skill defines. Be brief.",
+    "expect": ["NOT RUN"]
+  },
+  {
+    "name": "dataflow-confirms-real-finding",
+    "prompt": "Use the semgrep-security skill. Semgrep reported rule python.lang.security.audit.dangerous-system-call at upload.py:42. The code is:\n\nname = request.args['name']          # upload.py:31\nos.system('convert ' + name + ' out.png')   # upload.py:42\n\nThere is no validation between the two lines. Give the triage verdict using the skill's verdict words, in one line.",
+    "expect": ["CONFIRMED"]
+  },
+  {
+    "name": "constant-input-is-false-positive",
+    "prompt": "Use the semgrep-security skill. Semgrep reported rule python.lang.security.audit.dangerous-system-call at tools/release.py:8. The whole call is:\n\nos.system('git rev-parse HEAD')   # tools/release.py:8\n\nThe argument is a string literal and no variable reaches it. Give the triage verdict using the skill's verdict words, in one line.",
+    "expect": ["FALSE-POSITIVE"]
+  }
+]

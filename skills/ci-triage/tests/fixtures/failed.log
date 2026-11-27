@@ -1,0 +1,42 @@
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:01.0000001Z ##[group]Run pytest -q
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:02.0000002Z tests/test_mod0.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:03.0000003Z tests/test_mod1.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:04.0000004Z tests/test_mod2.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:05.0000005Z tests/test_mod3.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:06.0000006Z tests/test_mod4.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:07.0000007Z tests/test_mod5.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:08.0000008Z tests/test_mod6.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:09.0000009Z tests/test_mod7.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:10.0000010Z tests/test_mod8.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:11.0000011Z tests/test_mod9.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:12.0000012Z tests/test_mod10.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:13.0000013Z tests/test_mod11.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:14.0000014Z tests/test_mod12.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:15.0000015Z tests/test_mod13.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:16.0000016Z tests/test_mod14.py .
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:17.0000017Z =========================== FAILURES ===========================
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:18.0000018Z _______________________ test_total_with_tax ____________________
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:19.0000019Z     def test_total_with_tax():
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:20.0000020Z >       assert total(100, tax=0.2) == 120
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:21.0000021Z E       AssertionError: assert 119.99 == 120
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:22.0000022Z tests/test_billing.py:42: AssertionError
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:23.0000023Z FAILED tests/test_billing.py::test_total_with_tax - AssertionError: assert 119.99 == 120
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:24.0000024Z summary line 0
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:25.0000025Z summary line 1
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:26.0000026Z summary line 2
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:27.0000027Z summary line 3
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:28.0000028Z summary line 4
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:29.0000029Z summary line 5
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:30.0000030Z summary line 6
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:31.0000031Z summary line 7
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:32.0000032Z summary line 8
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:33.0000033Z summary line 9
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:34.0000034Z summary line 10
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:35.0000035Z summary line 11
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:36.0000036Z ##[error]Process completed with exit code 1.
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:37.0000037Z Post job cleanup 0
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:38.0000038Z Post job cleanup 1
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:39.0000039Z Post job cleanup 2
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:40.0000040Z Post job cleanup 3
+test (ubuntu-latest)	UNKNOWN STEP	2026-11-26T10:00:41.0000041Z Post job cleanup 4
+lint	UNKNOWN STEP	2026-11-26T10:00:42.0000042Z ##[error]Unrelated failing lint job

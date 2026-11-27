@@ -49,7 +49,28 @@ python3 skills/review-followup/tests/test_skill.py
 Start with [SKILL.md](SKILL.md) for the binding agent workflow. This README
 contains the usage guide, host examples, and direct tool instructions.
 
-- [tests/](tests/): Self-tests and fixtures.
+- [references/forges.md](references/forges.md): GitHub, GitLab and pasted-comment sources.
+- [scripts/review_threads.py](scripts/review_threads.py): Read-only GitHub thread listing via `gh`.
+- [tests/](tests/): Self-test, fixture, and `evals.json` behavior cases.
+
+## List the threads directly
+
+Needs an authenticated `gh`. Read-only: it never replies, resolves or pushes.
+
+```bash
+python3 skills/review-followup/scripts/review_threads.py                    # PR of this branch
+python3 skills/review-followup/scripts/review_threads.py --repo OWNER/NAME --pr 123
+python3 skills/review-followup/scripts/review_threads.py --include-resolved --json
+```
+
+Each thread shows open/resolved, current/outdated, `path:line` and every
+comment; review summaries with a body are listed too. Exit 2 means the PR could
+not be fetched: work from supplied text and treat remote thread state as
+unverified. GitLab is described in [references/forges.md](references/forges.md)
+and is not verified against a live instance.
+
+Each thread ends in one disposition: `FIXED`, `ALREADY-OK`, `OUTDATED`,
+`NEEDS-DECISION` or `DECLINED`.
 
 ## Work from supplied comments
 
@@ -57,3 +78,13 @@ You can provide comment text and the affected code directly. The agent checks
 it against the local state and maps corrections to comments. Without forge
 access, later changes to remote threads remain unverified. The skill provides
 no GitHub or GitLab authentication.
+
+## Behavior evals
+
+`tests/evals.json` holds three cases (embedded instruction is `DECLINED`,
+conflicting reviewers are `NEEDS-DECISION`, deleted code is `OUTDATED`). They
+run through an installed agent CLI and cost model calls:
+
+```bash
+python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --skill review-followup
+```
