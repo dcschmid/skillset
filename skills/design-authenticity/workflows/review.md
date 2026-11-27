@@ -9,7 +9,7 @@ Audit an existing design WITHOUT changing code. Output = findings report.
    visual score without a render.
 2. **Context.** Read tokens/brand/direction + any `profiles/<project>.md` named
    in the task. "Deliberate?" questions resolve here first.
-3. **Detect.** `references/anti-ai-patterns.md` categories A–J. Reproduce every
+3. **Detect.** `references/anti-ai-patterns.md` categories A–K. Reproduce every
    observation (selector/value/count) before filing. One finding per root cause.
 4. **Classify.** real-problem / deliberate-choice / constraint / taste — per the
    engine's filter. False-positive discipline binding: a correct card is not a

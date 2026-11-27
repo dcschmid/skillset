@@ -134,6 +134,24 @@ a11y = (skill / "references/accessibility-integration.md").read_text(encoding="u
 check("a11y floor binding", "AA" in a11y and "never a trade-off" in a11y.lower()
       and "contrast" in a11y and "focus" in a11y)
 
+# --- slop_scan.mjs: flags the template look, stays quiet on a considered page ---
+import subprocess as _sp, json as _json, shutil as _sh
+if _sh.which("node"):
+    _scan = skill / "scripts" / "slop_scan.mjs"
+    _bad = _json.loads(_sp.run(["node", str(_scan), str(skill / "tests/fixtures/slop.html"), "--json"], capture_output=True, text=True).stdout)
+    _good = _json.loads(_sp.run(["node", str(_scan), str(skill / "tests/fixtures/considered.html"), "--json"], capture_output=True, text=True).stdout)
+    check("slop_scan flags A, D, G, H on the template page",
+          all(_bad["categories"][k]["count"] > 0 for k in "ADGH"), str({k: v["count"] for k, v in _bad["categories"].items()}))
+    check("slop_scan stays quiet on the considered page", _good["total"] == 0, str(_good["total"]))
+    _gate = _sp.run(["node", str(_scan), str(skill / "tests/fixtures/slop.html"), "--max", "5"], capture_output=True, text=True)
+    check("slop_scan --max gates", _gate.returncode == 1)
+    check("manual categories stay manual", set(_bad["manual"]) == {"E", "F", "I"})
+    _tpl = _json.loads(_sp.run(["node", str(_scan), str(skill / "tests/fixtures/template-hero.html"), "--json"], capture_output=True, text=True).stdout)
+    check("slop_scan K flags the current default hero template", _tpl["categories"]["K"]["count"] == 1, str(_tpl["categories"]["K"]))
+    check("slop_scan K quiet on the considered page", _good["categories"]["K"]["count"] == 0)
+else:
+    print("SKIP slop_scan checks: node not on PATH")
+
 print(f"--- design-authenticity: {len(failures)} failure(s)")
 print("VERDICT PASS" if not failures else "VERDICT FAIL")
 sys.exit(0 if not failures else 1)

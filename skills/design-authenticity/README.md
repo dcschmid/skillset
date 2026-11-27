@@ -65,6 +65,7 @@ These files are present in the skill directory. Check the relevant workflow
 or command help before running a tool directly. Helper modules are not
 standalone CLI entry points.
 
+- [slop_scan.mjs](scripts/slop_scan.mjs)
 - [screenshot_audit.sh](scripts/screenshot_audit.sh)
 - [validate_config.mjs](scripts/validate_config.mjs)
 
@@ -76,4 +77,17 @@ existing paths. Set up required programs before running the commands.
 
 ```bash
 node scripts/validate_config.mjs /path/to/identity-config.yaml
+node scripts/slop_scan.mjs src/                 # anti-AI-look candidates, file:line
+node scripts/slop_scan.mjs src/ --max 10        # GUARD/CI gate: exit 1 above 10
 ```
+
+## Anti-AI candidate scan
+
+`scripts/slop_scan.mjs` implements the machine-checkable heuristics of
+`references/anti-ai-patterns.md`: default violet/indigo treatment (A), template
+typography (B), repeated card/section class strings and 3-up grids (C), effect stacks
+of blur, translucency, large shadows, radius and gradients (D), marketing filler in
+English and German (G), blurred decorative blobs and emoji headings (H) and drifting
+radius/accent scales (J). Identity (E), unneeded components (F) and hierarchy (I) need
+judgment and are listed as manual checks. Every hit is a candidate: a violet gradient
+that is the brand is not slop, so the classification filter decides what is reported.

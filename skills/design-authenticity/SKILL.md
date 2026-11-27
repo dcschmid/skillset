@@ -56,7 +56,7 @@ selective scope stays scope; report `references/audit-report-format.md`):
 | **AUDIT** | full/selective analysis, ZERO code changes | discovery → render → A–H categories → consistency → score | `workflows/existing-project-audit.md` |
 | **AUDIT_AND_FIX** | analyze + fix, prioritized P0–P3 | baseline → diagnose → plan → safe fixes → verify → re-audit | `workflows/audit-and-fix.md` |
 | **DESIGN_MODERNIZATION** | modernize without killing brand | identity lock → evolve-in-system → anti-template guard → preservation regression | `workflows/design-modernization.md` |
-| **ANTI_AI_SLOP_CLEANUP** | targeted generic-pattern sweep | detect A–J → context-filter → safe-remove → verify | `workflows/anti-ai-slop-cleanup.md` |
+| **ANTI_AI_SLOP_CLEANUP** | targeted generic-pattern sweep | detect A–K → context-filter → safe-remove → verify | `workflows/anti-ai-slop-cleanup.md` |
 | **VISUAL_REGRESSION_REVIEW** | did changes break surfaces? | change inventory → parity capture → classify diffs → repair | `workflows/visual-regression-review.md` |
 
 GUARD auto-engages on relevant UI tasks (new/edited UI code, styling, layout) and
@@ -102,9 +102,12 @@ Define, per product — do not reuse a house style. Details in `references/`:
 
 ## Anti-AI-Slop Detection Engine (REVIEW / GUARD / gate in CREATE / AUDIT modes)
 
-Systematic scan of existing and new surfaces. Categories A-J and finding schema
+Systematic scan of existing and new surfaces. Categories A-K and finding schema
 (finding → severity → component → observation → rationale → fix → optional
-before/after) in `references/anti-ai-patterns.md`.
+before/after) in `references/anti-ai-patterns.md`. Start with the machine scan:
+`node scripts/slop_scan.mjs <changed files or src/>` lists candidates for A, B, C, D, G,
+H, J with file:line (E, F, I stay manual). Candidates are not findings: run the
+classification filter below on each before reporting or fixing.
 
 **Classify every finding** as real design problem / deliberate style choice /
 project constraint / taste. Report **no false positives**: a well-built card is
@@ -196,7 +199,8 @@ invocation names it.
 `anti-ai-slop-cleanup.md` · `visual-regression-review.md`.
 `examples/`: `design-config.example.yaml` · `design-review.example.md` ·
 `existing-project-config.example.yaml` · `existing-project-audit.example.md`.
-`scripts/`: `screenshot_audit.sh` (browser-gated), `validate_config.mjs` (opt-in).
+`scripts/`: `slop_scan.mjs` (anti-AI candidate scan, zero deps; `--max N` for a GUARD/CI
+gate), `screenshot_audit.sh` (browser-gated), `validate_config.mjs` (opt-in).
 Validation: `python3 tests/test_skill.py` → VERDICT.
 
 ## Iterate bound

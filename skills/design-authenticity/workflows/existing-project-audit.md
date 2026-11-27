@@ -12,7 +12,7 @@ An audit never auto-escalates into fixes; fixes belong to AUDIT_AND_FIX on task.
    themes × states (nav, forms, dialogs, menus, hover, focus, loading, error),
    inspected FOR concrete problems, not collected blindly. No browser →
    documented source/structure fallback; never claim a visual pass.
-3. **Audit categories** A–H: authenticity (`anti-ai-patterns.md` A–J),
+3. **Audit categories** A–H: authenticity (`anti-ai-patterns.md` A–K),
    typography (`typography.md` checks), color, layout, components
    (`design-principles.md`), UX (guidance, feedback, empty/loading/error,
    mobile nav), accessibility (delegated: `accessibility` skill +

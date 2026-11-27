@@ -4,7 +4,7 @@ Targeted sweep against generic AI patterns in an existing project. Narrower
 than AUDIT_AND_FIX: only slop findings, only proven-in-context fixes.
 
 1. **Scope + discovery** (`project-discovery.md`), browser probe as in AUDIT.
-2. **Detect** `anti-ai-patterns.md` A–J: unmotivated gradients, unjustified
+2. **Detect** `anti-ai-patterns.md` A–K: unmotivated gradients, unjustified
    glassmorphism, glow, interchangeable hero sections, repetitive feature
    cards, default SaaS layouts, arbitrary decoration (blobs/circles),
    purposeless icons, card nesting, missing identity, generic content

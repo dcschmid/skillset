@@ -4,13 +4,13 @@
 
 - Finding schema (every finding)
 - Classification filter (run before reporting)
-- Categories
+- Categories (A–J classic patterns, K current default template)
 - Severity + score coupling
 - False-positive discipline (binding)
 
 Purpose: systematically detect generic, interchangeable, obviously-AI design
 patterns in existing or new surfaces. Used by REVIEW, GUARD, and the CREATE gate.
-Output = findings with schema below. Categories A–J.
+Output = findings with schema below. Categories A–K.
 
 ## Finding schema (every finding)
 
@@ -111,6 +111,27 @@ report few real findings over many marginal ones.
   drifts across routes; button variants multiply past their meanings.
 - Legal: multiple accents ARE the data-viz encoding; separate apps in one repo
   may differ.
+
+### K. The current default landing template (observed 2026-11)
+The violet look of A/D is no longer what models default to. Four generated landing
+pages for one product (two with this skill, two without) all shared one composition:
+- an eyebrow pill above the H1 ("● <category> für <audience>");
+- a two-tone headline: first clause dark, second clause in the accent color;
+- a filled + an outlined CTA side by side ("30 Tage kostenlos testen" + "So funktioniert's");
+- a trust line under the CTAs ("Keine Kreditkarte nötig · monatlich kündbar · ...");
+- a phone mockup on the right, overlapped by a dashboard card with progress bars;
+- a "Built for:" strip of categories/logos below the fold line;
+- warm off-white "paper" background with one orange/amber accent.
+Each element is fine on its own. Together, as the unexamined default, they are the
+current template look: the product could be swapped without changing the page.
+- Heuristic: `scripts/slop_scan.mjs` reports K when 3+ markers (pill, two-tone H1,
+  filled+outline CTA pair, trust microcopy) meet in one file. The mockup + overlapping
+  card needs a look at the render.
+- Legal: a deliberate choice argued from the product (the app screen IS the pitch);
+  keep it then, but change what makes it generic (real artifact, real copy, one CTA).
+- Fix direction: derive the first screen from the product's own artifact or moment
+  (for time tracking: the day timeline, the paper timesheet it replaces, a before/after
+  of Friday's typing), not from the hero skeleton. See CREATE phase 2.
 
 ## Severity + score coupling
 

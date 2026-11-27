@@ -9,7 +9,8 @@ backend/logic/non-visual work.
 
 1. **Context check:** new files only, or riding existing tokens? Existing
    system → ride it; do not "improve" untouched neighbors.
-2. **Scan** the change (not the repo) for `anti-ai-patterns.md` A–J quick hits:
+2. **Scan** the change (not the repo): `node scripts/slop_scan.mjs <changed files>`, then
+   judge each candidate against `anti-ai-patterns.md` A–K quick hits:
    default violet-blue gradients, unchosen system-font-everywhere, hero+3-cards
    skeleton, decoration stacks (blur+glow+radius+shadow), card-per-section,
    invented copy, meaning-less color, focus-invisible states, no reduced-motion
