@@ -35,6 +35,12 @@ CODEX_HINT_PATH = "agents/openai.yaml"
 REPO_CONVENTIONS_DOC = "AGENTS.md"
 
 NAME_MAX, DESC_MAX, COMPAT_MAX = 64, 1024, 500
+REFERENCE_TOC_LINES = 100   # official guidance: a TOC for reference files over 100 lines
+IMPERATIVE_LEADS = {
+    "run", "build", "create", "plan", "design", "diagnose", "work", "automate", "write",
+    "use", "generate", "make", "help", "fix", "review", "audit", "analyze", "analyse",
+    "manage", "convert", "process", "extract", "deploy", "test", "check", "implement",
+}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 TIERS = ("standard", "host", "repo", "unknown")
@@ -151,6 +157,20 @@ def _check_description(rep, fm_data):
                                     "error",
                                     f"`description` exceeds {DESC_MAX} chars",
                                     f"len={len(desc)}"))
+    # Official authoring guidance (platform.claude.com .../agent-skills/best-practices,
+    # verified 2026-11-27): descriptions are injected into the system prompt, so write
+    # them in third person ("Processes files"), and keep time-sensitive data out.
+    first = desc.split()[0].strip(",.").lower() if desc.split() else ""
+    if first in IMPERATIVE_LEADS:
+        rep.findings.append(Finding(
+            "content.description-person", "repo", "info",
+            f"description starts with the imperative '{desc.split()[0]}'; official "
+            "guidance asks for third person ('Runs ...', 'Processes ...')"))
+    if re.search(r"\b20\d\d-\d\d(-\d\d)?\b|\b\d+\.\d+\.\d+\b", desc):
+        rep.findings.append(Finding(
+            "content.description-dated", "repo", "info",
+            "description carries a version or date; it goes stale and costs listing "
+            "budget on every turn; keep baselines in the body or references/"))
     if re.search(r"[<>]", desc):
         rep.findings.append(Finding(
             "content.angle-brackets", "repo", "info",
@@ -283,6 +303,8 @@ def _check_structure(rep, skill):
             continue  # missing optional dir is not a fault (repo rule)
         for f in sorted(d.iterdir()):
             if f.is_file() and f.suffix in (".md", ".py", ".sh"):
+                if rel_dir == "references" and f.suffix == ".md":
+                    _check_reference_toc(rep, f)      # linked or not
                 if f.name in body or f.stem in body:
                     continue
                 linked = any(f.name in t or str(f) in t for t in seen_ids)
@@ -291,6 +313,19 @@ def _check_structure(rep, skill):
                         "structure.orphan-reference", "repo", "info",
                         f"{rel_dir}/{f.name} exists but is not linked from "
                         "SKILL.md (dead context weight)"))
+
+
+def _check_reference_toc(rep, f):
+    try:
+        lines = f.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    if len(lines) > REFERENCE_TOC_LINES and not any(
+            re.match(r"#+ .*(contents|inhalt)", ln, re.I) for ln in lines[:25]):
+        rep.findings.append(Finding(
+            "structure.reference-toc", "repo", "info",
+            f"references/{f.name} has {len(lines)} lines and no table of contents "
+            "(official guidance: add one over 100 lines so partial reads show the scope)"))
 
 
 # -- content ------------------------------------------------------------------

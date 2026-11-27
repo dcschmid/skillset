@@ -24,6 +24,11 @@
      So: key use case first, trigger phrases ("Use when ..."), near-miss exclusions,
      and no padding. `skill-orchestrator audit --all` prints the collection's
      listing size; `/doctor` shows the real number for a session.
+   - Write it in **third person** ("Runs Semgrep ...", "Processes ..."), not "Run ..."
+     or "You can ...": it is injected into the system prompt (Anthropic's skill
+     authoring best practices). "Use when ..." sentences are fine.
+   - Keep versions and dates out of the description: they go stale and cost listing
+     budget on every turn. Baselines belong in the body or `references/`.
    - No `<` or `>` in the description: Claude Code shows them as `&lt;` / `&gt;`.
      Write `→`, "at least 90" or square brackets.
    - Portable fields are `name`, `description`, `license`, `compatibility`,
@@ -43,8 +48,10 @@
    routing has a negative example. Explain *why* a rule exists instead of
    shouting it; the model follows reasons better than capitals.
    - Every file in `references/` must be linked from SKILL.md. An unlinked
-     reference is never loaded, so it is dead weight. References over ~300 lines
-     get a table of contents.
+     reference is never loaded, so it is dead weight. References over 100 lines
+     start with a `## Contents` list (official guidance), so a partial read still
+     shows the full scope. Link references one level deep from SKILL.md; do not
+     chain reference → reference.
    - If a result vocabulary matters (verdict words, status words), define it in
      SKILL.md itself, not only in a reference.
 
@@ -95,8 +102,10 @@
 
 ## Checklist
 
-- [ ] name == directory; frontmatter parses as YAML; description leads with the
-      key use case, has trigger phrases, no `<` `>`, well under 1,536 characters
+- [ ] name == directory; frontmatter parses as YAML; description in third person,
+      leads with the key use case, has trigger phrases, no versions/dates, no `<` `>`,
+      well under 1,536 characters
+- [ ] references over 100 lines have a `## Contents` list
 - [ ] works with zero prior context beyond SKILL.md
 - [ ] "When to use / Do not use" section; every reference linked from SKILL.md
 - [ ] all gates produce PASS/FAIL/REVIEW_REQUIRED, not vibes
@@ -104,3 +113,9 @@
 - [ ] tests print a verdict and execute at least one test; unrun paths say UNVERIFIED
 - [ ] evals (if any) discriminate against the `--baseline` control
 - [ ] installer picks it up automatically (it globs `skills/*/SKILL.md`)
+
+## Sources (verified 2026-11-27)
+
+- Anthropic, [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): third-person descriptions, SKILL.md under 500 lines, TOC over 100 lines, one-level references, no time-sensitive data, checklists for long workflows.
+- Claude Code, [Skills](https://code.claude.com/docs/en/skills): 1,536-character listing cap, 1% listing budget, `&lt;`/`&gt;` display, portable vs Claude Code frontmatter fields.
+- Agent Skills, [Evaluating skills](https://agentskills.io/skill-creation/evaluating-skills): run every case with and without the skill; review assertions that always pass.

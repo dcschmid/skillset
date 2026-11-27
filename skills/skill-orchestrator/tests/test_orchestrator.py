@@ -437,6 +437,21 @@ homepage: https://x.dev
         found = [f.check for f in validate_skill(Discovery(repo2).skills()["beta"]).findings]
         self.assertIn("content.angle-brackets", found)
 
+    # 16g official authoring rules: third person, no dates in descriptions, TOC >100 lines
+    def test_authoring_rules_from_official_guidance(self):
+        text = VALID.format(name="gamma").replace(
+            "Does a narrow job.", "Run things for 1.2.3 users.", 1)
+        repo = make_repo(self.tmp, {"gamma": text})
+        refs = repo / "skills/gamma/references"
+        refs.mkdir()
+        (refs / "one.md").write_text("# one\n" + "\n".join(f"line {i}" for i in range(120)))
+        checks = {f.check for f in validate_skill(Discovery(repo).skills()["gamma"]).findings}
+        self.assertTrue({"content.description-person", "content.description-dated",
+                         "structure.reference-toc"} <= checks, checks)
+        (refs / "one.md").write_text("# one\n\n## Contents\n- a\n" + "\n".join(f"line {i}" for i in range(120)))
+        checks = {f.check for f in validate_skill(Discovery(repo).skills()["gamma"]).findings}
+        self.assertNotIn("structure.reference-toc", checks)
+
     # 16f listing budget counts descriptions and flags entries over the 1,536 cap
     def test_listing_budget(self):
         from skill_orchestrator.reporting import listing_budget
