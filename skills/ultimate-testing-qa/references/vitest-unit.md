@@ -14,6 +14,25 @@ setup can look like an empty suite, so check the count there. Also new in 5.1.2:
 warning when two projects attach the same file, and per-instance failure screenshots
 in browser mode.
 
+## Browser mode (Vitest 5.x; checked against the 5.1.2 type declarations)
+
+Real-browser component tests run in Vitest's browser mode. Three facts that older
+guides get wrong:
+- The provider is a **separate package at the same version** as vitest:
+  `@vitest/browser-playwright`, `@vitest/browser-webdriverio` or
+  `@vitest/browser-preview` (peer dependencies of vitest 5.1.2). It is passed as a
+  function, not a string:
+  ```ts
+  import { playwright } from '@vitest/browser-playwright'
+  export default defineConfig({
+    test: { browser: { enabled: true, provider: playwright(), instances: [{ browser: 'chromium' }] } },
+  })
+  ```
+- Multi-project setups use `test.projects`; there is no `workspace` option in 5.x.
+- Useful `browser` options: `headless`, `screenshotFailures`, `screenshotDirectory`,
+  `viewport`, `trace`, `locators`. Visual assertions use `toMatchScreenshot`. Follow the
+  project's existing setup first (a repository's own visual-regression skill wins).
+
 ## Layers
 
 ```ts

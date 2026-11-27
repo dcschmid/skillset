@@ -79,6 +79,13 @@ t('cli.bad_input_exits_nonzero', () => {
   ok(code === 2, `exit ${code} != 2`);
 });
 
+t('docs.vitest_browser_mode_matches_5x', () => {
+  const v = readFileSync(join(root, 'references', 'vitest-unit.md'), 'utf8');
+  ok(v.includes("provider: playwright()") && v.includes('@vitest/browser-playwright'), 'browser provider must be the separate package, called as a function');
+  ok(v.includes('no `workspace` option in 5.x'), 'workspace -> projects note missing');
+  ok(v.includes('Zero tests is not a pass'), 'zero-test rule missing');
+});
+
 rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${pass + fail} checks: ${pass} pass, ${fail} fail`);
 console.log(fail === 0 ? 'VERDICT PASS' : 'VERDICT FAIL');
