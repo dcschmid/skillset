@@ -109,6 +109,18 @@ try:
     check("I monorepo detected", det.get("monorepo", {}).get("detected") is True,
           str(det.get("monorepo")))
     check("I languages present", "python" in det.get("languages", {}))
+
+    # frameworks come from declared dependencies or real imports, never from a bare word
+    import tempfile
+    mention, declared = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
+    (mention / "README.md").write_text("we compare django and flask here")
+    (mention / "app.py").write_text('MSG = "django and fastapi are not used"\n# import flask\n')
+    (declared / "requirements.txt").write_text("Django>=5.0\nfastapi==0.115\n")
+    (declared / "app.py").write_text("import flask\n")
+    fm = json.loads(run("detect_project.py", mention)[0]).get("frameworks")
+    fd = json.loads(run("detect_project.py", declared)[0]).get("frameworks")
+    check("J frameworks: mentions are not evidence", fm == [], str(fm))
+    check("J frameworks: requirements + imports are", {"django", "fastapi", "flask"} <= set(fd), str(fd))
     check("declared cmds are a list (honest, not executed)",
           isinstance(det.get("test_commands_declared"), list))
 

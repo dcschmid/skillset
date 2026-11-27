@@ -98,8 +98,9 @@ def walk(root: Path, limit: int, skip: set):
                     break
                 if entry.suffix.lower().lstrip(".") in CONFIG_EXTS | set(EXT_LANG):
                     files.append(entry)
-                elif name in ("Makefile", "Dockerfile") or name.endswith(
-                        (".tf", ".gemspec")):
+                elif name in ("Makefile", "Dockerfile", "Pipfile") or name.endswith(
+                        (".tf", ".gemspec")) or (name.startswith("requirements")
+                                                 and name.endswith(".txt")):
                     files.append(entry)
     return files, dirs, truncated
 
@@ -128,8 +129,12 @@ def detect(root: Path, limit: int) -> dict:
         if f.name == "package.json" and f.parent == root:
             pj_text = read_text(f)
             break
+    # fixtures/examples/tests hold sample projects, not this project's own dependencies
+    sample = lambda f: bool({"fixtures", "fixture", "examples", "example", "tests", "test",
+                             "__fixtures__", "testdata"} & set(Path(rel(f)).parts[:-1]))
     any_pkg_text = "".join(read_text(f) for f in files
-                           if f.name == "package.json" and "node_modules" not in rel(f))[:600_000]
+                           if f.name == "package.json" and "node_modules" not in rel(f)
+                           and not sample(f))[:600_000]
 
     frameworks = []
     fw_grep = {"react": r'"react"\s*:', "next": r'"next"\s*:',
@@ -139,11 +144,17 @@ def detect(root: Path, limit: int) -> dict:
     for name, pat in fw_grep.items():
         if re.search(pat, any_pkg_text):
             frameworks.append(name)
-    py_all = "".join(read_text(f) for f in files if f.suffix in (".py", ".toml", ".txt", ".cfg"))
-    for name, pat in {"django": r"\bdjango\b", "fastapi": r"\bfastapi\b",
-                      "flask": r"\bflask\b", "pytest": r"\bpytest\b",
-                      "sphinx": r"\bsphinx\b"}.items():
-        if re.search(pat, py_all[:1_500_000]):
+    # Python frameworks: a declared dependency or a real import, never a bare word
+    # (documentation, test fixtures and string literals mention frameworks they do not use)
+    dep_files = [f for f in files if not sample(f) and (
+        f.name in ("pyproject.toml", "setup.cfg", "setup.py", "Pipfile", "tox.ini")
+        or (f.name.startswith("requirements") and f.suffix == ".txt"))]
+    dep_text = "\n".join(read_text(f) for f in dep_files).lower()
+    import_text = "\n".join(read_text(f) for f in files if f.suffix == ".py" and not sample(f))[:1_500_000]
+    for name in ("django", "fastapi", "flask", "pytest", "sphinx"):
+        declared = re.search(rf"(?m)(^|[\s\"',\[(])({name})([\s\"',\])<>=!~;\[]|$)", dep_text)
+        imported = re.search(rf"(?m)^\s*(?:import|from)\s+{name}\b", import_text)
+        if declared or imported:
             frameworks.append(name)
     if "game.project" in base or any(EXT_LANG.get(f.suffix.lstrip(".")) == "lua"
                                      for f in files):
@@ -205,7 +216,7 @@ def detect(root: Path, limit: int) -> dict:
                         (".clang-format", "clang-format")):
         if any(str(f.name).startswith(name) for f in files) or (root / name).exists():
             conventions.append(label)
-    if re.search(r"\[tool\.ruff\]|\[tool\.mypy\]", py_all[:1_500_000]):
+    if re.search(r"\[tool\.ruff\]|\[tool\.mypy\]", dep_text):
         if "ruff" not in conventions: conventions.append("ruff")
         conventions.append("mypy")
 
