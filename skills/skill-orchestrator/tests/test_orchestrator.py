@@ -261,6 +261,49 @@ homepage: https://x.dev
         self.assertTrue(all(r.status == "UNAVAILABLE" for r in res),
                         [r.status for r in res])
 
+    # 16b eval cases: validated, answer-only matching, no-expectation = SKIPPED
+    def test_eval_cases_and_honest_results(self):
+        import json as _json
+        import subprocess as _sp
+        from unittest import mock
+        from skill_orchestrator import evaluator
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            tdir = root / "skills" / "alpha" / "tests"
+            tdir.mkdir(parents=True)
+            f = tdir / "evals.json"
+            f.write_text(_json.dumps([{"name": "c1", "prompt": "p",
+                                       "expect": ["NEEDS-DECISION"]}]))
+            cases, err = evaluator.load_cases(root, "alpha")
+            self.assertEqual((len(cases), err), (1, None))
+            self.assertEqual(evaluator.skills_with_evals(root), ["alpha"])
+            for bad in ([], [{"name": "x", "prompt": "p", "expect": []}],
+                        [{"name": "x", "prompt": "p"}],
+                        [{"name": "x", "prompt": "p", "expect": ["a"]},
+                         {"name": "x", "prompt": "p", "expect": ["a"]}]):
+                f.write_text(_json.dumps(bad))
+                self.assertTrue(evaluator.load_cases(root, "alpha")[1], bad)
+            res = evaluator.run_skill_evals(root, "alpha")
+            self.assertEqual([r.status for r in res], ["FAIL"])  # invalid file
+
+            def fake_run(answer):
+                out = _json.dumps({"result": answer, "note": "NEEDS-DECISION"})
+                return mock.Mock(returncode=0, stdout=out, stderr="")
+            with mock.patch.object(evaluator, "agent_binary",
+                                   lambda w: "/usr/bin/claude"):
+                with mock.patch.object(_sp, "run",
+                                       return_value=fake_run("it is OUTDATED")):
+                    # expectation only appears in run metadata, not the answer
+                    r = evaluator.run_agent_eval(root, "alpha", "p",
+                                                 ["NEEDS-DECISION"], "c1")
+                    self.assertEqual(r[0].status, "FAIL")
+                    r = evaluator.run_agent_eval(root, "alpha", "p",
+                                                 ["outdated"], "c1")
+                    self.assertEqual(r[0].status, "PASS")
+                    # no expectations -> nothing asserted -> never PASS
+                    r = evaluator.run_agent_eval(root, "alpha", "p", None, "smoke")
+                    self.assertEqual(r[0].status, "SKIPPED")
+
     # 17 bad symlink → skipped, no crash
     def test_bad_symlink(self):
         repo = make_repo(self.tmp, {"alpha": VALID.format(name="alpha")})

@@ -96,7 +96,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--all", action="store_true")
     p = sub.add_parser("eval", help="behavior eval via a real agent CLI "
                                     "(honest gating)")
-    p.add_argument("--skill", required=True)
+    p.add_argument("--skill", default=None)
+    p.add_argument("--all", action="store_true",
+                   help="run tests/evals.json of every skill that ships one")
     p.add_argument("--prompt", default=None)
     p.add_argument("--expect", action="append", default=[])
     p = sub.add_parser("fix", help="repair proposals; dry-run unless --apply")
@@ -289,10 +291,32 @@ def _test(args, root) -> int:
 
 
 def _eval(args, root) -> int:
-    prompt = args.prompt or (
-        f"Using the skill '{args.skill}' if available, state what it is "
-        "for in one sentence, then STOP.")
-    res = evaluator.run_agent_eval(root, args.skill, prompt, args.expect)
+    if args.all == bool(args.skill):
+        print("eval: give exactly one of --skill <id> or --all")
+        return 2
+    if args.all and args.prompt:
+        print("eval: --prompt applies to a single --skill")
+        return 2
+    res = []
+    if args.all:
+        skills = evaluator.skills_with_evals(root)
+        if not skills:
+            print("no skill ships tests/evals.json; nothing to run")
+            return 0
+        for sid in skills:
+            res += evaluator.run_skill_evals(root, sid)
+    elif args.prompt:
+        res = evaluator.run_agent_eval(root, args.skill, args.prompt,
+                                       args.expect)
+    else:
+        cases, err = evaluator.load_cases(root, args.skill)
+        if cases or err:
+            res = evaluator.run_skill_evals(root, args.skill)
+        else:
+            res = evaluator.run_agent_eval(
+                root, args.skill,
+                f"Using the skill '{args.skill}' if available, state what it "
+                "is for in one sentence, then STOP.", args.expect, "smoke")
     if args.as_json:
         print(json.dumps([r.to_dict() for r in res], indent=1))
     for r in res:

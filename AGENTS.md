@@ -52,6 +52,16 @@ symlink, never copied, into `~/.claude/skills` (Claude Code) and
 
 ## Verify before commit
 
+One command runs everything below plus every skill's own tests, and reports a
+missing tool as SKIP, never PASS (`--no-blender` skips the Blender test; skill
+names limit it to those skills):
+
+```bash
+tools/verify.sh
+```
+
+What it covers, for running a single step by hand:
+
 ```bash
 blender -b --python skills/lowpoly-reference-to-blender/tests/test_e2e_pipeline.py
 python3 -m py_compile skills/*/scripts/*.py skills/*/tests/*.py

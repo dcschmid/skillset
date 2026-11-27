@@ -70,3 +70,17 @@ contains the usage guide, host examples, and direct tool instructions.
 
 - [references/](references/): Detailed guidance and rules.
 - [tests/](tests/): Self-tests and fixtures.
+
+## Behavior evals
+
+`tests/evals.json` holds three cases that an installed agent CLI answers (a
+known limit gets a `shortcut:` comment, the standard library beats a new
+dependency at rung 4, ultra mode keeps explicitly requested features):
+
+```bash
+python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --skill lean-engineering
+```
+
+They cost model calls and can vary between runs. The self-test above does not
+run them. Cases can only assert what `SKILL.md` itself states; the review
+verdict words live in a reference file the eval agent cannot read.

@@ -52,8 +52,10 @@ skills/skill-orchestrator/scripts/skill-orchestrator doctor
 4. `overlap` → cooperation / partial / problematic / conflict, every verdict
    with file+line evidence. Similarity scores are signals, never proof.
 5. `test --all` → static, routing, conflict, integration tiers run for real.
-   `eval --skill X` runs a behavior eval through an installed agent CLI;
-   without one it reports UNAVAILABLE — fabricated passes are forbidden.
+   `eval --skill X` / `eval --all` run the cases in `skills/X/tests/evals.json`
+   (`{name, prompt, expect[]}`) through an installed agent CLI; without one
+   it reports UNAVAILABLE, and a run with no expectations is SKIPPED —
+   fabricated passes are forbidden. Eval results never raise the static score.
 
 Only then, with approval:
 

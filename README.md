@@ -1587,11 +1587,34 @@ Run from the repository root:
 python3 skills/skill-orchestrator/tests/test_orchestrator.py
 ```
 
+#### skill-orchestrator: Behavior evals
+
+```bash
+python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --skill semgrep-security
+python3 skills/skill-orchestrator/scripts/skill-orchestrator eval --all
+```
+
+Runs the cases in `skills/<name>/tests/evals.json` through `claude -p` or
+`codex exec`. A case passes only if every expected string appears in the
+answer; a run without expectations is `SKIPPED`. Results come from model
+output, can vary, and do not count toward the static audit score.
+
 ## Validate and maintain the collection
 
 Run these commands from the repository root. They exercise different parts of
 the collection. Passing self-tests does not mean every target application or
 external integration has been tested.
+
+`tools/verify.sh` runs all of the checks below and every skill's own tests. A
+missing tool is reported as SKIP, and a Python test that runs nothing counts as
+a failure. Use `--no-blender` to leave out the Blender test, or name skills
+(`tools/verify.sh godot human-writing`) to run only theirs.
+
+```bash
+tools/verify.sh
+```
+
+The individual commands:
 
 ```bash
 blender -b --python skills/lowpoly-reference-to-blender/tests/test_e2e_pipeline.py

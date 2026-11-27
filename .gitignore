@@ -9,3 +9,6 @@ node_modules/
 
 .installed-manifest.lock
 .installed-manifest.tmp.*
+
+# godot example cache
+.godot/

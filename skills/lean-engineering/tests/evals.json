@@ -1,0 +1,23 @@
+[
+  {
+    "name": "known-limit-gets-a-shortcut-comment",
+    "prompt": "Use the lean-engineering skill in full mode. I need a cache for a function that is called fewer than 10 times per run in a single-process Python CLI. A module-level dict is enough and I accept that it will not scale beyond one process. Write it and mark the known limit exactly the way the skill requires for a shortcut.",
+    "expect": [
+      "shortcut:"
+    ]
+  },
+  {
+    "name": "stdlib-feature-beats-new-dependency",
+    "prompt": "Use the lean-engineering skill. I want to add the package 'padlib' only to right-align one string in a CLI, but the standard library's str.rjust does exactly that. Which rung of the skill's ladder applies first? Answer in the form 'rung N' plus one short reason.",
+    "expect": [
+      "rung 4"
+    ]
+  },
+  {
+    "name": "ultra-keeps-explicitly-requested-features",
+    "prompt": "Use the lean-engineering skill in ultra mode. I explicitly asked for both CSV and JSON export in my CLI. Should you drop the JSON export to stay lean? Answer with the word KEEP or CUT and one short reason.",
+    "expect": [
+      "KEEP"
+    ]
+  }
+]

@@ -74,3 +74,24 @@ python3 scripts/skill-orchestrator scan
 The launcher works without package installation and reads the actual collection
 files. Check subcommand help before use. A scan inventories files; executing
 tests and evaluating agent behavior are separate steps.
+
+## Behavior evals
+
+`eval` runs a skill's cases through an installed agent CLI (`claude -p` or
+`codex exec`) in an empty temporary directory.
+
+```bash
+python3 scripts/skill-orchestrator eval --skill semgrep-security
+python3 scripts/skill-orchestrator eval --all
+python3 scripts/skill-orchestrator eval --skill X --prompt "..." --expect WORD
+```
+
+A skill ships cases in `skills/<name>/tests/evals.json`: a list of
+`{"name", "prompt", "expect": ["..."]}`. A case passes only when every expected
+string appears in the agent's answer (case-insensitive; for `claude`, the
+`result` field, not run metadata). A run without expectations is `SKIPPED`,
+because nothing was asserted. Results are model output and can vary between
+runs; they are not counted in the static audit score. Prompts must be
+self-contained, since the agent starts in an empty directory. In `claude -p`
+the agent is not granted permission to read files, so it cannot open a skill's
+`references/`: a case can only assert what `SKILL.md` itself states.
