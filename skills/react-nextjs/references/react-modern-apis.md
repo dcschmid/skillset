@@ -18,7 +18,7 @@ Use: form submissions against Server Functions (Next) or any async action.
 Avoid for non-form logic (that's `useTransition`). Never call the old
 `useFormState` name — beta-only, not stable.
 
-## `useFormStatus` (React 19.0)
+## `useFormStatus` (React 19.0, imported from `react-dom`)
 Purpose: read submit/pending status of the *parent* `<form>` inside a child
 (no prop drilling of `isPending`). Use only in a component rendered as a form
 child. Avoid: to gate a sibling — lift state or `useActionState` instead.
@@ -30,7 +30,7 @@ is rare/recoverable. Avoid: when correctness demands server truth before
 display (payments, inventory counts). Needs an action wrapper; pairs with
 `useActionState`/transitions, not raw `onClick` async.
 
-## `useTransition` / `startTransition` (18.0; `addTransitionType` 19.2)
+## `useTransition` / `startTransition` (18.0; `addTransitionType` 19.3)
 Purpose: mark updates non-urgent; keep UI responsive; lets Suspense show the
 old tree. Use: filtering large lists, tab switches with heavy content. Avoid:
 input value updates (that's `useState` — typing must feel instant), tiny
@@ -42,7 +42,7 @@ stale UI while the input stays live. Use: you own the value but not the
 expensive consumer (third-party list). Prefer `useTransition` when you own
 both sides. Avoid: as a debounce substitute for network calls.
 
-## `useEffectEvent` (19.x compiler-era; verify installed floor)
+## `useEffectEvent` (19.2)
 Purpose: a function that reads latest props/state but never becomes a
 dependency — the honest escape hatch for "not reactive" logic inside Effects.
 Use: non-reactive callbacks inside Effects (analytics on mount with current
@@ -56,7 +56,7 @@ it tells React the tree is inactive. Use: repeated show/hide with live state.
 Avoid: one-shot toggles (`hidden` attribute suffices); large hidden trees
 still hold memory.
 
-## `<ViewTransition>` (19.2) + CSS `view-transition-name`
+## `<ViewTransition>` (19.3) + CSS `view-transition-name`
 Purpose: declarative cross-DOM morph animations via the View Transitions API.
 Use: deliberate motion design with `prefers-reduced-motion` honored. Avoid:
 as default animation infra; SSR-hydration transitions need care.

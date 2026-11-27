@@ -55,11 +55,13 @@ UNVERIFIED = verify before use.
 
 | Feature | Floor | Notes |
 |---|---|---|
-| `use`, `useActionState`, `useOptimistic`, `useFormStatus`, Form Actions | React 19.0 | `useActionState` replaced `useFormState` (beta name, never stable) |
-| `useEffectEvent` | React 19.0 (compiler-era hook) | verify against installed version |
-| `<Activity>`, `<ViewTransition>`, Fragment refs, `addTransitionType` | React 19.2+ | check `react` version before use |
+| `use`, `useActionState`, `useOptimistic`, `useFormStatus` (from `react-dom`), Form Actions | React 19.0 | `useActionState` replaced `useFormState` (beta name, never stable) |
+| `useEffectEvent` | React 19.2 | stable in 19.2.0 (release notes); not in 19.0/19.1 |
+| `<Activity>`, `cacheSignal` | React 19.2 | release notes 19.2.0 |
+| `<ViewTransition>`, `addTransitionType` | React 19.3 | release notes 19.3.0 (2026-09-09); canary-only before |
+| Fragment refs (`FragmentInstance`) | in the stable 19.3 type definitions | release not pinned down: check the installed `@types/react` |
 | React Compiler stable (`babel-plugin-react-compiler` 1.0) | tool-level gate | Next 16 has built-in support; Vite via plugin |
-| App Router default, `next build` Turbopack default | Next 16.0 | 15: opt-in |
+| `next dev` / `next build` Turbopack default, `--webpack` opt-out | Next 16.0 | 15: `--turbopack` opt-in (App Router itself is the default since 13.4) |
 | `proxy.ts` (replaces `middleware.ts`) | Next 16.0 | middleware.ts deprecated, still works |
 | Cache Components (`cacheComponents`, `use cache`, lifetimes) | Next 16.0 | opt-in flag; pair with `partialPrefetching` |
 | `updateTag`, `refresh()` (`use cache`-world invalidation) | Next 16.0 | alongside `revalidateTag`/`revalidatePath` |
@@ -77,7 +79,7 @@ project decision; major = ordered migration per `references/migrations.md`).
 
 1. Probe latest stable of each core dep (above commands).
 2. Cross-check compatibility: Next release notes state its React floor
-   (16.x ⇒ React 19.2+; 19.3 works). TypeScript: respect Next's bundled
+   (next 16.4.6 declares the peer range `^18.2.0 || ^19.0.0`; the App Router runs on the React build bundled with Next, and features like `<Activity>` need React 19.2+). TypeScript: respect Next's bundled
    types; TS 7 line is the current stable.
 3. Security patches: prefer latest patch of latest minor; `npm audit`/
    `pnpm audit` after install.

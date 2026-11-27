@@ -20,7 +20,8 @@ Baselines (probe at task start, never trust these numbers over live data):
 (babel-plugin-react-compiler 1.0.0)**, **Node LTS 22.x** — probed 2026-11-14
 via npm `latest` dist-tags. Next.js ships version-matched docs inside the
 install: `node_modules/next/dist/docs/` (~475 files) — they beat the web for
-whatever version the project actually runs.
+whatever version the project actually runs, and they beat this skill: its
+references are workflow and decision aids that can lag behind a release.
 
 ## Prime Directive
 
@@ -64,6 +65,7 @@ per mode: `references/version-policy.md` §modes.
 | Task touches | Read |
 |---|---|
 | any version/probe question | `references/version-policy.md` (ALSO on first contact with any project) |
+| running dev server, `/_next/mcp`, prerender errors, official Next skills, agent options | `references/agent-workflows.md` |
 | components, hooks, composition | `references/react-core.md` |
 | `use`, `useOptimistic`, `useActionState`, `useEffectEvent`, `<Activity>`, `<ViewTransition>`, transition APIs | `references/react-modern-apis.md` |
 | memoization, Compiler adoption | `references/react-compiler.md` |

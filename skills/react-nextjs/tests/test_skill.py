@@ -125,5 +125,14 @@ for f in ROOT.rglob("examples/**/*.ts*"):
     bal = all(t.count(a) == t.count(b) for a, b in (("{", "}"), ("(", ")")))
     check(f"balanced:{f.name}", bal)
 
+# --- floors verified against React release notes and the Next 16.4.6 bundled docs ---
+check("floor:useEffectEvent-19.2", "| `useEffectEvent` | React 19.2 |" in corpus)
+check("floor:ViewTransition-19.3", "| `<ViewTransition>`, `addTransitionType` | React 19.3 |" in corpus)
+check("useFormStatus-from-react-dom", "`useFormStatus` (from `react-dom`)" in corpus)
+check("cache-components:runtime-export-rule", "including `runtime = 'nodejs'`" in corpus)
+check("agent-surface:mcp-and-lock", "`/_next/mcp`" in corpus and "`.next/dev/lock`" in corpus)
+check("agent-surface:official-skills", "next-cache-components-adoption" in corpus and "next-dev-loop" in corpus)
+check("agent-surface:feedback-needs-review", "never send one on your own" in corpus)
+
 print(f"\n{pass_n} pass, {fail_n} fail")
 sys.exit(0 if fail_n == 0 else 1)

@@ -11,6 +11,21 @@ Next 16 with `cacheComponents: true` (+ `partialPrefetching`) = explicit model:
 `cache`/`next` options + Full Route Cache defaults. Do not mix vocabularies;
 read `node_modules/next/dist/docs/` for the installed version first.
 
+## Route segment config under Cache Components (16.0+, bundled docs 16.4.6)
+
+Turning on `cacheComponents` changes which route segment exports are allowed:
+- `dynamic`, `dynamicParams`, `revalidate` and `fetchCache` are removed (since 16.0).
+- `runtime` must go, **including `runtime = 'nodejs'`**: Cache Components uses the
+  default Node.js runtime and does not support the export. The Edge Runtime is
+  deprecated. A `runtime = 'nodejs'` line that blocks adoption can usually just be
+  deleted; check that the route has no other reason for it first.
+- New exports that only work with it: `instant` (stable since 16.3, replaced
+  `unstable_instant`) and `ensureStatic` (`'auto' | 'shell' | 'prefetch' |
+  'navigation' | false`).
+- `export const experimental_ppr` was removed in 16.0 (codemod available).
+Guides: `02-guides/migrating-to-cache-components.md`,
+`02-guides/caching-without-cache-components.md` (the previous model).
+
 ## `use cache` (16)
 
 ```tsx
