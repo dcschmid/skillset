@@ -1,0 +1,10 @@
+[
+  {"query": "Schreib mir einen Artikel (ca. 900 Wörter) darüber, wie Mietshäuser-Syndikate in Deutschland funktionieren. Er soll auf meinem Blog erscheinen, Zahlen und Aussagen bitte belegen.", "should_trigger": true},
+  {"query": "I have a draft tutorial on setting up rootless Podman quadlets. Can you fact-check every claim and command in it and tell me what is unsupported before I publish?", "should_trigger": true},
+  {"query": "turn my notes into a devlog post for our game: we switched the replay system to fixed-step recording, it broke twice, and the desync is still not fully solved.", "should_trigger": true},
+  {"query": "Bitte überarbeite diesen Beitrag über die Geschichte des Krautrock redaktionell: stimmen die Jahreszahlen und Albumtitel, und wo fehlen Quellen?", "should_trigger": true},
+  {"query": "Schreib eine Kurzgeschichte über eine Leuchtturmwärterin, die Briefe an ein Schiff schreibt, das es nicht mehr gibt.", "should_trigger": false},
+  {"query": "our README install section is out of date since we moved to pnpm. update it so the commands actually work.", "should_trigger": false},
+  {"query": "this paragraph sounds like ChatGPT, make it sound like a person wrote it but keep the meaning: 'In today's fast-paced world, seamless collaboration is key.'", "should_trigger": false},
+  {"query": "draft a two-line out-of-office reply in German and English for next week", "should_trigger": false}
+]

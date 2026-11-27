@@ -1,0 +1,10 @@
+[
+  {"query": "Schreib eine Kurzgeschichte (ca. 1200 Wörter) über eine Leuchtturmwärterin, die Briefe an ein Schiff schreibt, das es nicht mehr gibt.", "should_trigger": true},
+  {"query": "I'm planning a fantasy novel in 24 chapters. Help me build the story arc and a chapter plan before we draft anything.", "should_trigger": true},
+  {"query": "here are chapters 3 and 4 of my novel. In chapter 3 Mira loses the brass key, in chapter 4 she unlocks the door with it. check the whole thing for continuity problems.", "should_trigger": true},
+  {"query": "the dialogue between my two detectives sounds identical, both talk like a lecture. rework it so they have distinct voices.", "should_trigger": true},
+  {"query": "write a 600-word blog post announcing our new flood alert service for the town's news page", "should_trigger": false},
+  {"query": "write user stories with acceptance criteria for the checkout flow of our webshop", "should_trigger": false},
+  {"query": "design the quest system for our Godot RPG: data model, save format and how quests are triggered", "should_trigger": false},
+  {"query": "this paragraph sounds like ChatGPT, make it sound like a person wrote it but keep the meaning.", "should_trigger": false}
+]
