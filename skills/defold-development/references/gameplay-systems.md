@@ -1,5 +1,27 @@
 # Gameplay Systems — Defold 1.14.1 baseline
 
+## Contents
+
+- Player movement
+- Input abstraction
+- Collision / physics handling
+- Enemy / NPC template
+- FSM
+- AI + navigation
+- Inventory / equipment
+- Quests / dialogue
+- Skills / abilities
+- Health / damage
+- Checkpoints / respawn
+- Save / load
+- Economy
+- Procedural hooks
+- Camera rigs
+- Interaction systems
+- Animation state machines
+- Game rules / progression
+- Selection order (avoid premature frameworks)
+
 Load when designing a gameplay feature. None of these systems ship unless the
 project asks for them; each is an optional shape to adopt, resize, or skip.
 State ownership rules and messaging patterns: `architecture.md`. Lua idioms and

@@ -1,5 +1,13 @@
 # Multiplayer, Split-Screen & Replay — Defold 1.14.1 baseline
 
+## Contents
+
+- Local multiplayer (same machine, several humans)
+- Split-screen (the real mechanism)
+- Online: NOT provided by engine
+- Replay / rewind (offline, single-player)
+- Load order & gotchas
+
 Load for local multiplayer, split-screen, replay/rewind, or any online
 question. Online netcode is **not** an engine feature — this file says what
 is built and what you assemble. Determinism basics: `lua-engineering.md`.

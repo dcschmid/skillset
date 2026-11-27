@@ -1,5 +1,17 @@
 # Project Architecture (Defold)
 
+## Contents
+
+- Runtime unit model
+- Module layout (conventions seen across healthy projects)
+- Lua module pattern (used everywhere, see lua-best-practices)
+- Messaging
+- Scene flow / loading
+- Save / persistence
+- State machines & events
+- Data-driven systems
+- Checklist before any architecture change
+
 Read the project before proposing structure. This is the shape of Defold
 projects and the decisions that keep them maintainable.
 

@@ -1,5 +1,17 @@
 # Voxel Development — Defold 1.14.1 baseline
 
+## Contents
+
+- Suitability — read before committing
+- Voxel assets as meshes (the easy path)
+- Block world data (dynamic path — all yours)
+- Chunks: load/unload streaming
+- Runtime mesh generation
+- Voxel collision
+- Procedural + large worlds
+- Budget table (honest numbers to plan against)
+- Checklist
+
 Load when the project is voxel-shaped. The first section decides *which*
 voxel game you're building; the rest assumes you got past it. Engine
 extension path: `/manuals/extensions/`. Lua patterns: `lua-engineering.md`.

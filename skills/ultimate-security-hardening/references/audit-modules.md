@@ -1,5 +1,18 @@
 # Audit module engine (§A–§J)
 
+## Contents
+
+- §A Authentication (OWASP A07; ASVS V2/V6; CWE-287/384/521/613)
+- §B Authorization (OWASP A01; ASVS V4.1; CWE-639/862/863/915)
+- §C Injection (OWASP A05; WSTG-inp-01..; CWE-89/77/74/502/611/98/22)
+- §D XSS (OWASP A05; WSTG-CLNT-01..; CWE-79/116)
+- §E Browser / CSRF / headers (WSTG-CLNT/SESS; CWE-352/1021/942)
+- §F API security (API Top 10 2023; ASVS V5)
+- §G Secrets management (CWE-798/312/540)
+- §H Cryptography (OWASP A04; ASVS V6; CWE-326/327/324/312/330)
+- §I Configuration hardening (OWASP A02; CWE-1188/16)
+- §J Error handling & logging (OWASP A09/A10; CWE-703/778/1009)
+
 Each module runs ONLY when detection shows the technology/flow exists.
 Every check emits: category · file:line · evidence · severity · CWE ·
 OWASP id · fix · auto-fixable? · verification. WSTG section cited where a

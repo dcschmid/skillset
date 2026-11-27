@@ -1,5 +1,16 @@
 # 2D Pixel Art — Defold 1.14.1 baseline
 
+## Contents
+
+- Sprites and flipbook animation
+- Tilemaps
+- Pixel-exact camera — the actual rules
+- Retro resolution on modern displays
+- Collision for pixel art
+- Parallax, lights, particles
+- Pixel-art UI
+- Audit before shipping a pixel build
+
 Load when the project draws pixel art: sprites, tilemaps, fixed-resolution
 cameras, or any "crisp pixels on modern displays" requirement. Pipeline-level
 concerns (draw order, texture profiles) live in `2d-rendering.md`; mixed

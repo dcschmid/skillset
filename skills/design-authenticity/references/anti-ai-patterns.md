@@ -1,5 +1,13 @@
 # Anti-AI-Slop Detection Engine
 
+## Contents
+
+- Finding schema (every finding)
+- Classification filter (run before reporting)
+- Categories
+- Severity + score coupling
+- False-positive discipline (binding)
+
 Purpose: systematically detect generic, interchangeable, obviously-AI design
 patterns in existing or new surfaces. Used by REVIEW, GUARD, and the CREATE gate.
 Output = findings with schema below. Categories A–J.

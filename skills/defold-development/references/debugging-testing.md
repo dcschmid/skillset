@@ -1,5 +1,15 @@
 # Debugging & Testing — Defold 1.14.1 baseline
 
+## Contents
+
+- Lua debugger (editor + DAP)
+- Logs
+- Unit tests for pure Lua logic
+- Integration tests (running collection)
+- Headless CI
+- Deterministic repro harness (pattern)
+- Failure diagnosis loop
+
 Load for bug hunts, test design, or CI wiring. Levels of verification claims:
 SKILL.md truth ladder. Facts: `/manuals/debugging-game-logic` (editor debugger
 + DAP), `/manuals/debugging-game-and-system-logs`, `/manuals/automated-testing`,

@@ -1,5 +1,16 @@
 # Shaders & Materials — Defold 1.14.1 baseline
 
+## Contents
+
+- Language & backend ground rules
+- Shader contract essentials
+- 2D vs 3D materials
+- Toon shading recipe (custom .fp sketch)
+- Screen-space & post-effects
+- Custom render pipeline
+- Shader-driven animation & particles
+- Honest ceilings
+
 Load when writing `.vp`/`.fp`/`.material` files, post-effects, custom
 render scripts, or platform-conditional rendering. GLSL details are per
 the Shader manual (https://defold.com/manuals/shader/, checked 2026-11-13).

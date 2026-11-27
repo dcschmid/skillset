@@ -1,5 +1,16 @@
 # Detailed / High-Poly 3D + PBR — Defold 1.14.1 baseline
 
+## Contents
+
+- PBR support level (honest ledger)
+- Lighting & shadow reality
+- Tangents, normals, UVs
+- Rigging/animation budgets
+- Mesh pipeline & compression
+- Texture formats & memory
+- Budgets per platform class — starting points to measure
+- Failure modes
+
 Load when the project wants realistic or high-fidelity 3D: detailed meshes,
 PBR materials, normal maps, rigged characters. State support levels honestly
 — Defold ships a **solid but bounded** metallic/roughness PBR, not a

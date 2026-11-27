@@ -1,5 +1,17 @@
 # Stylized / Low-Poly 3D — Defold 1.14.1 baseline
 
+## Contents
+
+- The one true import path
+- Flat shading and vertex colors
+- Lighting you can actually promise
+- Materials for low-poly (from /manuals/model/, checked 2026-11-13)
+- Animation (characters/props)
+- Geometry + batching discipline
+- iGPU starting budgets — measure, don't trust
+- Blender export checklist (→ /manuals/importing-models/)
+- Failure modes
+
 Load when the project uses 3D models with a stylized, low-poly, or
 flat-shaded look. For PBR-heavy assets see `3d-highpoly.md`; for the
 authoring-tool side see `asset-pipelines.md`.

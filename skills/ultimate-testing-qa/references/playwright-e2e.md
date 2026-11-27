@@ -1,5 +1,16 @@
 # Playwright E2E, browser audits, responsive & visual
 
+## Contents
+
+- Server lifecycle (audit + E2E)
+- Runtime-error auditing (Workflow C core)
+- Forms & validation
+- Auth & protected flows
+- Responsive
+- Visual regression
+- Cross-browser & failure repro
+- API endpoints
+
 Baselines: Playwright 1.65.1; assertions from `@playwright/test` (`expect`
 is NOT exported by the `playwright` library package — that one has
 `devices`). All snippets verified against current docs (vitest.dev/

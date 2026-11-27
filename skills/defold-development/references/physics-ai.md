@@ -1,5 +1,17 @@
 # Physics & NPC AI — Defold 1.14.1 baseline
 
+## Contents
+
+- Engine choice (2D vs 3D)
+- Units & stepping
+- Collision object stack
+- Ray casts
+- Joints & constraints
+- Functional worlds (headless sim)
+- Character controller (none built-in)
+- Determinism (replay/rewind consumers)
+- NPC navigation — what is and isn't shipped
+
 Load when touching simulation, contacts, or NPC movement. Engine-side facts
 verified against `/manuals/physics` and `/ref/physics`, `/ref/b2d`,
 `/ref/bullet3d`. Gameplay responses: `gameplay-systems.md`.

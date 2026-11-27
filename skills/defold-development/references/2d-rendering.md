@@ -1,5 +1,16 @@
 # 2D Rendering Pipeline — Defold 1.14.1 baseline
 
+## Contents
+
+- Custom render scripts
+- Draw order / layering
+- Texture filtering modes
+- Compression profiles
+- Batching reality
+- Screen-size adaptation
+- Artifacts → fixes
+- Checklist
+
 Load for pipeline-level 2D work: draw order, render scripts, texture
 import settings, batching, screen adaptation. Pixel-art crispness rules are
 in `2d-pixel-art.md`; Lua patterns in `lua-engineering.md`.

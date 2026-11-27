@@ -1,5 +1,16 @@
 # Procedural Generation — Defold 1.14.1 baseline
 
+## Contents
+
+- Seeded, reproducible RNG
+- Noise in Lua
+- Shapes: grids & cellular automata
+- Baking vs runtime generation
+- Chunk streaming & async
+- Save / reproducibility contract
+- Performance validation loop (run it, don't intend it)
+- Honest limits
+
 Load when worlds/levels/shapes are generated at runtime or baked offline.
 Genre-agnostic: dungeons, terrain, tracks, puzzle grids — same discipline.
 Lua facts per `lua-engineering.md`; engine touchpoints cited inline.
