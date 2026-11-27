@@ -36,7 +36,7 @@ Bevels exist to catch highlights on readable edges. Rules:
 - Per-face: `polygons[i].use_smooth = False` for facets, `True` for curves.
 - Edge split where a smooth region meets a flat one is achieved by keeping
   faces flat and faces flat — flat-shaded low-poly needs no autosmooth.
-- For the rare smooth-object-with-hard-edge case, use `bpy.ops.mesh.mark_...`
+- For the rare smooth-object-with-hard-edge case, use `bpy.ops.mesh.mark_sharp()`
   equivalents via bmesh or addGeometry by-weight before export.
 
 ## Normals

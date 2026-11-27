@@ -158,7 +158,8 @@ The profile overrides polygon budgets and identity priorities only for that proj
 - `render.engine` enum reports only `BLENDER_EEVEE` in `enum_items`;
   `BLENDER_WORKBENCH` assignment works and is the correct choice for fast ortho renders
 - `Mesh.is_manifold` and `Mesh.use_auto_smooth` removed; use bmesh manifold check
-- `mathutils.geometry.area_tri_loop` removed; use `bmesh.calc_area()` or manual cross product
+- `mathutils.geometry.area_tri_loop` removed; use `BMFace.calc_area()` (bmesh), `MeshPolygon.area`,
+  or a manual cross product (`bmesh` itself has no `calc_area`)
 - Python 3.13 embedded — do not call system `python3` for bpy scripts
 - `bpy` not available in system Python; all bpy code must go via `blender --background` or MCP
 
@@ -185,3 +186,6 @@ The profile overrides polygon budgets and identity priorities only for that proj
 - `scripts/render_reference_views.py` — orthographic multi-view renders
 - `scripts/export_glb.py` — GLB export with pre-export checks
 - `scripts/verify_export.py` — GLB reimport verification
+- `scripts/check_bpy_api.py <paths>` — system Python; flags `bpy.ops`/`bpy.types`/`bmesh`/
+  `mathutils`/modifier-type references the installed Blender does not have. Run it on any
+  bpy script you write before executing it

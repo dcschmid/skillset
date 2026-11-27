@@ -69,6 +69,7 @@ standalone CLI entry points.
 - [inspect_scene.py](scripts/inspect_scene.py)
 - [render_reference_views.py](scripts/render_reference_views.py)
 - [validate_mesh.py](scripts/validate_mesh.py)
+- [check_bpy_api.py](scripts/check_bpy_api.py)
 - [verify_export.py](scripts/verify_export.py)
 
 ## Run tools directly
