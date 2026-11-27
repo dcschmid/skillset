@@ -251,7 +251,8 @@ def detect_trigger(events, skill_id: str, window: int = 3) -> bool | None:
     calls of a claude stream-json event stream; False when the agent answers or
     uses `window` tools without it; None if the stream ends inconclusively.
     A window of 3 reflects real routing: a framework skill (astro) or a quick
-    `ls` often comes first and the design skill second."""
+    `ls` often comes first and the design skill second. A run that ends in an error
+    result (API failure, rate limit) is inconclusive, never "did not trigger"."""
     seen = 0
     for ev in events:
         if ev.get("type") == "assistant":
@@ -264,8 +265,25 @@ def detect_trigger(events, skill_id: str, window: int = 3) -> bool | None:
                     if seen >= window:
                         return False
         elif ev.get("type") == "result":
-            return False
+            return None if ev.get("is_error") else False
     return None
+
+
+def _traced(events, trace: list):
+    """Pass events through, keeping what a failed case needs to be explained."""
+    for ev in events:
+        if ev.get("type") == "system" and ev.get("subtype") == "init":
+            trace.append(f"model={ev.get('model')}")
+        elif ev.get("type") == "assistant":
+            for item in ev.get("message", {}).get("content", []):
+                if item.get("type") == "tool_use":
+                    inp = item.get("input") or {}
+                    arg = inp.get("skill") or inp.get("command") or inp.get("file_path") or inp.get("pattern") or ""
+                    trace.append(f"{item.get('name')}({str(arg)[:40]})")
+        elif ev.get("type") == "result":
+            trace.append(("error: " if ev.get("is_error") else "answered: ")
+                         + " ".join(str(ev.get("result")).split())[:100])
+        yield ev
 
 
 def _stream_events(proc):
@@ -276,7 +294,8 @@ def _stream_events(proc):
             continue
 
 
-def run_trigger_query(query: str, skill_id: str, timeout: int = 120) -> bool | None:
+def run_trigger_query(query: str, skill_id: str, timeout: int = 120,
+                      trace: list | None = None) -> bool | None:
     """One claude -p run in an empty temp dir; stopped at the first tool call."""
     import os
     import threading
@@ -288,7 +307,10 @@ def run_trigger_query(query: str, skill_id: str, timeout: int = 120) -> bool | N
         timer = threading.Timer(timeout, proc.kill)
         timer.start()
         try:
-            return detect_trigger(_stream_events(proc), skill_id)
+            events = _stream_events(proc)
+            if trace is not None:
+                events = _traced(events, trace)
+            return detect_trigger(events, skill_id)
         finally:
             timer.cancel()
             if proc.poll() is None:
@@ -331,7 +353,13 @@ def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
                            "needs the claude CLI (stream-json tool events)")]
     res: list[TestResult] = []
     for i, c in enumerate(cases, 1):
-        outcomes = [run_trigger_query(c["query"], skill_id) for _ in range(max(1, runs))]
+        outcomes, unexpected = [], ""
+        for _ in range(max(1, runs)):
+            trace: list = []
+            o = run_trigger_query(c["query"], skill_id, trace=trace)
+            outcomes.append(o)
+            if o is not c["should_trigger"] and not unexpected:
+                unexpected = " → ".join(trace)
         known = [o for o in outcomes if o is not None]
         label = f"{skill_id}:{'should' if c['should_trigger'] else 'should-not'}-trigger-{i}"
         if not known:
@@ -340,8 +368,12 @@ def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
             continue
         rate = sum(known) / len(known)
         ok = (rate >= 0.5) == c["should_trigger"]
-        res.append(TestResult("trigger-eval", label, "PASS" if ok else "FAIL",
-                              f"triggered {sum(known)}/{len(known)}: {c['query'][:70]}"))
+        detail = f"triggered {sum(known)}/{len(known)}: {c['query'][:70]}"
+        if len(known) < len(outcomes):
+            detail += f" ({len(outcomes) - len(known)} inconclusive run(s) not counted)"
+        if not ok and unexpected:
+            detail += f" | one failing run: {unexpected}"
+        res.append(TestResult("trigger-eval", label, "PASS" if ok else "FAIL", detail))
     return res
 
 

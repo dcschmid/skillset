@@ -358,6 +358,8 @@ homepage: https://x.dev
         self.assertIs(d([bash_call, bash_call, bash_call, skill_call], "ci-triage"), False)  # too late
         self.assertIs(d([text_only, done], "ci-triage"), False)         # answered without tools
         self.assertIsNone(d([text_only], "ci-triage"))                  # stream ended early
+        # an API error or rate limit is not evidence that the skill did not trigger
+        self.assertIsNone(d([text_only, {"type": "result", "is_error": True}], "ci-triage"))
 
         with tempfile.TemporaryDirectory() as td:
             f = Path(td) / "skills" / "alpha" / "tests"
@@ -374,13 +376,21 @@ homepage: https://x.dev
             (f / "triggers.json").write_text(_json.dumps(good))
             with mock.patch.object(evaluator, "agent_binary", lambda w: "/usr/bin/claude"):
                 with mock.patch.object(evaluator, "run_trigger_query",
-                                       lambda q, s, timeout=120: q == "a"):
+                                       lambda q, s, timeout=120, trace=None: q == "a"):
                     r = evaluator.run_trigger_evals(Path(td), "alpha")
                     self.assertEqual([x.status for x in r], ["PASS", "PASS"])
-                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120: True):
+                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120, trace=None: True):
                     r = evaluator.run_trigger_evals(Path(td), "alpha")
                     self.assertEqual([x.status for x in r], ["PASS", "FAIL"])  # negative fired
-                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120: None):
+
+                def never(q, s, timeout=120, trace=None):
+                    trace.extend(["model=m", "Bash(ls)", "answered: empty directory"])
+                    return False
+                with mock.patch.object(evaluator, "run_trigger_query", never):
+                    r = evaluator.run_trigger_evals(Path(td), "alpha")
+                    self.assertIn("one failing run: model=m → Bash(ls)", r[0].detail)
+                    self.assertNotIn("failing run", r[1].detail)
+                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120, trace=None: None):
                     self.assertEqual(evaluator.run_trigger_evals(Path(td), "alpha")[0].status, "FAIL")
 
     # 16d expect_exact is case-sensitive; expect is not; validation accepts either
