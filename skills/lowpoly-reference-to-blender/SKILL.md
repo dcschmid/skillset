@@ -1,7 +1,7 @@
 ---
 name: lowpoly-reference-to-blender
 description: >
-  Build stylized low-poly 3D assets in Blender from 2D concept art or reference
+  Builds stylized low-poly 3D assets in Blender from 2D concept art or reference
   images. Characters, faces, vehicles, karts, environments, props. Multi-view
   blueprint gates, quality scoring, GLB export for Defold and other real-time
   engines. Use when modeling any 3D asset from a reference image, refining an

@@ -1,10 +1,11 @@
 ---
 name: ci-triage
 description: >
-    Diagnose or fix failing CI jobs and PR/MR checks using the repository's
+    Diagnoses or fixes failing CI jobs and PR/MR checks using the repository's
     GitHub Actions or GitLab CI workflow. Use when a pipeline is red, a check
-    fails, someone asks to "triage the CI run", or the build breaks after a
-    push. Reads the real job logs, compares with the base branch, classifies
+    fails, someone asks to "triage the CI run", the build breaks after a
+    push, or someone pastes a CI log excerpt and asks whether it is their
+    change or CI. Reads the real job logs, compares with the base branch, classifies
     the cause (REGRESSION, PRE-EXISTING, DEPENDENCY, INFRASTRUCTURE, CONFIG,
     PERMISSION, FLAKE, UNKNOWN) with quoted evidence, and fixes in scope.
 ---

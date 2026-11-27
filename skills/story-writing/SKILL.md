@@ -1,6 +1,6 @@
 ---
 name: story-writing
-description: Plan, write, continue, and revise short fiction and novels in any genre. Use for story arcs, story bibles, chapter and scene plans, character development, dialogue, pacing, point of view, and continuity audits.
+description: Plans, writes, continues, and revises short fiction and novels in any genre. Use for story arcs, story bibles, chapter and scene plans, character development, dialogue, pacing, point of view, and continuity audits.
 license: MIT
 metadata:
   author: danielschmid

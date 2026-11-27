@@ -2,8 +2,7 @@
 name: defold-development
 description: >
   Universal, genre-agnostic, art-style-agnostic game development with the
-  Defold engine (baseline: Defold 1.14.1 Stable, 2026-11-10, sha
-  ee283d4). Use for ANY task inside a Defold project or any Defold question:
+  Defold engine (version-gated: the current stable is checked at task time). Use for ANY task inside a Defold project or any Defold question:
   2D/pixel-art/voxel/2.5D/3D rendering, sprites, tilemaps, cameras, Lua
   scripts and lifecycle, game objects/collections/factories/proxies,
   gameplay systems (movement, AI, save games, input, cameras), physics,

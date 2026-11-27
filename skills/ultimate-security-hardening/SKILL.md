@@ -3,7 +3,7 @@ name: ultimate-security-hardening
 description: >
   Universal security audit, hardening, and remediation for ANY project (web, API, CLI, game
   backends, containers, IaC; any language/framework - detection is per-project, never
-  assumed). Baselines OWASP Top 10 2025, ASVS 5.0.0, API Security Top 10 2023, WSTG 4.2, CWE
+  assumed). Baselines OWASP Top 10 2025, ASVS 5.0, API Security Top 10 2023, WSTG 4.2, CWE
   Top 25, SSDF, KEV, EPSS, CVSS, CycloneDX (re-probe on update). Use for ANY security task:
   audit projects, CONFIRM vulnerabilities (auth, authz, injection, XSS, CSRF, crypto,
   secrets, deps/supply chain, config, headers, API, IaC), FIX confirmed findings with

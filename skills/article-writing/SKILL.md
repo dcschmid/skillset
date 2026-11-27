@@ -1,6 +1,6 @@
 ---
 name: article-writing
-description: Plan, research, write, fact-check, and revise German and English articles, tutorials, interviews, editorials, devlogs, and technical or researched long-form pieces. Use for evidence-based editorial review and Markdown or MDX publishing.
+description: Plans, researches, writes, fact-checks, and revises German and English articles, tutorials, interviews, editorials, devlogs, and technical or researched long-form pieces. Use for evidence-based editorial review and Markdown or MDX publishing.
 license: MIT
 metadata:
   author: danielschmid

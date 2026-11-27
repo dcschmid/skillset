@@ -1,9 +1,7 @@
 ---
 name: react-nextjs
 description: >
-  Universal, project-type-agnostic React and Next.js development (baselines: React 19.3.1,
-  Next.js 16.4.6, TypeScript, React Compiler; version-gated against the project lockfile at
-  task time). Use for ANY task inside a React or Next.js project or any React/Next.js
+  Universal, project-type-agnostic React and Next.js development (TypeScript, React Compiler; version-gated against the project lockfile at task time). Use for ANY task inside a React or Next.js project or any React/Next.js
   question: SPA/Vite apps, App or Pages Router, landing pages, blogs, dashboards, SaaS,
   e-commerce, docs portals, real-time apps, PWAs, component libraries, data-intensive and
   i18n apps; Server vs Client Components, Suspense/streaming, Cache Components and `use

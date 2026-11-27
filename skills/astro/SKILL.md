@@ -1,8 +1,7 @@
 ---
 name: astro
 description: >
-  Universal, project-type-agnostic web development with Astro (baseline: Astro 7.4.13
-  stable, 2026-11; version-gated against npm at task time). Use for ANY task inside an Astro
+  Universal, project-type-agnostic web development with Astro (version-gated against npm at task time). Use for ANY task inside an Astro
   project (astro.config.*, src/pages/, .astro files, content collection config) or any Astro
   question: portfolio/blog/docs/marketing/product/SSR/dashboard sites, SSG vs on-demand vs
   mixed rendering, route caching, server/client islands and hydration directives, Actions,

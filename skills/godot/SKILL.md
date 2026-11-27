@@ -2,7 +2,7 @@
 name: godot
 description: >
   Universal, genre-agnostic, art-style-agnostic game development with the Godot
-  Engine (baseline: Godot 4.7.2 stable, 2026-08-18, commit ed1daf0b). Use for ANY
+  Engine (version-gated: the current stable is checked at task time). Use for ANY
   task inside a Godot project (.tscn/.tres/.gd/.cs/project.godot/export_presets.cfg)
   or any Godot question: 2D/pixel-art/2.5D/3D/voxel/low-poly/high-poly/stylized/
   realistic rendering, Forward+/Mobile/Compatibility renderer choice, scenes/nodes/

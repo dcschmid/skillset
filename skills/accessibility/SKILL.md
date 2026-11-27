@@ -1,8 +1,7 @@
 ---
 name: accessibility
 description: >
-  Universal accessibility engineering and auditing (WCAG 2.2 A/AA binding, AAA
-  as separate quality tier; W3C Recommendation 2024-12-12, probed 2026-11-14).
+  Universal accessibility engineering and auditing (WCAG 2.2 A/AA binding, AAA as a separate quality tier).
   Use for ANY accessibility task on ANY surface: plan/build/review/test/fix
   a11y in HTML/CSS/JS/TS, React, Next.js, Astro, Vue/Svelte, SPAs/SSR/SSG,
   webshops, dashboards, forms, design systems, component libraries; audits of

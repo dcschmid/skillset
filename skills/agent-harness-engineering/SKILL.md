@@ -1,7 +1,7 @@
 ---
 name: agent-harness-engineering
 description: >
-    Design, audit, optimize, secure, benchmark and repair AI agent harnesses —
+    Designs, audits, optimizes, secures, benchmarks and repairs AI agent harnesses —
     tool definitions, observation formats, context budgets, error recovery,
     loop detection, multi-agent coordination, tracing. Use when asked to
     "audit the agent harness", "fix the agent loop", "optimize tool calls or

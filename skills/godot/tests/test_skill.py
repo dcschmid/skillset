@@ -33,8 +33,12 @@ check("frontmatter.parses", bool(fm))
 check("frontmatter.name", bool(fm) and "name: godot" in fm.group(1))
 desc = re.search(r"description: >\n(.*?)\n---", skill_md, re.S)
 check("frontmatter.description_triggers",
-      bool(desc) and "Godot" in desc.group(1) and "4.7.2" in desc.group(1)
+      bool(desc) and "Godot" in desc.group(1) and "version-gated" in desc.group(1)
       and len(desc.group(1)) > 200)
+# baselines live in the body, not in the description (official authoring guidance:
+# no time-sensitive data in the description, which sits in every session's listing)
+check("baseline.in_body_not_description",
+      bool(desc) and "4.7.2" not in desc.group(1) and "4.7.2" in skill_md.split("\n---", 2)[-1])
 
 # 2. every routed reference/workflow/example exists and is non-empty
 routed_refs = set(re.findall(r"(?:references|workflows)/[\w./-]+\.md", skill_md))

@@ -16,6 +16,10 @@
     "should_trigger": true
   },
   {
+    "query": "this is what the GitHub runner printed on the publish step: 'npm ERR! code E401 Unable to authenticate, need: Basic realm=\"GitHub Package Registry\"'. did my change break it or is it the pipeline?",
+    "should_trigger": true
+  },
+  {
     "query": "write me a GitHub Actions workflow that runs the tests on node 20 and 22, caches npm, and uploads the coverage report as an artifact",
     "should_trigger": false
   },
