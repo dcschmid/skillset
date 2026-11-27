@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """analyze_traces.py — structured trace diagnosis: timeline, tool-call stats, error history.
 
-Input: JSON trace (list, {"steps": [...]}, or {"trace": [...]}). Produces an
+Input: JSON trace (list, {"steps": [...]}, or {"trace": [...]}) or a Claude Code
+transcript / stream-json file (JSON Lines: tool_use + tool_result blocks). Produces an
 agent-step/tool-call timeline, per-tool counts, error history with retry
 runs, and redaction of secret-looking literals in the printed evidence.
 Observability concepts follow OpenTelemetry vocabulary (span ~ step, trace id
@@ -20,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from harness_lib import detect_loops, parse_trace  # noqa: E402
+from harness_lib import detect_loops, load_trace, parse_trace  # noqa: E402
 
 SECRET_PAT = re.compile(r"([A-Za-z0-9_\-\.]{16,})(?=[\"'\s,}]|$)")
 
@@ -35,16 +36,16 @@ def redact(text):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("trace", help="JSON trace file")
+    ap.add_argument("trace", help="JSON trace, or a Claude Code transcript / stream-json (JSON Lines)")
     ap.add_argument("--format", choices=["json", "markdown"], default="markdown")
     args = ap.parse_args(argv)
     try:
-        raw = json.loads(Path(args.trace).read_text(encoding="utf-8"))
+        raw = load_trace(args.trace)
     except FileNotFoundError:
         print(f"error: no such file: {args.trace}", file=sys.stderr)
         return 2
-    except json.JSONDecodeError as e:
-        print(f"error: invalid JSON: {e}", file=sys.stderr)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
         return 2
     steps = parse_trace(raw)
     if not steps:

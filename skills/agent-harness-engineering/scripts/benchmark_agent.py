@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from harness_lib import detect_loops, estimate_tokens, parse_trace  # noqa: E402
+from harness_lib import detect_loops, estimate_tokens, load_trace, parse_trace  # noqa: E402
 
 REQUIRED_METRICS = ("task_completion_rate", "pass_at_1", "retries_mean",
                     "tool_calls_mean", "tool_error_rate", "loop_rate",
@@ -38,8 +38,8 @@ def score_offline(task, base):
     if not tpath.is_file():
         return {"id": task.get("id", "?"), "completed": None, "note": "trace missing — UNVERIFIED, not scored 0"}
     try:
-        steps = parse_trace(json.loads(tpath.read_text(encoding="utf-8")))
-    except (json.JSONDecodeError, RecursionError):
+        steps = parse_trace(load_trace(tpath))
+    except (ValueError, RecursionError):
         return {"id": task.get("id", "?"), "completed": None, "note": "trace unparseable — UNVERIFIED"}
     if not steps:
         return {"id": task.get("id", "?"), "completed": None, "note": "empty trace — UNVERIFIED"}

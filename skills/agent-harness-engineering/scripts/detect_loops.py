@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from harness_lib import detect_loops, parse_trace  # noqa: E402
+from harness_lib import detect_loops, load_trace, parse_trace  # noqa: E402
 
 
 def main(argv=None):
@@ -33,12 +33,12 @@ def main(argv=None):
         print("error: --window and --min-repeats must be >= 2", file=sys.stderr)
         return 2
     try:
-        raw = json.loads(Path(args.trace).read_text(encoding="utf-8"))
+        raw = load_trace(args.trace)
     except FileNotFoundError:
         print(f"error: no such file: {args.trace}", file=sys.stderr)
         return 2
-    except json.JSONDecodeError as e:
-        print(f"error: invalid JSON in {args.trace}: {e}", file=sys.stderr)
+    except ValueError as e:
+        print(f"error: {args.trace}: {e}", file=sys.stderr)
         return 2
     steps = parse_trace(raw)
     if not steps:

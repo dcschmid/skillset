@@ -244,6 +244,51 @@ class TraceStep:
     ok: bool = True
 
 
+def claude_code_steps(rows):
+    """Claude Code transcripts and `claude -p --output-format stream-json` are JSON Lines:
+    assistant rows hold `tool_use` blocks, user rows hold the matching `tool_result`
+    (is_error marks a failure). Each tool_use becomes one step; its result sets `ok`.
+    Rows without tool blocks (thinking, text, bookkeeping) are not steps."""
+    steps, by_id = [], {}
+    for r in rows:
+        msg = r.get("message") if isinstance(r, dict) else None
+        content = msg.get("content") if isinstance(msg, dict) else None
+        if not isinstance(content, list):
+            continue
+        for b in content:
+            if not isinstance(b, dict):
+                continue
+            if b.get("type") == "tool_use":
+                step = {"tool": b.get("name") or "", "arguments": b.get("input") or {}, "ok": True}
+                by_id[b.get("id")] = step
+                steps.append(step)
+            elif b.get("type") == "tool_result" and b.get("tool_use_id") in by_id:
+                by_id[b["tool_use_id"]]["ok"] = not b.get("is_error")
+    return steps
+
+
+def load_trace(path):
+    """Read a trace file: one JSON document, or JSON Lines (Claude Code transcript /
+    stream-json), which is converted with claude_code_steps. Raises ValueError when
+    the file is neither; the caller reports it, nothing is invented."""
+    text = Path(path).read_text(encoding="utf-8")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as first:
+        rows = []
+        for n, line in enumerate(text.splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                raise ValueError(f"invalid JSON: {first}") from None
+        steps = claude_code_steps(rows)
+        if not steps:
+            raise ValueError("JSON Lines without tool_use blocks: not a Claude Code transcript")
+        return steps
+
+
 def parse_trace(raw):
     """Parse a JSON trace (list of step objects or {"steps": [...]}) into
     TraceSteps. Unknown shapes degrade to empty — never a fabricated trace."""

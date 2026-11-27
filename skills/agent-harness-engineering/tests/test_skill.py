@@ -104,6 +104,19 @@ check("error w/o contract rejected", H.audit_observation({"status": "error", "su
 check("success shape valid", H.audit_observation({"status": "success", "summary": "ok"}) == [])
 
 # ---------- 5 loops (scenarios 7, 12) ----------
+# Claude Code transcript / stream-json (JSON Lines): tool_use + tool_result blocks
+import tempfile as _tf, json as _js
+_cc = Path(_tf.mkdtemp()) / "session.jsonl"
+_rows = [{"type": "system", "subtype": "init"}]
+for _i in range(4):   # the same failing call four times in a row
+    _rows.append({"type": "assistant", "message": {"content": [{"type": "tool_use", "id": f"t{_i}", "name": "Bash", "input": {"command": "npm test"}}]}})
+    _rows.append({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": f"t{_i}", "is_error": True, "content": "fail"}]}})
+_rows.append({"type": "assistant", "message": {"content": [{"type": "text", "text": "done"}]}})
+_cc.write_text("\n".join(_js.dumps(r) for r in _rows) + "\n", encoding="utf-8")
+_o = run("detect_loops.py", _cc, "--format", "json", expect=1)
+check("trace.jsonl_claude_code_loop", "tool-call loop" in _o.stdout, _o.stdout[:200])
+_bad = Path(_tf.mkdtemp()) / "x.jsonl"; _bad.write_text('{"a":1}\n{"b":2}\n', encoding="utf-8")
+check("trace.jsonl_without_tools_is_rejected", run("analyze_traces.py", _bad).returncode == 2)
 dl = run("detect_loops.py", FIXTURES / "trace_loop.json", "--format", "json", expect=1)
 check("identical-call loop found", any("repeated" in l for l in json.loads(dl.stdout)["loops"]))
 dh = run("detect_loops.py", FIXTURES / "trace_healthy.json", "--format", "json", expect=0)

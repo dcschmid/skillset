@@ -1,5 +1,10 @@
 # Observability & Debugging
 
+Trace input: a JSON trace, or a Claude Code transcript / `claude -p --output-format stream-json`
+file (JSON Lines; each `tool_use` becomes a step, its `tool_result` with `is_error` marks a failure;
+checked on a 1,021-call session). Transcripts hold the user's prompts and file contents: analyze
+them locally and never paste their output into a shared place unreviewed.
+
 Machine checks: `analyze_traces.py` (timeline, per-tool stats, error history,
 redaction), `detect_loops.py` (anti-patterns over traces).
 
