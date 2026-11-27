@@ -44,8 +44,7 @@ with per-player nodes — no second GUI world unless scissored).
 ## Split-screen (the real mechanism)
 
 No component toggle exists. Split = render script work: per viewport call
-`render.set_viewport(x, y, w, h)` + `render.set_scissor` (or equivalent per
-`/ref/render/`) with one camera + one draw pass each, drawing the same or
+`render.set_viewport(x, y, w, h)` (the Lua render API has no scissor call in 1.14.1) with one camera + one draw pass each, drawing the same or
 separate render targets (`/manuals/render`). Cost ≈ N× scene draw cost —
 budget at `performance.md`. Alternative for co-op that never splits: shared
 camera with zoom-out. Multiple `camera` components + acquire/release work
@@ -81,8 +80,8 @@ that plays right.
 
 ## Replay / rewind (offline, single-player)
 
-Shipped pieces: `fixed_update`, `render.set_fixed_frame_interval`-style
-stepping per `/manuals/`, `hash`-free ordered inputs. The recorder is yours:
+Shipped pieces: the `fixed_update` callback with the fixed timestep from `game.project`,
+  `sys.set_update_frequency`, `hash`-free ordered inputs. The recorder is yours:
 
 ```lua
 -- Snapshot ringbuffer: fixed-capacity preallocated table, index wraps.
@@ -93,7 +92,7 @@ local function push(st)
     i = i % CAP + 1
 end
 -- record: fixed_update copies {pos=…, vel=…, hp=…, rng=seed_state}
--- rewind: pop newest → go.set_position, physics.set_velocity, restore rng
+-- rewind: pop newest → go.set_position, go.set("#collisionobject", "linear_velocity", v), restore rng
 ```
 
 Requirements: fixed timestep sim (`fixed_update` only writes), every recorded

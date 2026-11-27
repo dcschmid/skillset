@@ -52,7 +52,9 @@ not ask for it.
 6. **Implement** — idiomatic Lua, existing conventions
    (`references/lua-engineering.md`, `references/architecture.md`).
 7. **Verify** — static → autotest → build → runtime → visual. Report each
-   level honestly; a green build ≠ working gameplay.
+   level honestly; a green build ≠ working gameplay. Run
+   `scripts/check_defold_api.py --version <project version> <changed files>`: it checks Lua
+   API calls and constants against that version's official reference (`ref-doc.zip`).
 8. **Document** — findings, limits, remaining risk.
 
 ## Verification Truth Ladder (report using these levels)
@@ -136,6 +138,8 @@ systems NEVER leak from profiles into unrelated projects.
 - `scripts/validate_skill.py` — structure validator (this skill's own gate)
 - `scripts/audit_defold_project.py` — read-only Defold project auditor
 - `scripts/check_version.py` — version/channel gate vs official releases
+- `scripts/check_defold_api.py` — unknown `ns.function()` calls and `ns.CONSTANT`s vs the
+  official API reference of a version; non-calls are listed as UNCONFIRMED
 - `scripts/gltf_preflight.py` — GLB/glTF import preflight (stdlib only)
 - `scripts/bob_build.sh` — bob.jar wrapper, dry-run default
 - `scripts/check_build.sh` — build-output verifier (never claims success blindly)

@@ -77,7 +77,7 @@ Two engine-side routes, both real, neither voxel-aware:
    modest vertex counts; check current API surface in the ref page before
    coding.
 2. **Buffer API** (`/ref/buffer-lua`) + `render`/model swap: build
-   `buffer.buffer` with your vertex declaration, hand to a mesh/model.
+   a buffer from `buffer.create(count, declaration)`, hand to a mesh/model.
    Verify field-creation calls in the ref, don't paste from memory.
 
 Algorithms you implement (documented, standard, not engine features):

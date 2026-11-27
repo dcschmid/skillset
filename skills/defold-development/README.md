@@ -69,6 +69,7 @@ standalone CLI entry points.
 - [bob_build.sh](scripts/bob_build.sh)
 - [check_build.sh](scripts/check_build.sh)
 - [check_version.py](scripts/check_version.py)
+- [check_defold_api.py](scripts/check_defold_api.py)
 - [gltf_preflight.py](scripts/gltf_preflight.py)
 - [validate_skill.py](scripts/validate_skill.py)
 

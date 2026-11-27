@@ -49,7 +49,7 @@ end
 
 - Preallocate: `table.create` equivalent is fixed-size local tables or
   `table.insert`-free construction (`{x=0,y=0}`). Reuse scratch vectors:
-  `vmath.vmath.vector3()` allocation per frame in 12 racers × 60 fps is
+  `vmath.vector3()` allocation per frame in 12 racers × 60 fps is
   measurable — keep module-level scratch or per-owner scratch.
 - String keys static (`m.lap` not `m["lap"..i]` in loops).
 - Clear caches in `final`; Defold recycles the script env, not your tables.
@@ -80,7 +80,7 @@ local id = hash("kart_input")   -- hash once, store; rehashing per frame is wast
 ## Error handling
 
 - `pcall` around data parsing (saves, JSON from disk) → fallback state + log.
-- Log format: `sys.print`/`print` with `[module] what/why`; project log tag
+- Log format: `print`/`pprint` with `[module] what/why`; project log tag
   convention from existing code.
 - Fail-fast in dev (assert), degrade in release only where the game must
   survive (user save corruption).

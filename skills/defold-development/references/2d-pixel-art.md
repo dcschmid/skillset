@@ -53,7 +53,7 @@ you should audit it:
    `min_filter`/`mag_filter` = nearest for all pixel sources. Mipmaps OFF for
    pixel atlases (mips average neighbors at distance).
 2. **Subpixel camera drift.** Camera position must land on integer device
-   pixels. `render.set_camera_transform` with a float camera from smooth
+   pixels. `render.set_camera(camera_url)` (or `render.set_view`/`render.set_projection`) with a float camera from smooth
    follow = shimmering. Round in the render script: positions
    `math.floor(x + 0.5)` at the *world* level, before projection.
 3. **Fractional zoom.** Scale = integer only (1, 2, 3...). Non-integer zoom
@@ -65,8 +65,8 @@ you should audit it:
    and derive camera from it.
 
 Camera specifics (`/manuals/camera/`): orthographic, integer projection
-bounds; `camera.acquire()` cost is why you use one camera, snap it, never
-acquire per frame.
+bounds; one camera component, snapped, set once in the render script. Never switch
+  cameras per frame (`acquire_camera_focus` is a deprecated message).
 
 ## Retro resolution on modern displays
 

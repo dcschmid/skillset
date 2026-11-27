@@ -19,8 +19,9 @@ in `2d-pixel-art.md`; Lua patterns in `lua-engineering.md`.
 
 Boot: `[bootstrap]` in `game.project` names the default; projects doing
 anything beyond stock 2D replace it (`/manuals/render-scripts/`).
-`render.set_render_script("my.render_script")` swaps at runtime; script is
-compiled **load-time**, Lua logic inside is runtime.
+The render script is set in `game.project` (`bootstrap.render`); the 1.14.1 API has no
+  function to swap it at runtime, so branch inside one render script (messages to `@render:`).
+  The script is compiled **load-time**, Lua logic inside is runtime.
 
 Lifecycle (verify exact names against `/ref/render-script-lua` before
 writing — this is the shape, not a substitute for the ref page):
@@ -31,7 +32,7 @@ function update(self, dt)-- draw loop: clear, set_camera, draw
 function pred_draw(self, function_name, context) -- per-predicate pass
 ```
 
-- You own the camera transform (`render.set_camera_transform(m)`) and the
+- You own the camera transform (`render.set_view(m)`, or `render.set_camera(camera_url)` to use a camera component) and the
   projection (`render.set_projection(p)`, rebuild on resize).
 - Render predicates filter by material tag; your materials declare
   `tags {}` in `.material`. This is the layering mechanism — not z.
@@ -43,7 +44,7 @@ Defold 2D sorts, it doesn't depth-test by default:
 1. Predicate tags split groups first (sprites before labels before GUI).
 2. Within a batch: `z_ratio`/material order, then **embedding order**
    (script/component order in the GO and creation order at runtime).
-3. `go.set_update_frequency`, component sort order, and render script
+3. `sys.set_update_frequency`, component sort order, and render script
    predicate iteration are your knobs.
 
 Deterministic rule for the project: assign each band a tag or an integer

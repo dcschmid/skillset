@@ -79,7 +79,7 @@ function init(self)
     self.mover = Mover.new(self.lane)
 end
 function fixed_update(self, dt)
-    self.fsm:tick(self, dt)                  -- transitions post go.move_to
+    self.fsm:tick(self, dt)                  -- transitions post a "move_to" message
 end
 ```
 
@@ -139,7 +139,7 @@ global combat resolver. Numbers live in data files.
 
 ```lua
 msg.post(self.target, "damage", {amount = dmg, kind = hash("fire")})
--- on_message: hp = math.max(0, hp - msg.amount) — if hp==0 → post "died"
+-- on_message(self, message_id, message): hp = math.max(0, hp - message.amount) — if hp==0 → post "died"
 ```
 
 ## Checkpoints / respawn
@@ -176,7 +176,7 @@ build first: a camera *manager* — post the focus request to the camera.
 ## Interaction systems
 
 Raycast/trigger → "use" event → responder GO handles (`on_message`). Reach
-test shipped via `physics.cast_ray`. Don't build first: an interactable
+test shipped via `physics.raycast` (or `physics.raycast_async`). Don't build first: an interactable
 registry with priorities before the game needs >3 interactable types.
 
 ## Animation state machines

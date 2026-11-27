@@ -50,15 +50,15 @@ across collection-proxy boundaries.
   normal, relative velocity, mass) and `collision_response` (triggers,
   sender list) arrive in `on_message` on both GOs.
   `/manuals/physics-messages`, `/manuals/physics-resolving-collisions`.
-- **Event listener**: `physics.set_collision_listener`-style global hook —
-  existence confirmed only via `/manuals/physics-events`; verify exact name
+- **Event listener**: `physics.set_event_listener(fn)` — a physics-world event hook
+    (in the 1.14.1 API reference); check the event fields
   against `/ref/physics/` before use (UNVERIFIED spelling).
 
 ## Ray casts
 
 `/manuals/physics-ray-casts`: linear probes against the collection world —
 ground checks, line-of-sight, aim assist. Shipped entry points are
-`physics.cast_ray` (sync) and async variant; exact signatures/return fields
+`physics.raycast` (sync) and `physics.raycast_async`; exact signatures/return fields
 live in `/ref/physics/` — verify, don't recall. Filter by group table.
 Ray casts are per-world (see collection boundary note above).
 
@@ -83,7 +83,7 @@ Defold ships **no** CharacterController component. Standard shapes:
 1. **Dynamic body + locked rotation** — box/capsule body, `set_rotation`
    frozen; move via forces/velocity in `fixed_update`; grounded via short
    downward ray or stored contact count. Simplest; inherits solver quirks.
-2. **Kinematic body + `go.set_world_position` steps** — you own the step
+2. **Kinematic body + `go.set_position` steps** (there is no `go.set_world_position`; convert from world space when the object has a parent) — you own the step
    machine (horizontal → snap-down → wall probe). Full control, more code.
 3. **No physics** — pure transform movement + ray probes for walls
    (`gameplay-systems.md` movement). Fine for arcade/grid games.

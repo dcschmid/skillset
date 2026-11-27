@@ -102,6 +102,20 @@ for name, must_have in [("audit_defold_project.py", "READ-ONLY"),
     txt = (ROOT / "scripts" / name).read_text(encoding="utf-8")
     check(f"scripts.nondestructive.{name}", must_have.lower() in txt.lower())
 
+# --- API references vs the official 1.14.1 reference (network or cache; SKIP otherwise) ---
+import subprocess as _sp, tempfile as _tf
+_d = Path(_tf.mkdtemp())
+(_d / "bad.script").write_text('local p = go.get_position()\nphysics.cast_ray(a, b)\ngo.animate(".", "position", go.PLAYBACK_LOOP_PINGPONG, p, go.EASING_LINEAR, 1)\n')
+_r = _sp.run([sys.executable, str(ROOT / "scripts/check_defold_api.py"), str(_d)], capture_output=True, text=True, timeout=200)
+if _r.stdout.startswith("SKIP"):
+    print("SKIP api-refs: " + _r.stdout.strip()[:120])
+else:
+    check("api-refs.flags-invented-call", _r.returncode == 1 and "physics.cast_ray()" in _r.stdout
+          and "go.get_position" not in _r.stdout and "PINGPONG" not in _r.stdout, _r.stdout[-200:])
+    _r = _sp.run([sys.executable, str(ROOT / "scripts/check_defold_api.py"), str(ROOT / "references"), str(ROOT / "SKILL.md")],
+                 capture_output=True, text=True, timeout=200)
+    check("api-refs.skill-docs-clean", _r.returncode == 0, _r.stdout[-300:])
+
 print(f"== test_skill: {pass_n} pass, {fail_n} fail "
       f"(STATIC-level: structure/routing/scripts; runtime LLM activation = separate level)")
 sys.exit(0 if fail_n == 0 else 1)
