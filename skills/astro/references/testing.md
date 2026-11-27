@@ -16,7 +16,7 @@ with its actual result (testing.md truth ladder in SKILL.md).
 | SEO/meta | crawl + assert | content sites | script or e2e |
 | Perf | lighthouse CI | before/after a change | `npx lighthouse <url>` |
 | Build | `astro build` | every PR | required |
-| SSR smoke | preview + fetch routes | on-demand routes exist | `astro preview` + curl |
+| SSR smoke | preview + fetch routes | on-demand routes exist | `astro preview` + curl (7.2+: `--background`; 7.3+: `--ignore-lock` for parallel servers) |
 
 Minimum honest gate: `astro check` + `astro build` pass; add lanes as surface
 grows. Do not pretend a lane ran.

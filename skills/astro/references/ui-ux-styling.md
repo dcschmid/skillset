@@ -57,9 +57,9 @@ components (accessibility.md).
   ClientRouter when SPA-like feel is wanted (adds router JS — a decision,
   not a default).
 
-## Fonts (Fonts API, 7.0)
+## Fonts (Fonts API, stable since 6.0)
 
-`fonts` config with system/local/remote providers (verify per docs; pre-7:
+`fonts` config with system/local/remote providers (verify per docs; pre-6.0:
 manual `<link>` + `font-display: swap` + preload LCP font). Self-host files,
 subsetted woff2, ≤2 families per site, fallback stack close in metrics
 (`size-adjust`).

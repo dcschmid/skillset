@@ -25,9 +25,9 @@ measuring the deltas you add. No claimed numbers without a before/after run.
 4. **Images**: `astro:assets` on all raster; dimensions on every tag; AVIF/WebP;
    hero `fetchpriority="high"`, rest lazy; alt+width+height → CLS.
 5. **Fonts**: self-host subset woff2, `font-display: swap`, preload LCP font,
-   metric-compatible fallback; Fonts API (7+) for provider-based loading.
+   metric-compatible fallback; Fonts API (6.0+) for provider-based loading.
 6. **Build timings**: Rust compiler + Sätteri are the baseline; slow builds →
-   `astro build --verbose` + Build Timing Diagnostics (7.4+): identify slow
+   `astro build --timings` (7.4+): identify slow
    collections/pages/plugins; MD count → loader parallelism; remote fetches in
    `getStaticPaths`/loaders → batch or move to islands.
 7. **Caching headers/CDN**: hashed assets immutable; HTML per adapter/host
@@ -38,7 +38,7 @@ measuring the deltas you add. No claimed numbers without a before/after run.
 ## Measure (the commands, honest reporting)
 
 ```bash
-astro build --verbose                 # timings; dist/ inspection
+astro build --timings                 # 7.4+: what slows the build; dist/ inspection
 npx lighthouse http://localhost:4321 --preset=perf   # SERVED: before/after
 node scripts/audit_astro_project.mjs .               # JS-heavy route census
 du -sh dist/_astro/*.js | sort -h                   # bundle census (gz aware)

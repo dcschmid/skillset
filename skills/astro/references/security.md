@@ -36,9 +36,12 @@ No untested workarounds; each control states where it lives.
 - Astro auto-escapes templates; raw HTML only through `set:html` on
   server-generated strings (MDX/shiki output), never on user input; `is:inline`
   scripts never interpolate user data.
-- CSP: middleware/adapter sets header; Astro inline styles/scripts need
-  nonces/hashes — Astro emits `astro:inline` handling; if shipping strict CSP,
-  start report-only (`Content-Security-Policy-Report-Only`), fix reported
+- CSP: Astro has built-in support since 6.0 (`security.csp` in the config;
+  experimental 5.9). It hashes Astro's own scripts and styles; add directives at
+  runtime with `Astro.csp?.insertDirective(...)` (`Astro.csp` is `undefined` when
+  CSP is off). 7.1 adds a `kind` option for `script-src-elem`/`-attr` and
+  `style-src-elem`/`-attr`. Without it, middleware/adapter sets the header and
+  inline scripts need nonces or hashes. If shipping strict CSP, start report-only (`Content-Security-Policy-Report-Only`), fix reported
   violations, then enforce. Framework hydration may need
   `'unsafe-eval'`-free builds — verify per integration.
 - Headers baseline (deployment/host): `X-Content-Type-Options: nosniff`,

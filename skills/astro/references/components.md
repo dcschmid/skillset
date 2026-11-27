@@ -41,7 +41,7 @@ const { post, featured = false } = Astro.props;
 - Reusable logic in frontmatter = plain `.ts` functions in `lib/` (no
   `.astro` files as utilities).
 
-## Server islands (4.16+, adapter) — server-owned dynamic blocks
+## Server islands (5.0+, experimental since 4.12; adapter) — server-owned dynamic blocks
 
 ```astro
 <Avatar server:defer>

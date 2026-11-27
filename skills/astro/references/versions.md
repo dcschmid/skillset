@@ -26,20 +26,42 @@ npm view astro version            # latest stable (channel: latest only)
 
 ## Feature floors (verify before use on older projects)
 
+Checked 2026-11-27 against the GitHub release notes of every 5.x, 6.x and 7.x minor.
+
 | Feature | Floor | Notes |
 |---|---|---|
 | Content Layer (`src/content.config.ts`, loaders) | 5.0 | `src/content/config.ts` = legacy on 5+ |
 | `output: 'static'` default + per-route `prerender` | 5.0 | `output: 'hybrid'` removed |
 | Sessions (`Astro.session`, `sessionDrivers`) | 5.7 | driver required off node/cf/netlify |
 | Actions (`astro:actions`, `defineAction`) | 4.15 | form actions + `Astro.callAction` |
-| Server islands (`server:defer`) | 4.16 | adapter required; props serializable |
-| `server:print` | 5.3 | |
-| Advanced Routing (`src/fetch.ts`, AstroRoute data) | 7.0 | replaces most middleware needs |
+| Server islands (`server:defer`) | 5.0 | experimental 4.12; adapter required; props serializable. `server:defer` is the only `server:` directive |
+| Advanced routing (`src/fetch.ts`, handlers from `astro/fetch` or `astro/hono`) | 7.0 | default since 7.0; experimental 6.3 with `src/app.ts`. `fetchFile` renames the entrypoint, `fetchFile: null` disables it (needed if `src/fetch.ts` exists for another purpose). Middleware still works |
 | Route caching (`Astro.cache`, `routeRules`) | 7.0 | providers; Netlify/Vercel/CF CDN providers experimental |
-| Fonts API (`fonts` config) | 7.0 | system/local/remote providers |
+| Fonts API (`fonts` config) | 6.0 | experimental 5.7 (`experimental.fonts`); providers |
+| Built-in CSP (`security.csp`, `Astro.csp`/`context.csp`) | 6.0 | experimental 5.9; `Astro.csp` is `undefined` when off, use `?.` |
+| CSP `kind` option (`script-src-elem`, `-attr`, `style-src-elem`, `-attr`) | 7.1 | |
+| `glob()` loader `deferRender` | 7.1 | |
+| `notFound()` in `astro/fetch` and `astro/hono` | 7.4 | renders the custom 404 page, prerendered `404.astro` included |
+| Separate `build` and `runtime` image services | 7.4 | |
 | ` paginate()` `format` option | 7.1 | |
 | `session: false` opt-out | 7.2 | |
 | Rust compiler / Sätteri MD / Vite 8 Rolldown | 7.0 | mostly compat; see upgrades.md |
+
+Experimental on 7.x (never a default, written risk note): `experimental.incrementalBuild` (7.2),
+`experimental.redirectPage` (7.4), parallel prerendering (7.4), `collectionStorage` (7.1).
+
+## CLI flags that help agents and CI (7.x)
+
+| Flag | Floor | Use |
+|---|---|---|
+| background dev server management | 7.0 | built for AI coding agents; check `astro dev status` / `astro dev logs` |
+| `astro dev --ignore-lock` | 7.1 | a second dev server for the same project without touching the lock file |
+| `astro preview --background` | 7.2 | preview server as a background process |
+| `astro preview --ignore-lock` | 7.3 | several preview servers on different ports, e.g. parallel Playwright projects |
+| `astro build --timings` | 7.4 | find what slows the build |
+
+Removed in 7.0: `@astrojs/db` (no longer maintained). Changed default in 7.0:
+`compressHTML` is `'jsx'`.
 
 Rule: feature used ⇒ floor met ⇒ if project's installed version < floor,
 either upgrade (minor within same major, project decision) or implement the

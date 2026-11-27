@@ -82,9 +82,11 @@ check("baseline:version-gated", "7.4.13" in corpus and "npm view astro version" 
 check("baseline:not-frozen-only", "re-probe" in corpus.lower() or "Re-probe" in corpus)
 
 # --- 6. version floors present, truth ladder present ---
-for feat, floor in {"server:defer": "4.16", "session": "5.7", "action": "4.15",
+for feat, floor in {"server:defer": "5.0", "session": "5.7", "action": "4.15",
                     "route caching": "7.0", "Content Layer": "5.0"}.items():
     check(f"floor:{feat}", feat.lower() in corpus.lower() and floor in corpus)
+check("no-invented-directive", "server:print" not in corpus and "astro:inline" not in corpus)
+check("floor:fonts-api-6.0", "| Fonts API (`fonts` config) | 6.0 |" in corpus)
 check("ladder:truth-levels", all(x in skill for x in ("STATIC", "BUILT", "UNVERIFIED")))
 
 # --- 7. relative links in references resolve ---

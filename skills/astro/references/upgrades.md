@@ -20,6 +20,11 @@ Existing functionality is the contract; upgrades are a user decision.
    - Vite 8/Rolldown: custom `esbuild`/`rollupOptions` config auto-converted;
      exotic Vite plugins verified per plugin.
    - Markdown: Sätteri default — remark/rehype plugin chains re-verified.
+   - `@astrojs/db` is removed in 7.0: plan a replacement before upgrading.
+   - Advanced routing is on by default: an existing `src/fetch.ts` that is not a
+     request entrypoint needs `fetchFile: null` (or a rename).
+   - `compressHTML` defaults to `'jsx'`.
+   - Node floor: `engines.node` of the target astro (7.4.13: `>=22.23.4`).
 5. `astro check` → `astro build` → preview smoke diff (route list + key pages
    HTML) vs baseline; then the lanes in testing.md.
 6. Commit per concern (config, templates, deps); document each breaking change
