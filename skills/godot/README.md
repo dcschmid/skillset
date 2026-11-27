@@ -68,6 +68,7 @@ standalone CLI entry points.
 - [audit_godot_project.py](scripts/audit_godot_project.py)
 - [check_version.py](scripts/check_version.py)
 - [headless_check.sh](scripts/headless_check.sh)
+- [check_engine_api.py](scripts/check_engine_api.py)
 - [validate_skill.py](scripts/validate_skill.py)
 
 ## Run tools directly
@@ -79,4 +80,5 @@ existing paths. Set up required programs before running the commands.
 ```bash
 python3 scripts/audit_godot_project.py /path/to/game
 bash scripts/headless_check.sh examples/base-project
+python3 scripts/check_engine_api.py /path/to/game          # unknown EngineClass.member refs
 ```

@@ -22,7 +22,7 @@ Two distinct asks — identify which one the project has before writing code:
 - **Data**: `PackedByteArray`/`packed` 3D array per chunk; block id `uint8`;
   chunk 16³ or 32³ fixed; world = `Dictionary[Vector3i, Chunk]`.
 - **Meshing**: greedy merge same-id runs → `SurfaceTool`/`ArrayMesh`
-  (`ArrayMesh.create_from_arrays`); per-chunk one `MeshInstance3D`; material =
+  (`ArrayMesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)`, or `SurfaceTool` + `commit()`); per-chunk one `MeshInstance3D`; material =
   one `StandardMaterial3D` atlas or vertex colors.
 - **Collision**: `ConcavePolygonShape3D` built from mesh triangles, or
   column/box simplification — remesh collision ONLY when chunk edits, not

@@ -7,6 +7,7 @@ selects). STATIC level: routing asserts check the SKILL.md tables' content,
 not a live LLM call — reported as such. Exit 0 = PASS. Non-destructive.
 Usage: python3 tests/test_skill.py [skill_dir]
 """
+import os
 import py_compile
 import re
 import sys
@@ -93,6 +94,22 @@ scenarios = [
 for name, target, section, kw in scenarios:
     line = next((ln for ln in section.splitlines() if kw in ln.lower()), "")
     check(f"route.{name}", target in line, f"'{target}' not on '{kw}' line")
+
+# --- engine API references (needs a godot binary; SKIP otherwise, never PASS) ---
+import shutil as _sh, subprocess as _sp, tempfile as _tf
+if _sh.which("godot") or os.environ.get("GODOT_BIN"):
+    _d = Path(_tf.mkdtemp())
+    (_d / "bad.gd").write_text("var x = ArrayMesh.create_from_arrays(a)\nvar m := ArrayMesh.new()\n")
+    _r = _sp.run([sys.executable, str(ROOT / "scripts/check_engine_api.py"), str(_d)],
+                 capture_output=True, text=True, timeout=400)
+    check("engine-api.flags-invented-member", _r.returncode == 1 and "create_from_arrays" in _r.stdout
+          and "ArrayMesh.new" not in _r.stdout, _r.stdout[-200:])
+    _r = _sp.run([sys.executable, str(ROOT / "scripts/check_engine_api.py"),
+                  str(ROOT / "references"), str(ROOT / "examples"), str(ROOT / "SKILL.md")],
+                 capture_output=True, text=True, timeout=400)
+    check("engine-api.skill-docs-clean", _r.returncode == 0, _r.stdout[-300:])
+else:
+    print("SKIP engine-api checks: no godot binary")
 
 print(f"\n{pass_n} PASS / {fail_n} FAIL — STATIC level (routing = content "
       "asserts; live-agent behavior and engine runtime = separate levels)")

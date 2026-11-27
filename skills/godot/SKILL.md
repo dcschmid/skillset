@@ -53,6 +53,8 @@ use. No genre system (inventory, quest log, race manager) or art-style pipeline
 7. **Verify** — static → headless import → headless run → visual.
    `scripts/headless_check.sh <project_dir>` runs every level the local
    engine supports. Report each level honestly; a green import ≠ working game.
+   Run `scripts/check_engine_api.py` on the `.gd` files you changed: an invented
+   `EngineClass.member` is the most common silent error in generated GDScript.
 8. **Document** — findings, version gates hit, remaining risk.
 
 ## Verification Truth Ladder (report using these levels)
@@ -135,6 +137,9 @@ with the exact command the user must run. Never report invented engine output.
 - `scripts/check_version.py` — version/channel gate vs official releases
 - `scripts/audit_godot_project.py` — read-only Godot project auditor (stdlib only)
 - `scripts/headless_check.sh` — engine ladder runner (SKIPS cleanly with no engine)
+- `scripts/check_engine_api.py <paths>` — flags `EngineClass.member` references that the
+  installed engine does not have (from `godot --doctool`); run it on GDScript you wrote
+  and on docs before claiming an API exists. Checks static `Class.member` only
 
 ## Binding Rules
 

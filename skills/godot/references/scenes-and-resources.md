@@ -24,7 +24,8 @@ class_name WeaponStats extends Resource
 ```
 
 - `.tres` files under `data/`: content tables, stats, theme configs, palettes.
-- Load: `load("res://data/x.tres")` typed; `ResourceLoader.duplicate` semantics
+- Load: `load("res://data/x.tres")` typed; `Resource.duplicate(deep)` semantics (sub-resources stay shared unless `deep`;
+  `Resource.duplicate_deep(deep_subresources_mode)` for finer control, see the class reference)
   when instances must not share edits (resources are shared by reference).
 - Custom Resources = the sanctioned "scriptable data" — no JSON schema layer
   unless content comes from outside the engine (then validate on import).

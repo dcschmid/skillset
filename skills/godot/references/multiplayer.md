@@ -21,7 +21,10 @@ clients predict movement, reconcile from authoritative snapshots.
 
 ## Latency & feel
 
-Interpolate remote entities (buffer + `Engine.get_physics_interpolation`);
+Interpolate remote entities (snapshot buffer, interpolate in `_process`); for locally simulated
+bodies use built-in physics interpolation (`physics/common/physics_interpolation`,
+`Node.physics_interpolation_mode`, `reset_physics_interpolation()` after teleports) and
+`Engine.get_physics_interpolation_fraction()` for custom smoothing;
 dead-reckon player locally; lag compensation scoped to genre (shooters ≠ RPGs).
 
 ## Gates
