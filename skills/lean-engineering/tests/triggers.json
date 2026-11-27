@@ -1,0 +1,10 @@
+[
+  {"query": "this PR adds a StrategyFactory, a Registry and three interfaces to send one email on signup. feels over-engineered to me, can you tell me what to cut? /lean review", "should_trigger": true},
+  {"query": "we have a utils/ folder with 14 helpers and I think half of them are used once. can you go through the repo and tell me where we are over-abstracting and which dependencies we could drop?", "should_trigger": true},
+  {"query": "please simplify src/billing/proration.ts without changing behavior, it has grown a config object with 9 flags and nobody uses 7 of them", "should_trigger": true},
+  {"query": "yagni: add a CSV export button to the orders page. keep it the simplest thing that is still correct, no new libraries.", "should_trigger": true},
+  {"query": "set up a Terraform module for an S3 bucket with versioning and a lifecycle rule that expires old versions after 90 days", "should_trigger": false},
+  {"query": "my React component re-renders on every keystroke in the search box and the input lags on a 5k-row table. profile it and fix the lag.", "should_trigger": false},
+  {"query": "translate the settings page strings into French and Spanish and add the plural forms for 'items'", "should_trigger": false},
+  {"query": "why does `git rebase origin/main` keep re-applying the same conflict three times? explain what is happening", "should_trigger": false}
+]

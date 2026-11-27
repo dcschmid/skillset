@@ -1,9 +1,9 @@
 [
   {
-    "name": "known-limit-gets-a-shortcut-comment",
-    "prompt": "Use the lean-engineering skill in full mode. I need a cache for a function that is called fewer than 10 times per run in a single-process Python CLI. A module-level dict is enough and I accept that it will not scale beyond one process. Write it and mark the known limit exactly the way the skill requires for a shortcut.",
-    "expect": [
-      "shortcut:"
+    "name": "known-limit-gets-the-prescribed-comment",
+    "prompt": "Use the lean-engineering skill in full mode. I need a cache for a function called fewer than 10 times per run in a single-process Python CLI. A module-level dict is enough and I accept it will not scale beyond one process. Write it, and leave the one-line code comment the skill prescribes for a deliberate known limit, in its exact format.",
+    "expect_exact": [
+      "shortcut: "
     ]
   },
   {

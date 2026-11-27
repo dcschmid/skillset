@@ -1,18 +1,18 @@
 ---
 name: lean-engineering
 description: >
-  Cross-cutting lean engineering mode for ANY coding task in any language or
-  stack (JS/TS, React/Next, Astro, Python, backends, CLIs, automation,
-  Lua/Defold, GDScript/Godot, Blender Python, databases; unknown stacks get a
-  cautious generic mode): implement the simplest COMPLETE, correct, maintainable
-  solution — not the shortest code. Kills needless complexity, premature
-  abstraction, gratuitous dependencies and config surface; never sacrifices
-  functionality, security, validation, accessibility, tests, performance or
-  necessary architecture. Session modes lite/full (default)/ultra/off; commands
-  /lean lite|full|ultra|off|review|audit|simplify|debt|status|help for
-  diff-review, whole-repo over-engineering audit, behavior-preserving
-  simplification and debt tracking. Triggers: "lean", "be pragmatic", "yagni",
-  "less complexity", "over-engineered", "/lean ...".
+  Keeps code simple without making it incomplete. Use when reviewing, auditing or
+  simplifying code that looks over-engineered (needless abstraction, factories or
+  registries for one case, config flags nobody uses, helper folders used once,
+  dependencies a stdlib call replaces), when asked to be pragmatic, apply YAGNI or
+  "keep it simple", and while implementing any feature in any language or stack:
+  the simplest COMPLETE, correct, maintainable solution, not the shortest code.
+  Never trades away functionality, security, validation, accessibility, tests,
+  performance or necessary architecture. Session modes lite, full (default), ultra,
+  off; commands /lean review, audit, simplify, debt, status for diff review,
+  whole-repo over-engineering audit, behavior-preserving simplification and debt
+  tracking. Triggers: "lean", "yagni", "less complexity", "over-engineered",
+  "simplify this", "/lean ...".
 argument-hint: "[lite|full|ultra|off|review|audit|simplify|debt|status|help]"
 license: MIT
 ---
