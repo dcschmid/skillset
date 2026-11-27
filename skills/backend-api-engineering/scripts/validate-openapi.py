@@ -66,15 +66,27 @@ def load(path):
         except Exception as e:
             die2(f"2: unparsable (not JSON, YAML subset failed: {e}): {path}")
 
+# Path Item operation fields: trace since 3.0; query (the QUERY method, RFC 10008) and
+# additionalOperations (map: HTTP method -> Operation) since OpenAPI 3.2 (checked in the
+# 3.2.1 specification). Skipping them hid those operations from every check and the diff.
+OPERATION_FIELDS = ("get", "put", "post", "delete", "options", "head", "patch", "trace", "query")
+
+
 def walk_ops(spec):
-    """yield (path, method, op-dict) for 3.x/2.0 specs; tolerant."""
+    """yield (path, method, op-dict) for 2.0/3.x specs incl. 3.2 query and
+    additionalOperations; tolerant."""
     paths = spec.get("paths") if isinstance(spec, dict) else None
     if not isinstance(paths, dict): return
     for p, item in paths.items():
         if not isinstance(item, dict): continue
         for m, op in item.items():
-            if m.lower() in ("get","post","put","patch","delete","head","options") and isinstance(op, dict):
+            if m.lower() in OPERATION_FIELDS and isinstance(op, dict):
                 yield str(p), m.lower(), op
+        extra = item.get("additionalOperations")
+        if isinstance(extra, dict):
+            for m, op in extra.items():
+                if isinstance(op, dict):
+                    yield str(p), str(m).upper(), op
 
 def validate(spec):
     errs = []

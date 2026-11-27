@@ -9,8 +9,8 @@ implementation bar.
 | Situation | Default |
 |---|---|
 | Classic server-rendered / same-origin SPA | Server-side sessions in store (cookie: HttpOnly, Secure, SameSite=Lax/Strict) |
-| Multi-service / mobile / third-party API | OAuth 2.0 Authorization Code + PKCE; access tokens short-lived |
-| Stateless edge/CDN validation truly needed | JWT RS256/ES256, short TTL, JWKS rotation — justify, don't default |
+| Multi-service / mobile / third-party API | OAuth 2.0 Authorization Code + PKCE per RFC 9700 (Security BCP): public clients MUST use PKCE, authorization servers MUST support it, the implicit grant SHOULD NOT and the password grant MUST NOT be used; access tokens short-lived. OAuth 2.1 is still an IETF draft (rev 17) |
+| Stateless edge/CDN validation truly needed | JWT RS256/ES256, short TTL, JWKS rotation, validated per RFC 8725 (JWT BCP) — justify, don't default |
 | Machine-to-machine | mTLS or client credentials + scoped API keys, hashed at rest |
 | Passwordless web | WebAuthn/passkeys via a maintained lib |
 

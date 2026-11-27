@@ -21,10 +21,11 @@ the quality bar for new or revised surfaces.
   Filter params documented with operators. Responses carry `total`/`next`
   only when cheap. Broken pagination (offset beyond end) = defined empty,
   not 500.
-- **Versioning:** header or path, one scheme per API. Deprecation:
-  `Deprecation`/`Sunset` headers + changelog; breaking changes need a
+- **Versioning:** header or path, one scheme per API. Deprecation: `Deprecation` header (RFC 9745, a Structured Field date:
+  `Deprecation: @1688169599`) and `Sunset` (RFC 8594, an HTTP-date) + changelog; breaking changes need a
   baseline diff (`validate-openapi.py --baseline`).
-- **Writes:** idempotency keys (`Idempotency-Key` header, stored response
+- **Writes:** idempotency keys (`Idempotency-Key` header, an IETF draft, not yet an RFC:
+  draft-ietf-httpapi-idempotency-key-header rev 09, 2026-11; stored response
   replay window) for POST that create value; optimistic concurrency via
   `If-Match`/ETag.
 - **Caching:** `ETag`+`Cache-Control` on GETs; `304` handling; private
@@ -65,6 +66,22 @@ the quality bar for new or revised surfaces.
   (at-least-once + client dedupe, exactly-once is not promised).
 - Backpressure: bounded send queues, drop/degrade policy documented.
   Session state external (Redis/DB) so any instance can serve any client.
+
+## Standards status (rfc-editor.org / datatracker.ietf.org, checked 2026-11-27)
+
+| Topic | Standard | Status |
+|---|---|---|
+| Error bodies | RFC 9457 Problem Details (obsoletes RFC 7807) | Proposed Standard, 2023 |
+| Deprecation signal | RFC 9745 `Deprecation` header | Proposed Standard, 2025 |
+| Removal date | RFC 8594 `Sunset` header | Informational, 2019 |
+| Safe query with a body | RFC 10008 HTTP `QUERY` method | Proposed Standard, 2026-06 |
+| Idempotency | `Idempotency-Key` header | IETF draft (rev 09) |
+| Rate-limit signalling | `RateLimit` / `RateLimit-Policy` headers | IETF draft (rev 12) |
+| API description | OpenAPI 3.2.1 (3.2 adds `query` and `additionalOperations`) | current OAS release |
+
+Label drafts as drafts in designs and reports; `429` + `Retry-After` is the stable
+baseline for rate limits. Prefer `QUERY` over `POST` for complex read-only searches
+only when every hop (clients, proxies, gateways, framework) supports it.
 
 ## Documentation & contracts
 

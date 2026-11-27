@@ -76,6 +76,19 @@ with tempfile.TemporaryDirectory() as d:
     r = subprocess.run([sys.executable,str(ROOT/"scripts/validate-openapi.py"),str(np_),"--baseline",str(op)],
                        capture_output=True,text=True)
     check("breaking change FAIL", r.returncode==1 and "BREAKING" in r.stdout, r.stdout[:200])
+    # OpenAPI 3.2: trace, query and additionalOperations are operations too
+    v32 = {"openapi":"3.2.0","info":{"title":"t","version":"1"},
+           "paths":{"/x":{"query":{"responses":{"200":{"description":"ok"}}},
+                          "trace":{"operationId":"tx","responses":{"200":{"description":"ok"}}},
+                          "additionalOperations":{"LINK":{"operationId":"lx","responses":{"204":{"description":"ok"}}}}}}}
+    vp = Path(d)/"v32.json"; vp.write_text(json.dumps(v32))
+    r = subprocess.run([sys.executable,str(ROOT/"scripts/validate-openapi.py"),str(vp)],capture_output=True,text=True)
+    check("3.2 query op is validated (missing operationId found)", r.returncode!=0 and "QUERY /x: operationId missing" in r.stdout, r.stdout[:200])
+    v32b = json.loads(json.dumps(v32)); del v32b["paths"]["/x"]["additionalOperations"]; v32b["paths"]["/x"]["query"]["operationId"]="qx"
+    v32a = json.loads(json.dumps(v32b)); v32a["paths"]["/x"]["additionalOperations"] = v32["paths"]["/x"]["additionalOperations"]
+    ap_, bp2 = Path(d)/"a.json", Path(d)/"b2.json"; ap_.write_text(json.dumps(v32a)); bp2.write_text(json.dumps(v32b))
+    r = subprocess.run([sys.executable,str(ROOT/"scripts/validate-openapi.py"),str(bp2),"--baseline",str(ap_)],capture_output=True,text=True)
+    check("removed additionalOperations method is a breaking change", r.returncode==1 and "LINK /x" in r.stdout, r.stdout[:200])
     bad = {"info":{"title":"t"}}
     bp = Path(d)/"b.json"; bp.write_text(json.dumps(bad))
     r = subprocess.run([sys.executable,str(ROOT/"scripts/validate-openapi.py"),str(bp)],capture_output=True,text=True)
@@ -120,5 +133,10 @@ check("examples exist", len(ex) >= 10, f"got {len(ex)}")
 for kw in ("REST","audit","OIDC","authorization","EXPLAIN","migration","latency","moderniz","production","contract"):
     check(f"example covers {kw}", kw.lower() in txt.lower())
 
+_api = (ROOT / "references" / "api-design.md").read_text(encoding="utf-8")
+_auth = (ROOT / "references" / "authentication.md").read_text(encoding="utf-8")
+check("standards: deprecation per RFC 9745 + sunset RFC 8594", "RFC 9745" in _api and "RFC 8594" in _api)
+check("standards: drafts labelled as drafts", "IETF draft (rev 09)" in _api and "OAuth 2.1 is still an IETF draft" in _auth)
+check("standards: OAuth per RFC 9700", "RFC 9700" in _auth and "password grant MUST NOT" in _auth)
 print(f"\n{ok} OK / {fail} FAIL")
 sys.exit(0 if fail==0 else 1)
