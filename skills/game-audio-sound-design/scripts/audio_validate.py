@@ -7,8 +7,7 @@ Profiles (per-profile thresholds; guidance values projects tune):
 Tests per file: readable, format/rate/channels vs budget, duration sane,
 clipping/peak, silence, DC offset, loudness band, loop continuity (music/
 ambience), provenance (manifest/sidecar). Gate profile additions:
-  --require-lufs-note → loudness report marks LUFS as NOT_TESTED explicitly
-                        (offline LUFS unavailable; never faked)
+  --require-lufs-note → kept for compatibility; LUFS is now measured (ebur128), NOT_TESTED only for files under 0.4 s
 Verdicts: PASS | WARNING | FAIL | NOT_TESTED — an unrun check is never PASS.
 Manual review: creative quality always AUDIO_REVIEW_REQUIRED (listening).
 
@@ -34,7 +33,20 @@ FLAT_CLIP_THRESHOLD = 10.0   # astats flat_factor: sustained flat tops (measured
 DC_MAX = 0.01
 
 
-def _tests_for(path, facts, meas, band, budget, has_prov) -> dict:
+TRUE_PEAK_MAX_DBTP = 0.0   # above 0 dBTP the reconstructed signal clips (guidance, not a store spec)
+LUFS_MIN_DURATION = 0.4    # ebur128 integrates 400 ms blocks; shorter files read as -70
+
+
+def _lufs_status(duration, loud) -> str:
+    """Measured by ffmpeg ebur128; no per-project loudness target exists, so the
+    only verdict is true-peak overshoot. The values themselves go in the row."""
+    if not loud or not loud.get("ok") or (duration or 0) < LUFS_MIN_DURATION:
+        return "NOT_TESTED"
+    tp = loud.get("true_peak_dbtp")
+    return "WARNING" if tp is not None and tp > TRUE_PEAK_MAX_DBTP else "PASS"
+
+
+def _tests_for(path, facts, meas, band, budget, has_prov, loud=None) -> dict:
     t: dict[str, str] = {}
     t["readable"] = "PASS" if facts.get("ok") else "FAIL"
     if not facts.get("ok"):
@@ -63,7 +75,7 @@ def _tests_for(path, facts, meas, band, budget, has_prov) -> dict:
     else:
         for k in ("clipping", "silence", "dc", "loudness"):
             t[k] = "NOT_TESTED"
-    t["lufs"] = "NOT_TESTED"          # offline LUFS unavailable; documented
+    t["lufs"] = _lufs_status(dur, loud)
     t["provenance"] = "PASS" if has_prov else "WARNING"
     t["manual_listening"] = "REVIEW_REQUIRED"
     return t
@@ -109,17 +121,20 @@ def main(argv: list[str]) -> int:
         rel = str(path.relative_to(project))
         facts = ac.probe(path)
         meas = ac.measure(path) if facts.get("ok") else {"ok": False}
+        loud = ac.measure_loudness(path) if facts.get("ok") else {"ok": False}
         has_prov = (rel in prov_ids
                     or path.with_name(path.stem + ".meta.json").is_file())
         t = _tests_for(path, facts, meas, BANDS[ns.profile],
-                       budget.get(ns.profile, budget.get("sfx", {})), has_prov)
+                       budget.get(ns.profile, budget.get("sfx", {})), has_prov, loud)
         statuses[rel] = verdict(t)
-        rows.append({"file": rel, "tests": t, "verdict": statuses[rel]})
+        rows.append({"file": rel, "tests": t, "verdict": statuses[rel],
+                     "loudness": ({k: loud[k] for k in ("lufs_i", "lra", "true_peak_dbtp")}
+                                  if loud.get("ok") else None)})
     overall = ac.verdict_line(statuses) if statuses else "NOT_TESTED"
     report = {"project": str(project), "profile": ns.profile,
               "files": len(rows), "verdict": overall, "rows": rows[:300],
               "manual_review": "AUDIO_REVIEW_REQUIRED (creative quality)",
-              "lufs": "NOT_TESTED offline — measure at playback (loudness meter)"}
+              "lufs": "measured per file with ffmpeg ebur128 (rows[].loudness); NOT_TESTED under 0.4 s or on a failed read; no per-project loudness target is assumed"}
     if ns.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:

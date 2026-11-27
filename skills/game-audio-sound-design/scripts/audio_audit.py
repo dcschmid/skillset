@@ -328,8 +328,8 @@ def main(argv: list[str]) -> int:
         "fixes": fixes, "verdict": ac.verdict_line(statuses),
         "manual_review": "creative/mix-balance quality: AUDIO_REVIEW_REQUIRED "
                          "(measurements never replace listening)",
-        "lufs": "offline LUFS not measured (ffmpeg loudnorm single-pass); "
-                "documented in references/mixing-mastering.md",
+        "lufs": "not measured by audit; audio_validate.py measures LUFS/LRA/true peak "
+                "per file (ffmpeg ebur128), see references/mixing-mastering.md",
     }
     if ns.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))

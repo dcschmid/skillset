@@ -147,8 +147,13 @@ d = json.loads(v.stdout)
 per = {Path(r["file"]).name: r for r in d["rows"]}
 check("gate.silent_fail", per["silence.wav"]["tests"].get("silence") == "FAIL")
 check("gate.clip_fail", per["clip.wav"]["tests"].get("clipping") == "FAIL")
-check("gate.lufs_never_fake", all(r["tests"].get("lufs") == "NOT_TESTED"
-      for r in d["rows"]))
+# LUFS is measured by ffmpeg ebur128; only files under 0.4 s stay NOT_TESTED
+rows_by = {Path(r["file"]).name: r for r in d["rows"]}
+longs = [r for n, r in rows_by.items() if n in ("clip.wav", "silence.wav") or n.startswith("tone")]
+check("gate.lufs_measured", bool(longs) and all(r["tests"].get("lufs") in ("PASS", "WARNING") for r in longs),
+      str([(r["file"], r["tests"].get("lufs")) for r in longs]))
+check("gate.lufs_short_not_tested", rows_by["ünïcödé file τῶν.wav"]["tests"].get("lufs") == "NOT_TESTED")
+check("loudness.values", any(r.get("loudness") and isinstance(r["loudness"].get("lufs_i"), float) for r in d["rows"]))
 
 # 4. process: dry-run plan, apply with recheck, idempotence, no overwrite
 out = run("audio_process.py", tone, "--op", "fade", "--dry-run", "--json")

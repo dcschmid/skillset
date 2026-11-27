@@ -8,10 +8,14 @@ AMBIENCE · CINEMATICS. Engine adapter creates buses; this layer sets levels.
 peak dBFS · RMS dBFS · flat factor · DC offset · duration/rate/channels
 (via `audio_common.measure/probe`, consumed by audit/validate).
 
-**LUFS/EBU R128 is NOT measurable offline here** (loudnorm is single-pass,
-streaming). Report `lufs: NOT_TESTED`; measure at playback with the engine's
-meter or `ffmpeg ebur128` during a monitored play session — documented, not
-faked. Targets (guidance, per project): SFX transient-led, RMS bands per
+**LUFS / EBU R128 is measured offline** with `ffmpeg -af ebur128=peak=true` (summary: `I`
+integrated LUFS, `LRA`, true `Peak` dBFS), wrapped as `audio_common.measure_loudness` and
+reported per file by `audio_validate.py`. Verified on this machine with ffmpeg: a 3 s sine
+reads −21.8 LUFS, the same tone +12 dB reads −9.8. Files under 400 ms read −70 (below one
+measurement block) and stay `NOT_TESTED`. The `loudnorm` filter is a different tool, a
+normalizer (single-pass dynamic, two-pass linear); use it to change loudness, not to
+verify it. In-engine loudness at playback (bus chain, ducking) still needs a play
+session. Targets (guidance, per project): SFX transient-led, RMS bands per
 profile in `audio_validate.py`; music −20..−8 RMS; voice intelligible over
 music by ≥4 dB spectral pocket.
 

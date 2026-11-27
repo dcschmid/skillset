@@ -29,7 +29,7 @@ manual → impossible; each fix re-measures before/after (report `recheck`).
 4. manifest `check` drift-free · 5. engine facts: no missing refs, voice
    budget within budget file · 6. playback states exercised (pause/scene
    change/restart) · 7. AUDIO_REVIEW_REQUIRED answered by a human ·
-8. report lists every NOT_TESTED honestly (offline LUFS always).
+8. report lists every NOT_TESTED honestly (LUFS only for files under 0.4 s or unreadable).
 
 ## Test tiers
 

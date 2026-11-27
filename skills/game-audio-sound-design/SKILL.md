@@ -94,8 +94,10 @@ stays `NOT_TESTED`; creative quality → `AUDIO_REVIEW_REQUIRED` always.
   re-measure, before/after, rollback via original.
 - Multi-listener/split-screen: not native in either shipped engine —
   documented fallbacks, never claim native support.
-- Offline LUFS unavailable (loudnorm single-pass): report NOT_TESTED +
-  playback-time measurement route (references/mixing-mastering.md).
+- Loudness: `audio_validate.py` measures integrated LUFS, loudness range and true peak
+  per file offline (ffmpeg `ebur128`, rows[].loudness); files under 0.4 s stay NOT_TESTED.
+  The skill assumes no loudness target: the project's platform or mix sets it. Only a true
+  peak above 0 dBTP warns. Measurement never replaces listening.
 - Cross-skill: accessibility policies → accessibility skill; engine-wide
   code → defold/godot skills; generation internals → game-audio-forge skill.
   This skill owns audio production + QA, never a second a11y system.

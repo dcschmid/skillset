@@ -6,14 +6,16 @@ stdlib-only, no audioop), ffmpeg/ffprobe on PATH, game-audio-forge at
 ~/dev/github/game-audio-forge. All analysis goes through ffmpeg/ffprobe
 subprocess calls; no third-party Python packages.
 
-Audio level metering parses ffmpeg `astats` output (dBFS). No LUFS/EBU R128
-meter is available offline (loudnorm is single-pass); see references for the
-playback-time measurement route.
+Audio level metering parses ffmpeg `astats` output (dBFS). Integrated loudness
+(LUFS), loudness range and true peak come from ffmpeg's `ebur128` filter
+(`measure_loudness`, ITU-R BS.1770 / EBU R128), which measures a whole file offline;
+only the `loudnorm` filter is a streaming normalizer.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -182,6 +184,30 @@ def measure(path: str | Path, timeout: int = 300) -> dict:
         "dc_offset": overall["dc_offset"],
     })
     return values
+
+
+def measure_loudness(path: str | Path, timeout: int = 300) -> dict:
+    """Integrated loudness via ffmpeg `ebur128` (offline, whole file).
+
+    {ok, lufs_i, lra, true_peak_dbtp, error?}; very short or silent files can
+    yield -inf (returned as None).
+    """
+    p = run([require("ffmpeg"), "-hide_banner", "-nostats", "-i", str(path),
+             "-af", "ebur128=peak=true", "-f", "null", "-"], timeout=timeout)
+    text = p.stderr or ""
+    if p.returncode != 0:
+        return {"ok": False, "error": text.strip()[-300:] or "ffmpeg ebur128 failed"}
+    summary = text[text.rfind("Summary:"):] if "Summary:" in text else ""
+    def grab(label: str, unit: str):
+        m = re.search(rf"{label}:\s+(-?inf|-?\d+(?:\.\d+)?)\s+{unit}", summary)
+        if not m:
+            return "missing"
+        v = float(m.group(1))
+        return None if v in (float("inf"), float("-inf")) else v
+    i, lra, tp = grab("I", "LUFS"), grab("LRA", "LU"), grab("Peak", "dBFS")
+    if "missing" in (i, lra, tp):
+        return {"ok": False, "error": "ebur128 summary not parseable"}
+    return {"ok": True, "lufs_i": i, "lra": lra, "true_peak_dbtp": tp}
 
 
 # ---------------------------------------------------------------------------

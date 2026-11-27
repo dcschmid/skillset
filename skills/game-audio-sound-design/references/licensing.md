@@ -9,6 +9,13 @@ before shipping — claims there are dated).
 |---|---|---|---|
 | acestep.cpp / ACE-Step 1.5 | MIT | MIT ("commercial use explicitly fine") | approved |
 | sa3.cpp / Stable Audio 3 small-sfx | MIT | Stability Community | ✅ while <$1M/yr revenue; above → enterprise licence + registration + "Powered by Stability AI" → **review_required** for commercial unless tier confirmed |
+
+Re-read 2026-11-27: stability.ai/license states the Community License covers commercial use
+below USD $1M annual revenue "regardless of the source of that revenue" (the organisation's
+total, not the game's) and that commercial use in a product requires registration with
+Stability AI, plus an Enterprise License above $1M. The ACE-Step 1.5 repository LICENSE is MIT
+(2026). The "Powered by Stability AI" attribution is not on the pages read: confirm it in the
+licence text before relying on it.
 | audiogen.cpp / Dasheng (legacy) | NO LICENSE FILE | Apache-2.0 | weights clean, runtime unlicensed → restricted: internal/experiments only, never in commercial builds |
 | ffmpeg | LGPL/GPL dyn | — | ok dynamic |
 | CUDA | NVIDIA EULA | — | proprietary-ok |
