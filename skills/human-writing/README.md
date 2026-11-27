@@ -93,3 +93,5 @@ audit commands keep their existing interfaces.
 python3 scripts/fiction_audit.py chapter-01.md chapter-02.md --lang en
 python3 tests/test_fiction_audit.py
 ```
+
+`hw_text.editorial_orthography(text, language)` proposes narrow German technical compound and nominalization repairs. It preserves quoted material and code, never rewrites files, and requires contextual verification before application.

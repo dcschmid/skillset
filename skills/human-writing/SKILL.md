@@ -15,7 +15,7 @@ description: >
 license: MIT
 metadata:
     author: danielschmid
-    version: "1.3.0"
+    version: "1.3.1"
 compatibility: Python 3.10+, stdlib only. Network only for public URL audits;
     all text analysis works offline. Fixtures mode for offline crawl tests.
 ---

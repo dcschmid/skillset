@@ -194,3 +194,40 @@ def rhythm(text: str) -> dict:
         "open_starts": {k: v for k, v in opens.items() if v >= 2},
         "uniform": len(lens) >= 5 and cv < 0.25,
     }
+
+
+def editorial_orthography(text: str, language: str) -> list[dict]:
+    """Propose narrow German orthographic repairs; callers verify them before applying.
+
+    Does not rewrite text. Quotes, links and code remain untouched. These proposals
+    preserve every letter and number apart from case, spacing and compound hyphens.
+    """
+    if language != 'de':
+        return []
+    protected = [(m.start(), m.end()) for m in PROTECT_RE.finditer(text)]
+    protected += [(m.start(), m.end()) for m in re.finditer(r'„[^“\n]*“|“[^”\n]*”|"[^"\n]*"|«[^»\n]*»|‘[^’\n]*’', text)]
+    proposals = []
+    def add(match, replacement, rule, issue):
+        start, end = match.span()
+        if (replacement == match[0] or any(start < b and end > a for a, b in protected) or
+                any(start < p['end'] and end > p['start'] for p in proposals)):
+            return
+        proposals.append(dict(quote=match[0], correction=replacement, start=start, end=end,
+                              rule=rule, issue=issue))
+    for match in re.finditer(r'\b[Ee]in\s+([a-zäöüß][a-zäöüß]{2,}ieren)\b', text):
+        add(match, match[0][:-len(match[1])] + match[1][0].upper() + match[1][1:],
+            'de_nominalized_infinitive', 'Nach dem unbestimmten Artikel ist dieser Infinitiv substantiviert und wird großgeschrieben.')
+    labels = sorted(set(re.findall(r'\b[A-ZÄÖÜ]{2,}\b', text)), key=len, reverse=True)
+    if not labels:
+        return proposals
+    label = '(?:' + '|'.join(re.escape(word) for word in labels) + ')'
+    noun = r'(?:Kanal(?:s)?|Kanäle(?:n)?|Eingang(?:s)?|Eingänge(?:n)?|Ausgang(?:s)?|Ausgänge(?:n)?|Regler(?:s|n)?|Buchse(?:n)?)'
+    issue = 'Zusammensetzungen aus einer technischen Bezeichnung und einem deutschen Substantiv werden mit Bindestrich verbunden.'
+    for match in re.finditer(r'\b(' + label + r')\s+und\s+(' + label + r')\s+(' + noun + r')\b', text, re.I):
+        add(match, match[1] + '- und ' + match[2] + '-' + match[3][0].upper() + match[3][1:],
+            'de_shared_technical_compound', issue + ' Beim gemeinsam verwendeten Grundwort steht zusätzlich ein Ergänzungsstrich.')
+    for match in re.finditer(r'\b(' + label + r')\s+(Gain)\s+(' + noun + r')\b', text, re.I):
+        add(match, match[1] + '-Gain-' + match[3][0].upper() + match[3][1:], 'de_technical_compound', issue)
+    for match in re.finditer(r'\b(' + label + r')\s+(' + noun + r')\b', text, re.I):
+        add(match, match[1] + '-' + match[2][0].upper() + match[2][1:], 'de_technical_compound', issue)
+    return sorted(proposals, key=lambda p: p['start'])

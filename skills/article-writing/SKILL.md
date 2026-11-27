@@ -4,7 +4,7 @@ description: Plan, research, write, fact-check, and revise German and English ar
 license: MIT
 metadata:
   author: danielschmid
-  version: "1.0.0"
+  version: "1.2.1"
 ---
 
 # Article Writing
@@ -15,8 +15,10 @@ Use the intended audience, purpose and publication format to guide the work. Whe
 | --- | --- |
 | Plan and draft | [Article planning](references/article-planning.md), [Article structure](references/article-structure.md) |
 | Prepare or use research | [Research integrity](references/research-integrity.md) |
+| Qualify publishers for automated production | [Publisher provenance ceilings](assets/source-policy.json) |
 | Verify factual or technical claims | [Fact checking](references/fact-checking.md) |
 | Review and revise | [Editorial quality](references/editorial-quality.md), [Article revision](references/article-revision.md) |
+| Music history, profiles or technical music articles | [Music evidence](references/music-evidence.md) |
 | Prepare publication | [Publishing](references/publishing.md) |
 
 Use an available research tool or the supplied dossier. If material evidence is missing, request focused research, omit the claim or label the gap in the article. Link a claim to a source passage that supports its scope and strength. Keep personal experience confined to what the author supplied.

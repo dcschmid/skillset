@@ -206,7 +206,7 @@ to your target project still need that project's own verification.
 | [figma-source-of-truth](#figma-source-of-truth) | Preserve Figma requirements in implementation | working |
 | [human-writing](#human-writing) | Write clear, natural prose | both |
 | [story-writing](skills/story-writing/README.md) | Plan, draft and review fiction and novels | both |
-| [article-writing](skills/article-writing/README.md) | Plan, fact-check and publish editorial articles | both |
+| [article-writing](skills/article-writing/README.md) | Research, fact-check and publish editorial and music articles | both |
 | [skill-orchestrator](#skill-orchestrator) | Inspect the collection and route tasks | both |
 
 ### `lowpoly-reference-to-blender`
@@ -1499,7 +1499,10 @@ Run from the repository root:
 ```bash
 python3 skills/human-writing/tests/test_lint_text.py
 python3 skills/human-writing/tests/test_fiction_audit.py
+python3 skills/human-writing/tests/test_editorial_orthography.py
 ```
+
+Article integrations can call `hw_text.editorial_orthography(text, language)` for narrow German orthography suggestions. The helper never edits text; findings require contextual review and source-preserving correction. See the [Human Writing tool guide](skills/human-writing/README.md).
 
 ### `skill-orchestrator`
 
