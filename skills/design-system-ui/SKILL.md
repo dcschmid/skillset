@@ -17,8 +17,11 @@ description: >
 # Design System & UI Components (universal)
 
 Truths (re-probe before spec edits): **DTCG Format Module v2025.10** — first
-stable, CG-Final 2025-10-28 (`designtokens.org/TR/2025.10/`); `$themes`/`$media`
-conditional rules are still **draft** — NEVER emit them as required output.
+stable, Final CG Report 2025-10-28 (`designtokens.org/TR/2025.10/`), three modules:
+Format, Color and Resolver (themes/modes as `.resolver.json` with `sets`, `modifiers`,
+`resolutionOrder`). Values are objects: color `{colorSpace, components, alpha?, hex?}`,
+dimension `{value, unit: px|rem}`, duration `{value, unit: ms|s}`; `$type` must be one of
+the spec's 13 types. `$themes`/`$media` are not part of 2025.10: do not emit them.
 WCAG 2.2 AA floor. Node ≥ 18 for `scripts/ds.mjs` (stdlib only, no installs).
 
 ## Prime Directive

@@ -1,11 +1,24 @@
 # Design Tokens — DTCG v2025.10 + 3-tier architecture
 
-Spec status (probe 2026-11-14): **v2025.10 = first stable** (CG-Final,
-2025-10-28, `designtokens.org/TR/2025.10/`). `$themes`/`$media` conditional
-tokens = **draft** → emit only with `--experimental` intent, never as
-required output. `$extend` = new in 2025.10, treat as recent (tool support
-thin). Pre-2025.10 "DTCG-ish" files (bare `value`/`type`) are common
-in the wild → ds.mjs accepts both, prefers `$`-keys.
+Spec status (re-checked 2026-11-27 on designtokens.org): **2025.10 = first stable**
+(Final Community Group Report, 2025-10-28) with three modules:
+- **Format**: 7 primitive types (`color`, `dimension`, `fontFamily`, `fontWeight`,
+  `duration`, `cubicBezier`, `number`) and 6 composites (`strokeStyle`, `border`,
+  `transition`, `shadow`, `gradient`, `typography`); every token MUST use one of them.
+  `dimension` = `{value, unit}` with `px`|`rem`; `duration` = `{value, unit}` with
+  `ms`|`s`; `fontWeight` = 1-1000 or a named weight; `cubicBezier` x values in [0, 1].
+  Token and group properties: `$description`, `$type`, `$deprecated` (true, false or a
+  reason), `$extensions`; groups also `$extends` (JSON-Schema-`$ref`-like inheritance).
+  Files: `.tokens` or `.tokens.json`, media type `application/design-tokens+json`.
+- **Color**: `$value` = `{colorSpace, components, alpha?, hex?}`; `hex` is a 6-digit
+  fallback. A bare hex string is not valid 2025.10.
+- **Resolver**: themes and modes as `.resolver.json` (`sets`, `modifiers` with
+  `contexts`, `resolutionOrder`; later entries override earlier). This replaces ad-hoc
+  `$themes`/`$media` keys, which are not part of the spec. Pre-2025.10 "DTCG-ish" files (bare `value`/`type`) are common
+in the wild → ds.mjs accepts both, prefers `$`-keys. String values such as `"#0055aa"` or
+`"16px"` are reported as `legacy-format` (P3) with the 2025.10 shape to migrate to;
+`assets/ds-tokens-build.mjs` turns 2025.10 objects into CSS (`hex`, `color()`, `oklch()`,
+`16px`).
 
 ## Source layout (edit these; never the output)
 

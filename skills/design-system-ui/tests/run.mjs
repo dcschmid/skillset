@@ -42,6 +42,34 @@ t('tokens: fixture-messy source validates (0 P0, exit 0)', () => {
   ok(!r.problems.some((p) => p.severity === 'P0'), 'no P0');
   ok(r.resolved['action-primary'].themes.dark === '#7fb0d0', 'theme alias resolution');
 });
+t('tokens: DTCG 2025.10 shapes pass, legacy strings are legacy-format, unknown types flagged', () => {
+  const f = join(tmp, 'dtcg2025.tokens.json');
+  writeFileSync(f, JSON.stringify({
+    pink: { '$type': 'color', '$value': { colorSpace: 'srgb', components: [1, 0, 1], hex: '#ff00ff' } },
+    gap: { '$type': 'dimension', '$value': { value: 16, unit: 'px' } },
+    fast: { '$type': 'duration', '$value': { value: 120, unit: 'ms' } },
+    old: { '$type': 'color', '$value': '#123456' },
+    bad: { '$type': 'dimension', '$value': { value: 2, unit: 'vh' } },
+    pic: { '$type': 'image', '$value': 'a.png' },
+    gone: { '$type': 'number', '$value': 1, '$deprecated': 'use other' },
+  }));
+  let out; try { out = dsRun('tokens', f); } catch (e) { out = e.stdout; }
+  const r = J(out); const codes = (k) => r.problems.filter((p) => p.where === k).map((p) => p.code);
+  ok(codes('pink').length === 0 && codes('gap').length === 0 && codes('fast').length === 0, `2025.10 shapes rejected: ${JSON.stringify(r.problems)}`);
+  ok(codes('old').includes('legacy-format'), 'legacy hex not reported as legacy-format');
+  ok(codes('bad').includes('type-mismatch'), 'dimension unit vh must be rejected (px|rem only)');
+  ok(codes('pic').includes('unknown-type'), 'image is not a DTCG type');
+  ok(r.stats.deprecated >= 1, '$deprecated not read');
+});
+t('build: DTCG 2025.10 objects become valid CSS', () => {
+  const f = join(tmp, 'b2025.tokens.json');
+  writeFileSync(f, JSON.stringify({ a: { '$type': 'color', '$value': { colorSpace: 'oklch', components: [0.7, 0.1, 30], alpha: 0.5 } },
+    b: { '$type': 'color', '$value': { colorSpace: 'srgb', components: [1, 0, 1], hex: '#ff00ff' } },
+    c: { '$type': 'dimension', '$value': { value: 1.5, unit: 'rem' } } }));
+  const o = join(tmp, 'b2025-out'); run(build, [f, '--out', o, '--css']);
+  const css = readFileSync(join(o, 'tokens.css'), 'utf8');
+  ok(css.includes('oklch(0.7 0.1 30 / 0.5)') && css.includes('#ff00ff') && css.includes('1.5rem') && !css.includes('colorSpace'), css.slice(0, 300));
+});
 t('tokens: theme-parity gap detected', () => {
   const f = join(tmp, 'gap.tokens.json');
   writeFileSync(f, JSON.stringify({ x: { '$type': 'color', '$value': '#fff' }, light: { y: { '$type': 'color', '$value': '#fff' } }, dark: { y: { '$type': 'color', '$value': '#000' }, z: { '$type': 'color', '$value': '#111' } } }));

@@ -20,7 +20,29 @@ const doc = JSON.parse(readFileSync(src, 'utf8'));
 const flat = new Map(); // name -> {shared, themed:{th:val}, type}
 const kebab = (p) => p.replace(/\./g, '-').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 const isToken = (o) => o && typeof o === 'object' && !Array.isArray(o) && '$value' in o;
-const valueCSS = (v) => Array.isArray(v) ? v.join(' ') : typeof v === 'object' ? Object.entries(v).map(([k, x]) => `${k}: ${x}`).join('; ') : String(v);
+// DTCG 2025.10 value objects -> CSS. Color: {colorSpace, components, alpha?, hex?} (Color
+// Module); dimension/duration: {value, unit} (Format Module §8.2/§8.5). Legacy strings pass through.
+const COLOR_FN_SPACES = new Set(['srgb', 'srgb-linear', 'display-p3', 'a98-rgb', 'prophoto-rgb', 'rec2020', 'xyz-d50', 'xyz-d65']);
+const hex2 = (a) => Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
+function colorCSS(c) {
+  const a = typeof c.alpha === 'number' ? c.alpha : 1;
+  if (typeof c.hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(c.hex)) return a < 1 ? `${c.hex}${hex2(a)}` : c.hex;
+  const comps = c.components.map((x) => (x === 'none' ? 'none' : String(x)));
+  const alpha = a < 1 ? ` / ${a}` : '';
+  if (COLOR_FN_SPACES.has(c.colorSpace)) return `color(${c.colorSpace} ${comps.join(' ')}${alpha})`;
+  if (['lab', 'lch', 'oklab', 'oklch'].includes(c.colorSpace)) return `${c.colorSpace}(${comps.join(' ')}${alpha})`;
+  if (['hsl', 'hwb'].includes(c.colorSpace)) return `${c.colorSpace}(${comps[0]} ${comps[1]}% ${comps[2]}%${alpha})`;
+  throw new Error(`unsupported colorSpace "${c.colorSpace}"`);
+}
+const valueCSS = (v) => {
+  if (Array.isArray(v)) return v.join(' ');
+  if (v && typeof v === 'object') {
+    if (typeof v.colorSpace === 'string' && Array.isArray(v.components)) return colorCSS(v);
+    if (typeof v.value === 'number' && typeof v.unit === 'string' && Object.keys(v).length === 2) return `${v.value}${v.unit}`;
+    return Object.entries(v).map(([k, x]) => `${k}: ${x}`).join('; ');
+  }
+  return String(v);
+};
 
 function walk(node, path, themeOwner) {
   for (const [k, v] of Object.entries(node)) {

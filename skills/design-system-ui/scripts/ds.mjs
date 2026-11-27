@@ -161,23 +161,45 @@ function detect(root) {
 // =====================================================================
 // tokens — DTCG v2025.10 source validation + resolution
 // =====================================================================
-const DTCG_TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'number', 'cubicBezier', 'gradient', 'shadow', 'image', 'link']);
-// type → value-shape predicate (value already alias-resolved)
-const VALUE_SHAPE = {
-  color: (v) => typeof v === 'string' && (/^#[0-9a-fA-F]{3,8}$/.test(v.trim()) || /^(rgb|rgba|hsl|hsla)\(/.test(v.trim()) || /^[a-zA-Z]+$/i.test(v.trim())),
+// DTCG Format Module 2025.10 §8 (primitive) + §9 (composite) types; every token MUST use one.
+const DTCG_TYPES = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'number',
+  'strokeStyle', 'border', 'transition', 'shadow', 'gradient', 'typography']);
+const FONT_WEIGHT_NAMES = new Set(['thin', 'hairline', 'extra-light', 'ultra-light', 'light', 'normal', 'regular', 'book',
+  'medium', 'semi-bold', 'demi-bold', 'bold', 'extra-bold', 'ultra-bold', 'black', 'heavy', 'extra-black', 'ultra-black']);
+const isNum = (n) => typeof n === 'number' && Number.isFinite(n);
+const unitObj = (v, units) => v && typeof v === 'object' && !Array.isArray(v) && isNum(v.value) && units.includes(v.unit);
+// pre-2025.10 string forms: still common, reported as legacy-format, not as a broken value
+const LEGACY_SHAPE = {
+  color: (v) => typeof v === 'string' && (/^#[0-9a-fA-F]{3,8}$/.test(v.trim()) || /^(rgb|rgba|hsl|hsla)\(/.test(v.trim()) || /^[a-zA-Z]+$/.test(v.trim())),
   dimension: (v) => typeof v === 'string' && /^-?[\d.]+(px|rem|em|%|vh|vw|pt|pc|in|cm|mm|ex|ch)?$/.test(v.trim().replace(/\s+/g, '')),
   duration: (v) => typeof v === 'string' && /^-?[\d.]+(ms|s)$/.test(v.trim()),
-  number: (v) => typeof v === 'number',
-  fontWeight: (v) => typeof v === 'number' || (typeof v === 'string' && /^(thin|extralight|light|normal|medium|semibold|bold|extrabold|black|-?[\d.]+)$/i.test(v.trim())),
-  fontFamily: (v) => typeof v === 'string' || Array.isArray(v),
-  cubicBezier: (v) => Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === 'number'),
-  gradient: (v) => Array.isArray(v), shadow: (v) => typeof v === 'object' && v !== null,
-  image: (v) => typeof v === 'string', link: (v) => typeof v === 'string',
+};
+// type → value-shape predicate (value already alias-resolved)
+// 2025.10 value shapes (Format Module §8-9, Color Module §4)
+const VALUE_SHAPE = {
+  color: (v) => v && typeof v === 'object' && typeof v.colorSpace === 'string' && Array.isArray(v.components)
+    && v.components.length >= 3 && v.components.every((c) => isNum(c) || c === 'none')
+    && (v.alpha === undefined || (isNum(v.alpha) && v.alpha >= 0 && v.alpha <= 1))
+    && (v.hex === undefined || /^#[0-9a-fA-F]{6}$/.test(v.hex)),
+  dimension: (v) => unitObj(v, ['px', 'rem']),
+  duration: (v) => unitObj(v, ['ms', 's']),
+  number: (v) => isNum(v),
+  fontWeight: (v) => (isNum(v) && v >= 1 && v <= 1000) || (typeof v === 'string' && FONT_WEIGHT_NAMES.has(v)),
+  fontFamily: (v) => typeof v === 'string' || (Array.isArray(v) && v.every((x) => typeof x === 'string')),
+  cubicBezier: (v) => Array.isArray(v) && v.length === 4 && v.every(isNum) && v[0] >= 0 && v[0] <= 1 && v[2] >= 0 && v[2] <= 1,
+  gradient: (v) => Array.isArray(v), shadow: (v) => (Array.isArray(v) || (typeof v === 'object' && v !== null)),
+  strokeStyle: (v) => typeof v === 'string' || (typeof v === 'object' && v !== null),
+  border: (v) => typeof v === 'object' && v !== null, transition: (v) => typeof v === 'object' && v !== null,
+  typography: (v) => typeof v === 'object' && v !== null,
 };
 function shapeOk(type, value) {
   const f = VALUE_SHAPE[type];
   if (!f) return true;
   try { return !!f(value); } catch { return false; }
+}
+function legacyShape(type, value) {
+  const f = LEGACY_SHAPE[type];
+  try { return !!(f && f(value)); } catch { return false; }
 }
 
 function tokensMain(file, themeNames) {
@@ -206,7 +228,7 @@ function tokensMain(file, themeNames) {
         const t = v.$type || type || null;
         if (t && !DTCG_TYPES.has(t) && !String(t).startsWith('com')) problems.push({ severity: 'P2', code: 'unknown-type', where: key, detail: `$type "${t}" is not a DTCG type` });
         let entry = flat.get(key);
-        if (!entry) { entry = { values: {}, type: t, desc: v.$description || '', deprecated: !!(v.$extensions && v.$extensions.deprecated) }; flat.set(key, entry); }
+        if (!entry) { entry = { values: {}, type: t, desc: v.$description || '', deprecated: !!(v.$deprecated || (v.$extensions && v.$extensions.deprecated)) }; flat.set(key, entry); }
         if (theme) entry.values[theme] = v.$value; else entry.values.__default = v.$value;
         if (!entry.type && t) entry.type = t;
         if (!theme) { // same leaf name on two different shared tokens → aliasing preferred
@@ -256,8 +278,12 @@ function tokensMain(file, themeNames) {
         continue;
       }
       if (aliasRe(raw) !== null) stats.aliases++;
-      if (entry.type && !String(entry.type).startsWith('com') && !shapeOk(entry.type, r.value))
-        prob('P1', 'type-mismatch', key, `$type ${entry.type} but resolved value ${JSON.stringify(r.value).slice(0, 60)} has wrong shape`);
+      if (entry.type && !String(entry.type).startsWith('com') && !shapeOk(entry.type, r.value)) {
+        if (legacyShape(entry.type, r.value))
+          prob('P3', 'legacy-format', key, `$type ${entry.type} uses a pre-2025.10 string value ${JSON.stringify(r.value).slice(0, 40)}; DTCG 2025.10 requires ${entry.type === 'color' ? '{colorSpace, components, alpha?, hex?}' : '{value, unit}'}`);
+        else
+          prob('P1', 'type-mismatch', key, `$type ${entry.type} but resolved value ${JSON.stringify(r.value).slice(0, 60)} has wrong shape`);
+      }
       perTheme[th] = r.value;
     }
     resolved[key] = { type: entry.type, themes: perTheme };
