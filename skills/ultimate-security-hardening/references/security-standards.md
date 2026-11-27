@@ -1,6 +1,8 @@
 # Security standards registry (probe before citing)
 
-Verified 2026-11-14 against official OWASP/NIST/MITRE/CISA/FIRST sources.
+Verified 2026-11-14 against official OWASP/NIST/MITRE/CISA/FIRST sources; re-verified
+2026-11-27 from the primary sources (OWASP GitHub repos for Top 10 / ASVS / WSTG,
+cwe.mitre.org, csrc.nist.gov, first.org, CycloneDX/specification releases).
 Stable = publishable baseline; Draft/RC = label explicitly, never silently
 mix into findings. Re-verify on every skill update; link + version per row.
 
@@ -17,7 +19,7 @@ mix into findings. Re-verify on every skill update; link + version per row.
 | CISA KEV Catalog | rolling | Stable (rolling) | https://www.cisa.gov/known-exploited-vulnerabilities-catalog |
 | FIRST EPSS | rolling | Stable (rolling) | https://www.first.org/epss/ |
 | CVSS | 4.0 (3.1 legacy) | Stable | https://www.first.org/cvss/ |
-| OWASP CycloneDX | 1.6 spec | Stable | https://cyclonedx.org/ |
+| OWASP CycloneDX | 1.7 spec (1.7.2 patch, 2026-09-17; 1.7 since 2025-10-21; 1.6 still common in tool output) | Stable | https://cyclonedx.org/ · github.com/CycloneDX/specification |
 
 ## OWASP Top 10:2025 — full coverage map (audit MUST cover all ten)
 
@@ -37,10 +39,31 @@ mix into findings. Re-verify on every skill update; link + version per row.
 ## ASVS 5.0.0 usage
 
 ASVS is the verification requirement set: each audit module maps to ASVS
-chapters (V2 auth, V3 config, V4 crypto, V5 input validation, V6 errors
-& logging, V7 data, V11 business logic, V14 files, V18 mobile, etc. — read
-the live TOC, chapter numbering changed across versions). Use ASVS levels
-as depth dials: L1 = quick audit, L2 = full audit, L3 = critical systems.
+chapters. ASVS 5.0.0 (released 2025-05-30) renumbered everything; do not reuse
+4.0.3 numbers. The 5.0 chapters (from the OWASP/ASVS repository, `5.0/en`):
+
+| Chapter | Topic | Audit module |
+|---|---|---|
+| V1 | Encoding and Sanitization | §C Injection, §D XSS |
+| V2 | Validation and Business Logic | §C, business-logic checks |
+| V3 | Web Frontend Security | §D XSS, §E browser/CSRF, frontend-security.md |
+| V4 | API and Web Service | §F API |
+| V5 | File Handling | uploads, §C path handling |
+| V6 | Authentication | §A Authentication |
+| V7 | Session Management | §A sessions |
+| V8 | Authorization | §B Authorization |
+| V9 | Self-contained Tokens | §A/§B JWT |
+| V10 | OAuth and OIDC | §A federated auth |
+| V11 | Cryptography | §H Cryptography |
+| V12 | Secure Communication | §I TLS/headers |
+| V13 | Configuration | §I Config Hardening |
+| V14 | Data Protection | §G secrets, data handling |
+| V15 | Secure Coding and Architecture | design review, dependencies |
+| V16 | Security Logging and Error Handling | §J Errors/Logging |
+| V17 | WebRTC | only if the app uses WebRTC |
+
+There is no mobile chapter: mobile apps use OWASP MASVS. Use ASVS levels as depth
+dials: L1 = quick audit, L2 = full audit, L3 = critical systems.
 
 ## WSTG 4.2 usage
 

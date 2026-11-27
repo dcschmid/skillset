@@ -1,4 +1,4 @@
-# Authentication & Authorization deep checks (modules §A–§B, ASVS V2/V4.1)
+# Authentication & Authorization deep checks (modules §A–§B, ASVS 5.0 V6–V10)
 
 `audit-modules.md` §A/§B is the checklist; this file is the judgment layer
 for the tricky calls. Framework skills own idioms; this skill owns the

@@ -2,14 +2,14 @@
 
 ## Contents
 
-- §A Authentication (OWASP A07; ASVS V2/V6; CWE-287/384/521/613)
-- §B Authorization (OWASP A01; ASVS V4.1; CWE-639/862/863/915)
+- §A Authentication (OWASP A07; ASVS 5.0 V6/V7; CWE-287/384/521/613)
+- §B Authorization (OWASP A01; ASVS 5.0 V8; CWE-639/862/863/915)
 - §C Injection (OWASP A05; WSTG-inp-01..; CWE-89/77/74/502/611/98/22)
 - §D XSS (OWASP A05; WSTG-CLNT-01..; CWE-79/116)
 - §E Browser / CSRF / headers (WSTG-CLNT/SESS; CWE-352/1021/942)
-- §F API security (API Top 10 2023; ASVS V5)
+- §F API security (API Top 10 2023; ASVS 5.0 V4)
 - §G Secrets management (CWE-798/312/540)
-- §H Cryptography (OWASP A04; ASVS V6; CWE-326/327/324/312/330)
+- §H Cryptography (OWASP A04; ASVS 5.0 V11; CWE-326/327/324/312/330)
 - §I Configuration hardening (OWASP A02; CWE-1188/16)
 - §J Error handling & logging (OWASP A09/A10; CWE-703/778/1009)
 
@@ -18,7 +18,7 @@ Every check emits: category · file:line · evidence · severity · CWE ·
 OWASP id · fix · auto-fixable? · verification. WSTG section cited where a
 generic test exists. Confirm via source before claiming (SKILL.md rule 1).
 
-## §A Authentication (OWASP A07; ASVS V2/V6; CWE-287/384/521/613)
+## §A Authentication (OWASP A07; ASVS 5.0 V6/V7; CWE-287/384/521/613)
 
 | Check | Look for | Confirm by | Fix class |
 |---|---|---|---|
@@ -37,7 +37,7 @@ generic test exists. Confirm via source before claiming (SKILL.md rule 1).
 Regression tests to author: valid login passes; expired/invalid token
 rejected; re-login rotates session id; reset token single-use.
 
-## §B Authorization (OWASP A01; ASVS V4.1; CWE-639/862/863/915)
+## §B Authorization (OWASP A01; ASVS 5.0 V8; CWE-639/862/863/915)
 
 | Check | Look for | Confirm by |
 |---|---|---|
@@ -110,7 +110,7 @@ that break a working API client.
 Fix class: header config = SAFE if framework-supported, REVIEW when proxy/
 CDN owned. Verify via response headers in tests/re-scan.
 
-## §F API security (API Top 10 2023; ASVS V5)
+## §F API security (API Top 10 2023; ASVS 5.0 V4)
 
 | Check | Smell / gap | Fix |
 |---|---|---|
@@ -144,7 +144,7 @@ Secret lifecycle (never break these):
 7. judge history residue (rewrite only with approval) → 8. re-scan clean.
 Committed-but-pushed secret ⇒ rotation REQUIRED even after code fix.
 
-## §H Cryptography (OWASP A04; ASVS V6; CWE-326/327/324/312/330)
+## §H Cryptography (OWASP A04; ASVS 5.0 V11; CWE-326/327/324/312/330)
 
 Check: legacy hashes/ciphers (md5/sha1 for integrity, DES/RC4, ECB),
 `Math.random`/`rand()` for tokens/keys, hardcoded keys/IVs, TLS (min 1.2,

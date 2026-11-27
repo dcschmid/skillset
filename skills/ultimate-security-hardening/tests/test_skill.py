@@ -99,5 +99,13 @@ with tempfile.TemporaryDirectory() as td:
                        capture_output=True, text=True)
     check("invalid report fails", r.returncode == 1)
 
+# --- standards re-verified 2026-11-27 against the publishers' sources ---
+_std = (ROOT / "references" / "security-standards.md").read_text(encoding="utf-8")
+_mod = (ROOT / "references" / "audit-modules.md").read_text(encoding="utf-8")
+check("asvs5-chapter-map", "| V6 | Authentication |" in _std and "| V8 | Authorization |" in _std and "| V11 | Cryptography |" in _std)
+check("asvs5-no-4x-numbers-in-modules", "ASVS V2/V6" not in _mod and "ASVS V4.1" not in _mod and "ASVS 5.0 V8" in _mod)
+check("asvs5-no-mobile-chapter", "There is no mobile chapter" in _std)
+check("cyclonedx-1.7", "| OWASP CycloneDX | 1.7 spec" in _std)
+
 print(f"\nVERDICT {'PASS' if fail == 0 else 'FAIL'} ({ok} ok / {fail} fail)")
 sys.exit(0 if fail == 0 else 1)
