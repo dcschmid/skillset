@@ -1,4 +1,10 @@
-# Standards & live-probed versions (probe date 2026-11-14; npm rows re-probed 2026-11-27, release notes read for the four that changed)
+# Standards & live-probed versions (probe date 2026-11-14, npm registry + engine CLIs on this machine)
+
+Re-probed 2026-11-27, release notes read: astro, next-intl, vue-i18n, @nuxtjs/i18n
+(updated below); svelte-i18n is unchanged. **Not re-probed, known to have moved:**
+i18next, react-i18next and intl-messageformat are older than npm `latest` (27.2.10 /
+18.0.3 / 12.2.1 on 2026-11-27; changelogs not read). Treat those three rows as stale and
+read the project's lockfile.
 
 ## Library baselines (npm `latest` at probe time — RE-PROBE against the project lockfile before use)
 | lib | version | role |
