@@ -12,6 +12,14 @@ const KNOWN = new Set(['Article','BlogPosting','NewsArticle','Organization','Loc
   'ImageObject','SoftwareApplication','FAQPage','HowTo','Question','Answer','SiteNavigationElement','Course','Recipe',
   'MedicalWebPage','JobPosting','PostalAddress','GeoCoordinates','SearchAction','ReadAction','ViewAction']);
 
+// Google Search features that no longer appear (Search Central changelog, checked 2026-11-27).
+// The markup stays valid schema.org and may help other consumers; it earns no Google rich result.
+const RETIRED_GOOGLE = {
+  FAQPage: 'FAQ rich results no longer appear in Google Search since 2026-05-07 (docs removed 2026-06)',
+  HowTo: 'HowTo rich results are deprecated in Google Search (since 2023)',
+  Quiz: 'practice problem rich results are no longer shown (removed in the 2025 simplification)',
+};
+
 const TYPES_URL = new Set(['WebPage','WebSite','ImageObject','VideoObject','PostalAddress','GeoCoordinates','Person','Organization']);
 
 /** @returns {{tiers:Object, issues:Array, nodes:Array}} */
@@ -27,12 +35,15 @@ export function validateSchemaHtml(html) {
       const t = n['@type'];
       const list = Array.isArray(t) ? t : [t];
       for (const ty of list.filter(Boolean)) {
+        if (RETIRED_GOOGLE[ty]) issues.push({ tier: 'google-conform', level: 'warn', message: `${ty}: ${RETIRED_GOOGLE[ty]}; keep only if another consumer needs it`, path });
         if (!KNOWN.has(ty)) issues.push({ tier: 'valid-schema', level: 'warn', message: `type "${ty}" outside curated set (schema.org hosts 800+; verify at schema.org)`, path });
       }
       if (n.url && typeof n.url === 'string' && !/^https?:\/\//.test(n.url))
         issues.push({ tier: 'valid-schema', level: 'error', message: `url not absolute: ${n.url}`, path });
       if (n.datePublished && n.dateModified && new Date(n.dateModified) < new Date(n.datePublished))
         issues.push({ tier: 'google-conform', level: 'warn', message: 'dateModified < datePublished', path });
+      if (n['@type'] === 'WebSite' && n.potentialAction && JSON.stringify(n.potentialAction).includes('SearchAction'))
+        issues.push({ tier: 'google-conform', level: 'warn', message: 'WebSite SearchAction: the sitelinks search box is no longer shown in Google Search (retired 2024-11); the markup does no harm but earns nothing there', path });
       if (n['@type'] === 'BreadcrumbList' && !Array.isArray(n.itemListElement))
         issues.push({ tier: 'valid-schema', level: 'error', message: 'BreadcrumbList without itemListElement array', path });
       if ((n['@type'] === 'Organization' || n['@type'] === 'LocalBusiness')) {

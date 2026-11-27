@@ -19,6 +19,15 @@ export default function (t) {
     assert.equal(v.tiers['valid-schema'], false);
     assert.ok(validateSchemaHtml('<script type="application/ld+json">{"@type":"Organization","name":"X","url":"/rel"}</script>').issues.some((i) => i.tier === 'valid-schema'));
   });
+  t('schema: retired Google rich results warn but stay valid schema', () => {
+    const faq = validateSchemaHtml('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[]}</script>');
+    assert.ok(faq.issues.some((i) => i.tier === 'google-conform' && /FAQ rich results no longer appear/.test(i.message)));
+    assert.equal(faq.tiers['valid-schema'], true);
+    const site = validateSchemaHtml('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://x.test","potentialAction":{"@type":"SearchAction","target":"https://x.test/?q={q}","query-input":"required name=q"}}</script>');
+    assert.ok(site.issues.some((i) => /sitelinks search box is no longer shown/.test(i.message)));
+    const org = validateSchemaHtml('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"X","url":"https://x.test"}</script>');
+    assert.ok(!org.issues.some((i) => /no longer|deprecated|retired/.test(i.message)));
+  });
   t('content cross-check flags invisible headline', () => {
     const html = '<script type="application/ld+json">{"@type":"Organization","name":"A claim that never appears in the visible copy of this page","url":"https://x.test"}</script><p>short copy</p>';
     const cross = crossCheckContent(html, 'short copy');

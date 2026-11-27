@@ -18,9 +18,22 @@ Three verdict tiers, never collapsed (schema.mjs):
 | Event | name, startDate, location |
 | Product | name, description (+offers for price snippet) |
 | VideoObject | name, uploadDate, thumbnailUrl |
-| WebSite/WebPage | url (+SearchAction for sitelinks searchbox) |
+| WebSite/WebPage | url (no SearchAction needed: the sitelinks search box is retired) |
 Full curated set in `schema.mjs KNOWN`; schema.org has 800+ — unknown types
 warn, not error.
+
+## Retired Google rich results (Search Central changelog, checked 2026-11-27)
+
+Valid schema.org, but no rich result in Google Search any more. Do not add them for
+Google; keep existing markup only if another consumer uses it, and say so.
+- **FAQ** (`FAQPage`): no longer shown since 2026-05-07; documentation removed in 2026-06.
+- **HowTo**: deprecated in 2023.
+- **Sitelinks search box** (`WebSite` + `SearchAction`): retired in 2024-11.
+- **Practice problem** (`Quiz`): removed in Google's 2025 results simplification.
+The current list is Google's search gallery
+(developers.google.com/search/docs/appearance/structured-data/search-gallery); check
+it and the changelog (developers.google.com/search/updates) before recommending a
+rich result. `scripts/lib/schema.mjs` warns on the types above.
 
 ## Rules
 - JSON-LD preferred, in <head> or body; one block per entity is fine;
