@@ -13,7 +13,8 @@
   },
   {
     "query": "snapshot the accessibility tree of the pricing page and tell me which buttons have no names",
-    "should_trigger": true
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
   },
   {
     "query": "write a Playwright test suite with page objects for our checkout flow, to run in CI",

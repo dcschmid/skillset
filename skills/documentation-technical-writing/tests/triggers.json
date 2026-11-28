@@ -1,0 +1,37 @@
+[
+  {
+    "query": "our README is outdated since we moved from npm to pnpm. check that every command in it actually works and fix it",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "write an ADR for choosing PostgreSQL over MongoDB for the billing service",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "audit our docs folder for broken links, missing install steps and drift from the code after the last release",
+    "should_trigger": true
+  },
+  {
+    "query": "write developer docs for our REST API: getting started, authentication and error handling",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "write a 900-word article about how housing cooperatives work, with sources",
+    "should_trigger": false
+  },
+  {
+    "query": "make this paragraph sound less like AI wrote it, keep the facts",
+    "should_trigger": false
+  },
+  {
+    "query": "write a short story about a lighthouse keeper",
+    "should_trigger": false
+  },
+  {
+    "query": "rename the variable x to count in this function",
+    "should_trigger": false
+  }
+]

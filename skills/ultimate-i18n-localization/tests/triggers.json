@@ -1,0 +1,36 @@
+[
+  {
+    "query": "add German and French to our Next.js app with next-intl: find hardcoded strings and set up the catalogs",
+    "should_trigger": true
+  },
+  {
+    "query": "audit our translation files for missing keys, placeholder mismatches and broken plural forms across locales",
+    "should_trigger": true
+  },
+  {
+    "query": "our Arabic layout is broken: icons and padding don't mirror. fix the RTL support",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "validate hreflang and canonical tags for our en, de and fr site",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "translate this one paragraph from German to English",
+    "should_trigger": false
+  },
+  {
+    "query": "improve the tone of our English homepage copy",
+    "should_trigger": false
+  },
+  {
+    "query": "add a dark mode to the app",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for a date helper",
+    "should_trigger": false
+  }
+]

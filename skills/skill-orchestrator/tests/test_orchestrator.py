@@ -413,6 +413,16 @@ homepage: https://x.dev
                     [{"query": "a", "should_trigger": True, "files": {"src/x.ts": "export {}"}},
                      {"query": "b", "should_trigger": False}]))
                 self.assertIsNone(seen[-1])
+                proj = Path(td) / "skills" / "alpha" / "tests" / "trigger-project" / "src"
+                proj.mkdir(parents=True)
+                (proj / "app.js").write_text("// shared")
+                seen.clear()
+                with mock.patch.object(evaluator, "run_trigger_query", keeps_files):
+                    evaluator.run_trigger_evals(Path(td), "alpha")
+                self.assertEqual(seen[0], {"src/app.js": "// shared", "src/x.ts": "export {}"})  # case adds to the project
+                self.assertEqual(seen[-1], {"src/app.js": "// shared"})
+                import shutil as _sh
+                _sh.rmtree(Path(td) / "skills" / "alpha" / "tests" / "trigger-project")
                 for bad_files in ({"../x": "y"}, {"/abs": "y"}, {"a": 1}, ["a"]):
                     (f / "triggers.json").write_text(_json.dumps(
                         [{"query": "a", "should_trigger": True, "files": bad_files},

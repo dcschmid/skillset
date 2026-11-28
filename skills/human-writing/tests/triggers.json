@@ -1,0 +1,37 @@
+[
+  {
+    "query": "this paragraph reads like ChatGPT wrote it. make it sound like a person while keeping every fact: 'In today's fast-paced digital landscape, seamless collaboration is key to unlocking your team's potential.'",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "Bitte überarbeite diesen Text für unsere Website, er klingt nach Werbesprech: 'Wir bieten innovative Lösungen für Ihren nachhaltigen Erfolg.'",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "audit the copy of our homepage for filler and generic phrases and tell me what to cut",
+    "should_trigger": true
+  },
+  {
+    "query": "rewrite this email so it is shorter and warmer but keeps the deadline and the price: 'Dear customer, we hereby inform you that the offer of 499 EUR expires on Friday.'",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "write a Python script that counts the words in a text file",
+    "should_trigger": false
+  },
+  {
+    "query": "plan the arcs of a 24-chapter fantasy novel",
+    "should_trigger": false
+  },
+  {
+    "query": "research and write an article on rootless Podman with sources",
+    "should_trigger": false
+  },
+  {
+    "query": "translate the app's UI strings into French and Spanish with plural forms",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "query": "build a low-poly 3D model of this character concept art in Blender and export a GLB for Defold",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a front and a side drawing of a go-kart. model it low-poly in Blender with a 2500 triangle budget",
+    "should_trigger": true
+  },
+  {
+    "query": "refine my existing Blender scene toward the reference image, the proportions are off",
+    "should_trigger": true
+  },
+  {
+    "query": "prepare this Blender asset for Godot: apply scale, check normals and export glTF with +Y up",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "validate this GLB's materials and texture compression for mobile",
+    "should_trigger": false
+  },
+  {
+    "query": "draw a pixel-art version of the character",
+    "should_trigger": false
+  },
+  {
+    "query": "write a Blender add-on that renames objects in bulk",
+    "should_trigger": false
+  },
+  {
+    "query": "render a product photo of a mug using AI",
+    "should_trigger": false
+  }
+]

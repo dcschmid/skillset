@@ -1,0 +1,36 @@
+[
+  {
+    "query": "audit this codebase for technical debt: duplication, dead code, complexity hotspots. read-only, give me a ranked report",
+    "should_trigger": true
+  },
+  {
+    "query": "refactor the OrderService class without changing behavior and verify each step with the existing tests",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "find circular dependencies and module boundary violations in our monorepo",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "verify my changes before merge: lint, typecheck and tests, compared against the baseline",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the bug where the invoice total is off by one cent",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR for security issues",
+    "should_trigger": false
+  },
+  {
+    "query": "design the database schema for a booking system",
+    "should_trigger": false
+  },
+  {
+    "query": "write release notes for version 2.3",
+    "should_trigger": false
+  }
+]

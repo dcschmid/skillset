@@ -1,0 +1,37 @@
+[
+  {
+    "query": "double-clicking 'Place order' creates two orders. reproduce it, write a failing test, fix it and retest",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "set up Vitest and Playwright for our web app: unit, integration and end-to-end, with a CI pipeline",
+    "should_trigger": true
+  },
+  {
+    "query": "our E2E tests are flaky: they pass locally and fail every third run in CI. diagnose it",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "define a test strategy for a new checkout feature: what to test at which level and where the coverage gaps are",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "open the site in a real browser and take a screenshot of the pricing page",
+    "should_trigger": false
+  },
+  {
+    "query": "design the database schema for a booking system",
+    "should_trigger": false
+  },
+  {
+    "query": "refactor this class for readability",
+    "should_trigger": false
+  },
+  {
+    "query": "write the docs for our deployment process",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "query": "my CharacterBody2D slides on slopes and jitters when standing on moving platforms. fix the movement code in GDScript",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "set up headless GUT tests and a CI export for our Godot 4 project",
+    "should_trigger": true
+  },
+  {
+    "query": "implement a save and load system with versioned resources for my Godot RPG",
+    "should_trigger": true
+  },
+  {
+    "query": "convert my Godot 3 project to Godot 4: what breaks in the scenes and scripts?",
+    "should_trigger": true
+  },
+  {
+    "query": "my Defold GUI nodes don't scale on window resize",
+    "should_trigger": false
+  },
+  {
+    "query": "write a Unity C# script for camera shake",
+    "should_trigger": false
+  },
+  {
+    "query": "explain A* pathfinding in general",
+    "should_trigger": false
+  },
+  {
+    "query": "create a pixel-art character sprite sheet",
+    "should_trigger": false
+  }
+]

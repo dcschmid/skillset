@@ -365,6 +365,21 @@ def skills_with_triggers(root) -> list[str]:
     return sorted(d.name for d in base.iterdir() if (d / "tests" / "triggers.json").is_file())
 
 
+def _project_files(root, skill_id: str) -> dict:
+    """Text files of `tests/trigger-project/`, written into every case's sandbox so a
+    request about "our API" finds an API instead of an empty directory."""
+    base = Path(root) / "skills" / skill_id / "tests" / "trigger-project"
+    out = {}
+    if base.is_dir():
+        for f in sorted(base.rglob("*")):
+            if f.is_file():
+                try:
+                    out[f.relative_to(base).as_posix()] = f.read_text(encoding="utf-8")
+                except (OSError, UnicodeDecodeError):
+                    continue
+    return out
+
+
 def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
     cases, err = load_triggers(root, skill_id)
     if err:
@@ -373,11 +388,13 @@ def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
         return [TestResult("trigger-eval", f"{skill_id}:triggers", "UNAVAILABLE",
                            "needs the claude CLI (stream-json tool events)")]
     res: list[TestResult] = []
+    shared = _project_files(root, skill_id)
     for i, c in enumerate(cases, 1):
+        case_files = {**shared, **(c.get("files") or {})} or None
         outcomes, unexpected = [], ""
         for _ in range(max(1, runs)):
             trace: list = []
-            o = run_trigger_query(c["query"], skill_id, trace=trace, files=c.get("files"))
+            o = run_trigger_query(c["query"], skill_id, trace=trace, files=case_files)
             outcomes.append(o)
             if o is not c["should_trigger"] and not unexpected:
                 unexpected = " → ".join(trace)

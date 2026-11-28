@@ -1,0 +1,37 @@
+[
+  {
+    "query": "my agent keeps calling the same search tool five times in a row with identical arguments and never converges. how do I detect and stop that loop?",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "audit our MCP tool definitions: the descriptions are vague and the agent picks the wrong tool about half the time. what should change?",
+    "should_trigger": true
+  },
+  {
+    "query": "we want to benchmark our coding agent before and after a prompt change on 20 recorded tasks. how do we set that up without fooling ourselves?",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "check whether untrusted web page content can inject instructions into our agent through tool results",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "write a Python function that retries an HTTP request with exponential backoff",
+    "should_trigger": false
+  },
+  {
+    "query": "which of our skills should I use to review an accessible Astro site?",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how attention works in transformer models",
+    "should_trigger": false
+  },
+  {
+    "query": "set up CI so our unit tests run on every pull request",
+    "should_trigger": false
+  }
+]

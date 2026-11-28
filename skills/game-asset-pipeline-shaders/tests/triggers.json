@@ -1,0 +1,36 @@
+[
+  {
+    "query": "our GLB exports from Blender import into Godot with black textures. validate the glTF and the material setup",
+    "should_trigger": true
+  },
+  {
+    "query": "pick texture compression for a mobile 3D game with albedo, normal and ORM maps: BC7, ASTC or ETC2?",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "review this fragment shader for cost on mobile GPUs, it samples 8 textures per pixel",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "set up a headless CI check that fails when an asset exceeds our VRAM budget",
+    "should_trigger": true
+  },
+  {
+    "query": "model a low-poly kart in Blender from this concept art",
+    "should_trigger": false
+  },
+  {
+    "query": "write background music for a boss fight",
+    "should_trigger": false
+  },
+  {
+    "query": "implement player movement with coyote time in Godot",
+    "should_trigger": false
+  },
+  {
+    "query": "write a README for the asset repository",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "query": "my Defold collection proxy loads but the GUI stays black. how do I debug the render script?",
+    "should_trigger": true
+  },
+  {
+    "query": "implement a save system in Lua for my Defold game that survives app updates",
+    "should_trigger": true
+  },
+  {
+    "query": "how do I build a Defold project for HTML5 with bob.jar from CI?",
+    "should_trigger": true
+  },
+  {
+    "query": "add split-screen local multiplayer to my Defold racing game",
+    "should_trigger": true
+  },
+  {
+    "query": "my Godot scene tree loses signal connections after reloading a scene, why?",
+    "should_trigger": false
+  },
+  {
+    "query": "convert this Lua script to Python",
+    "should_trigger": false
+  },
+  {
+    "query": "write a GLSL water shader for a Three.js scene",
+    "should_trigger": false
+  },
+  {
+    "query": "compress textures for a mobile game using ASTC",
+    "should_trigger": false
+  }
+]

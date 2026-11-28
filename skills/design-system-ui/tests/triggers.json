@@ -1,0 +1,35 @@
+[
+  {
+    "query": "we have 14 slightly different blues and 6 button variants across the app. audit it and propose design tokens",
+    "should_trigger": true
+  },
+  {
+    "query": "set up DTCG design tokens for color, spacing and radius and generate CSS custom properties from them",
+    "should_trigger": true
+  },
+  {
+    "query": "dark mode is broken in half our components: some hardcode white backgrounds. find them and migrate to semantic tokens",
+    "should_trigger": true
+  },
+  {
+    "query": "document our Button component for the component library: variants, states and usage rules",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "make the hero section of our landing page more distinctive, it looks like every other SaaS site",
+    "should_trigger": false
+  },
+  {
+    "query": "audit our site's keyboard navigation and focus order",
+    "should_trigger": false
+  },
+  {
+    "query": "implement the settings page from this Figma frame",
+    "should_trigger": false
+  },
+  {
+    "query": "write a CSS animation for a loading spinner",
+    "should_trigger": false
+  }
+]

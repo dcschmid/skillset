@@ -1,0 +1,36 @@
+[
+  {
+    "query": "audit my skill collection: which skills have broken frontmatter, overlapping descriptions or unreachable references?",
+    "should_trigger": true
+  },
+  {
+    "query": "which of our skills should I use for building an accessible Astro site with good SEO?",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "is the skill 'ci-triage' valid, and how good is its description? score it",
+    "should_trigger": true
+  },
+  {
+    "query": "check how many description characters all our skills add to the context on every turn",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "review my pull request for bugs",
+    "should_trigger": false
+  },
+  {
+    "query": "which JavaScript framework should I use for a small blog?",
+    "should_trigger": false
+  },
+  {
+    "query": "benchmark my agent's tool-call loop behavior before and after a prompt change",
+    "should_trigger": false
+  },
+  {
+    "query": "summarize this meeting transcript",
+    "should_trigger": false
+  }
+]

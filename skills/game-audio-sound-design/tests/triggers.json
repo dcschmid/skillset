@@ -1,0 +1,35 @@
+[
+  {
+    "query": "generate 12 footstep sounds on gravel for our game and check that none of them clip",
+    "should_trigger": true
+  },
+  {
+    "query": "audit our game's audio files: find silent, clipping or corrupted sounds and report loudness per file",
+    "should_trigger": true
+  },
+  {
+    "query": "design an adaptive music system: a calm exploration layer that crossfades into combat",
+    "should_trigger": true
+  },
+  {
+    "query": "add separate music, SFX and voice volume sliders and captions for accessibility to our Godot game",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "convert our PNG sprites into a texture atlas",
+    "should_trigger": false
+  },
+  {
+    "query": "write a podcast script about the history of game audio",
+    "should_trigger": false
+  },
+  {
+    "query": "fix a memory leak in our Defold collision code",
+    "should_trigger": false
+  },
+  {
+    "query": "transcribe this meeting recording into notes",
+    "should_trigger": false
+  }
+]

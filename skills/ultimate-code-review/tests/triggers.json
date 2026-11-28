@@ -1,0 +1,37 @@
+[
+  {
+    "query": "review my branch against main on bugs, security, tests and performance and give me findings with severity",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "code review the staged changes only, report findings but don't fix anything",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "gate this merge: review the PR and tell me whether it should block",
+    "should_trigger": true
+  },
+  {
+    "query": "audit this diff for compliance with the ticket description I will paste",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "refactor this module to reduce its complexity",
+    "should_trigger": false
+  },
+  {
+    "query": "write tests for the payment module",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what this function does",
+    "should_trigger": false
+  },
+  {
+    "query": "address the review comments on my pull request",
+    "should_trigger": false
+  }
+]

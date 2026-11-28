@@ -1,0 +1,37 @@
+[
+  {
+    "query": "do a security audit of our Express API: auth, injection, secrets, dependencies and headers. report findings by severity",
+    "should_trigger": true
+  },
+  {
+    "query": "we got a Dependabot alert for a critical CVE in lodash. what is our exposure and how do we fix it?",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "harden our Docker image and Kubernetes manifests: non-root, read-only filesystem, no secrets in env",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "check our OAuth login flow for CSRF, open redirect and token storage problems",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "make the login page accessible for screen readers",
+    "should_trigger": false
+  },
+  {
+    "query": "optimize the performance of a slow SQL query",
+    "should_trigger": false
+  },
+  {
+    "query": "write a README section on how to contribute",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a dark mode toggle",
+    "should_trigger": false
+  }
+]

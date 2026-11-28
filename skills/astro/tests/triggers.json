@@ -1,0 +1,34 @@
+[
+  {
+    "query": "build a portfolio site with Astro: a home page, a projects grid from a content collection, and a blog with RSS",
+    "should_trigger": true
+  },
+  {
+    "query": "our Astro site takes 9 minutes to build. how do we speed it up and which pages could be rendered on demand instead?",
+    "should_trigger": true
+  },
+  {
+    "query": "migrate our Astro 5 project to the current major version and tell me what breaks",
+    "should_trigger": true
+  },
+  {
+    "query": "add an island with client:visible for a comment widget in our Astro blog layout",
+    "should_trigger": true
+  },
+  {
+    "query": "build a React dashboard with the Next.js app router and server actions",
+    "should_trigger": false
+  },
+  {
+    "query": "set up a Godot 2D platformer project with a tilemap",
+    "should_trigger": false
+  },
+  {
+    "query": "write a SQL migration that adds a nullable column and backfills it safely",
+    "should_trigger": false
+  },
+  {
+    "query": "explain the difference between server-side rendering and static generation in general terms",
+    "should_trigger": false
+  }
+]

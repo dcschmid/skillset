@@ -1,7 +1,15 @@
 ---
 name: backend-api-engineering
 description: >
-  Backend and API engineering for new and existing projects in any stack. Use to create, audit, fix or optimize APIs, authentication, authorization, databases, migrations, architecture, background jobs and deployment. Reuse the project stack; verify changes with tests and measurements. Covers REST, GraphQL, gRPC, WebSocket, SQL and NoSQL; RFC 9457 errors, OpenAPI and expand-and-contract migrations. Hand deep security audits to ultimate-security-hardening, cross-cutting test strategy to ultimate-testing-qa and generic refactors to ultimate-code-quality-refactoring. Unverified behavior is NOT TESTED.
+  Engineers backends and APIs in any stack, for new and existing projects: reuses the
+  project's stack and verifies changes with tests and measurements. Use for ANY backend or
+  API task: designing endpoints, error formats and pagination, slow queries and N+1
+  problems, schema changes and zero-downtime migrations, authentication and token
+  handling, background jobs, deployment. Covers REST, GraphQL, gRPC, WebSocket, SQL and
+  NoSQL, RFC 9457 errors, OpenAPI and expand-and-contract migrations. Hand deep security
+  audits to ultimate-security-hardening, test strategy to ultimate-testing-qa and generic
+  refactors to ultimate-code-quality-refactoring. Unverified behavior is reported as NOT
+  TESTED.
 ---
 
 # Backend & API Engineering (universal)

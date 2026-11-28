@@ -1,0 +1,37 @@
+[
+  {
+    "query": "design the REST API for an invoicing service: resources, pagination, error format, and idempotency for payment creation",
+    "should_trigger": true
+  },
+  {
+    "query": "our /orders endpoint does N+1 queries and takes 3 seconds. find and fix it, we use PostgreSQL",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "plan a zero-downtime migration that splits the users.name column into first_name and last_name",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "add refresh-token rotation to our Express auth flow without logging everyone out",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+  },
+  {
+    "query": "style the login form so it looks less generic",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for a pure date-formatting helper",
+    "should_trigger": false
+  },
+  {
+    "query": "review my pull request diff for readability problems",
+    "should_trigger": false
+  },
+  {
+    "query": "optimize our landing page's Largest Contentful Paint",
+    "should_trigger": false
+  }
+]

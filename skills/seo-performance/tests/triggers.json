@@ -1,0 +1,36 @@
+[
+  {
+    "query": "our product pages are not being indexed and Search Console says 'Crawled, currently not indexed'. audit canonicals, sitemap and robots",
+    "should_trigger": true
+  },
+  {
+    "query": "LCP is 4.6 s on mobile on our homepage. find out why and what to fix",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "validate the JSON-LD on our recipe pages and check hreflang for the de and en versions",
+    "should_trigger": true,
+    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+  },
+  {
+    "query": "prepare a pre-release SEO check that we can wire into CI",
+    "should_trigger": true
+  },
+  {
+    "query": "make the homepage design less generic",
+    "should_trigger": false
+  },
+  {
+    "query": "check the checkout form for screen reader support",
+    "should_trigger": false
+  },
+  {
+    "query": "write a blog post about our product launch",
+    "should_trigger": false
+  },
+  {
+    "query": "set up Postgres connection pooling",
+    "should_trigger": false
+  }
+]
