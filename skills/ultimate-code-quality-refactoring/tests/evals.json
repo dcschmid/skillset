@@ -1,0 +1,9 @@
+[
+  {
+    "name": "autofix-risk-tier",
+    "prompt": "Use the ultimate-code-quality-refactoring skill. Which risk tier may it apply automatically, without asking? Answer with the tier name only.",
+    "expect_exact": [
+      "LOW"
+    ]
+  }
+]

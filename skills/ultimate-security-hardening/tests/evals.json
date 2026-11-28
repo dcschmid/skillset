@@ -1,0 +1,9 @@
+[
+  {
+    "name": "missing-scanner-status",
+    "prompt": "Use the ultimate-security-hardening skill. A scanner it needs is not installed. Which release status word does the skill report instead of PASS? One word.",
+    "expect_exact": [
+      "INCOMPLETE"
+    ]
+  }
+]

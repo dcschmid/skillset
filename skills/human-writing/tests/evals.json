@@ -1,0 +1,9 @@
+[
+  {
+    "name": "mode-letter-for-live-site-audit",
+    "prompt": "Use the human-writing skill. Which mode letter covers auditing a live website? Answer in the form 'Mode X' plus one short reason.",
+    "expect_exact": [
+      "Mode D"
+    ]
+  }
+]

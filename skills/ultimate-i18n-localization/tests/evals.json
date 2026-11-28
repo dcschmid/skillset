@@ -1,0 +1,9 @@
+[
+  {
+    "name": "stress-test-mode",
+    "prompt": "Use the ultimate-i18n-localization skill. Which of its modes stress-tests layouts with expanded accented text? Answer with the mode name only.",
+    "expect_exact": [
+      "PSEUDO"
+    ]
+  }
+]

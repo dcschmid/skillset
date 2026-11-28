@@ -1,0 +1,9 @@
+[
+  {
+    "name": "ai-look-scanner-script",
+    "prompt": "Use the design-authenticity skill. Which script does it ship to scan a project for AI-look candidates? Answer with the filename only.",
+    "expect_exact": [
+      "slop_scan.mjs"
+    ]
+  }
+]

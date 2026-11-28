@@ -1,0 +1,10 @@
+[
+  {
+    "name": "evidence-tiers",
+    "prompt": "Use the documentation-technical-writing skill. List the four evidence tiers it assigns to claims, comma-separated, nothing else.",
+    "expect_exact": [
+      "DOCUMENTED",
+      "PLAUSIBLE"
+    ]
+  }
+]

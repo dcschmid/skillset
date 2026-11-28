@@ -1,0 +1,10 @@
+[
+  {
+    "name": "six-review-axes",
+    "prompt": "Use the ultimate-code-review skill. List the six axes it reviews on, comma-separated, nothing else.",
+    "expect_exact": [
+      "Standards",
+      "Spec"
+    ]
+  }
+]

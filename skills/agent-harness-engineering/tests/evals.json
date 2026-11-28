@@ -1,0 +1,9 @@
+[
+  {
+    "name": "benchmark-verdicts",
+    "prompt": "Use the agent-harness-engineering skill. List the three verdicts of its before/after benchmark comparison, comma-separated, nothing else.",
+    "expect_exact": [
+      "NOT COMPARABLE"
+    ]
+  }
+]

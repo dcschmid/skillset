@@ -1,0 +1,12 @@
+[
+  {
+    "name": "four-finding-tiers",
+    "prompt": "Use the skill-orchestrator skill. Its audit labels each finding with a tier so that a valid Claude Code field is never a portable error. List the four tiers, comma-separated, nothing else.",
+    "expect_exact": [
+      "standard",
+      "host",
+      "repo",
+      "unknown"
+    ]
+  }
+]

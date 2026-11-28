@@ -1,0 +1,9 @@
+[
+  {
+    "name": "unrun-path-verdict",
+    "prompt": "Use the ultimate-testing-qa skill. What verdict does it give a code path that was never run? Answer with the verdict only.",
+    "expect_exact": [
+      "NOT TESTED"
+    ]
+  }
+]

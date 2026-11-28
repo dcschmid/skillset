@@ -1,0 +1,9 @@
+[
+  {
+    "name": "readonly-audit-script",
+    "prompt": "Use the astro skill. Which script does it ship to audit an Astro project read-only? Answer with the filename only.",
+    "expect_exact": [
+      "audit_astro_project.mjs"
+    ]
+  }
+]
