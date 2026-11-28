@@ -108,6 +108,29 @@
    repository-level file is unreachable. Personal or employer-internal overlays stay in
    the project itself (for example a git-ignored project skill), not in this repository.
 
+## Making small tasks load a skill (optional, Claude Code)
+
+A description routes broad requests, but for a concrete single-turn task ("fix the N+1 in /orders",
+"is this file over-engineered?") the agent often just does the work and never loads a skill. This is
+measured, and listed as `known_gap` in the affected `tests/triggers.json`. Wording does not fix it.
+
+`tools/claude-skill-check-hook.json` is an opt-in `UserPromptSubmit` hook that adds one sentence to
+every prompt: decide whether an installed skill fits, load it first if so, load none if not. It is
+not installed by `install-skills.sh`; merge it into the user or project `settings.json` yourself, or
+measure it without installing anything:
+
+```bash
+skills/skill-orchestrator/scripts/skill-orchestrator eval --skill backend-api-engineering --triggers --runs 2 --settings tools/claude-skill-check-hook.json
+```
+
+Measured 2026-11-28 with 2 runs per case, same tool with and without the hook: all 40 near-miss
+negatives still stayed at 0 loads; backend-api-engineering and lean-engineering gap cases moved from
+0/2 to 2/2 for 4 of 5 (the fifth lean case 1/2); `known_gap` cases then report KNOWN GAP CLOSED.
+Costs: about 60 tokens on every prompt, and the behaviour change applies to all your sessions.
+Only two skills were re-measured with the hook through the orchestrator; ultimate-security-hardening
+and ultimate-testing-qa moved less in an earlier, differently run test and are unconfirmed.
+Not measured: an equivalent hint in AGENTS.md or CLAUDE.md.
+
 ## Checklist
 
 - [ ] name == directory; frontmatter parses as YAML; description in third person,

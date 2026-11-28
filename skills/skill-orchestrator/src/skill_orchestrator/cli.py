@@ -101,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="run tests/evals.json of every skill that ships one")
     p.add_argument("--baseline", action="store_true",
                    help="also run each case with skills disabled (control)")
+    p.add_argument("--settings", help="with --triggers: a Claude Code settings file (hooks, etc.) "
+                   "passed to every run, to measure a setup instead of the bare description")
     p.add_argument("--triggers", action="store_true",
                    help="run tests/triggers.json: does the description load the skill?")
     p.add_argument("--runs", type=int, default=1,
@@ -324,7 +326,7 @@ def _eval(args, root) -> int:
             print("no skill ships tests/triggers.json; nothing to run")
             return 0
         for sid in skills:
-            res += evaluator.run_trigger_evals(root, sid, args.runs)
+            res += evaluator.run_trigger_evals(root, sid, args.runs, settings=args.settings)
     elif args.all:
         skills = evaluator.skills_with_evals(root)
         if not skills:

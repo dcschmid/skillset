@@ -376,18 +376,18 @@ homepage: https://x.dev
             (f / "triggers.json").write_text(_json.dumps(good))
             with mock.patch.object(evaluator, "agent_binary", lambda w: "/usr/bin/claude"):
                 with mock.patch.object(evaluator, "run_trigger_query",
-                                       lambda q, s, timeout=120, trace=None, files=None: q == "a"):
+                                       lambda q, s, timeout=120, trace=None, files=None, settings=None: q == "a"):
                     r = evaluator.run_trigger_evals(Path(td), "alpha")
                     self.assertEqual([x.status for x in r], ["PASS", "PASS"])
-                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120, trace=None, files=None: True):
+                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120, trace=None, files=None, settings=None: True):
                     r = evaluator.run_trigger_evals(Path(td), "alpha")
                     self.assertEqual([x.status for x in r], ["PASS", "FAIL"])  # negative fired
 
-                def never(q, s, timeout=120, trace=None, files=None):
+                def never(q, s, timeout=120, trace=None, files=None, settings=None):
                     trace.extend(["model=m", "Bash(ls)", "answered: empty directory"])
                     return False
                 seen = []
-                def keeps_files(q, s, timeout=120, trace=None, files=None):
+                def keeps_files(q, s, timeout=120, trace=None, files=None, settings=None):
                     seen.append(files)
                     return q == "a"
                 (f / "triggers.json").write_text(_json.dumps(
@@ -400,12 +400,12 @@ homepage: https://x.dev
                     [{"query": "a", "should_trigger": True, "known_gap": "agent edits directly"},
                      {"query": "b", "should_trigger": False}]))
                 with mock.patch.object(evaluator, "run_trigger_query",
-                                       lambda q, s, timeout=120, trace=None, files=None: False):
+                                       lambda q, s, timeout=120, trace=None, files=None, settings=None: False):
                     r = evaluator.run_trigger_evals(Path(td), "alpha")
                     self.assertEqual([x.status for x in r], ["SKIPPED", "PASS"])
                     self.assertIn("KNOWN GAP (agent edits directly)", r[0].detail)
                 with mock.patch.object(evaluator, "run_trigger_query",
-                                       lambda q, s, timeout=120, trace=None, files=None: q == "a"):
+                                       lambda q, s, timeout=120, trace=None, files=None, settings=None: q == "a"):
                     r = evaluator.run_trigger_evals(Path(td), "alpha")
                     self.assertEqual(r[0].status, "FAIL")
                     self.assertIn("KNOWN GAP CLOSED", r[0].detail)
@@ -433,7 +433,7 @@ homepage: https://x.dev
                     r = evaluator.run_trigger_evals(Path(td), "alpha")
                     self.assertIn("one failing run: model=m → Bash(ls)", r[0].detail)
                     self.assertNotIn("failing run", r[1].detail)
-                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120, trace=None, files=None: None):
+                with mock.patch.object(evaluator, "run_trigger_query", lambda q, s, timeout=120, trace=None, files=None, settings=None: None):
                     self.assertEqual(evaluator.run_trigger_evals(Path(td), "alpha")[0].status, "FAIL")
 
     # 16d expect_exact is case-sensitive; expect is not; validation accepts either

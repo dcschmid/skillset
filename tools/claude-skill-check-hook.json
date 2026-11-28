@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"UserPromptSubmit\",\"additionalContext\":\"Skill check: before you start, decide whether one of the installed skills fits this task. If one does, load it first with the Skill tool, then do the work. If none fits, do not load any.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

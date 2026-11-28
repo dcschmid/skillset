@@ -304,7 +304,8 @@ def _write_case_files(root: Path, files: dict) -> None:
 
 
 def run_trigger_query(query: str, skill_id: str, timeout: int = 120,
-                      trace: list | None = None, files: dict | None = None) -> bool | None:
+                      trace: list | None = None, files: dict | None = None,
+                      settings: str | None = None) -> bool | None:
     """One claude -p run in a temp dir (empty unless the case ships `files`); stopped
     once the first tool calls decide the verdict. A request that names a file the
     agent cannot find sends it searching instead of routing, so such cases bring
@@ -316,7 +317,8 @@ def run_trigger_query(query: str, skill_id: str, timeout: int = 120,
         if files:
             _write_case_files(Path(td), files)
         proc = subprocess.Popen(
-            ["claude", "-p", query, "--output-format", "stream-json", "--verbose"],
+            ["claude", "-p", query, "--output-format", "stream-json", "--verbose",
+             *(["--settings", str(settings)] if settings else [])],
             cwd=td, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
         timer = threading.Timer(timeout, proc.kill)
         timer.start()
@@ -380,7 +382,7 @@ def _project_files(root, skill_id: str) -> dict:
     return out
 
 
-def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
+def run_trigger_evals(root, skill_id: str, runs: int = 1, settings: str | None = None) -> list[TestResult]:
     cases, err = load_triggers(root, skill_id)
     if err:
         return [TestResult("trigger-eval", f"{skill_id}:triggers.json", "FAIL", err)]
@@ -394,7 +396,8 @@ def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
         outcomes, unexpected = [], ""
         for _ in range(max(1, runs)):
             trace: list = []
-            o = run_trigger_query(c["query"], skill_id, trace=trace, files=case_files)
+            o = run_trigger_query(c["query"], skill_id, trace=trace, files=case_files,
+                                  settings=settings)
             outcomes.append(o)
             if o is not c["should_trigger"] and not unexpected:
                 unexpected = " → ".join(trace)
