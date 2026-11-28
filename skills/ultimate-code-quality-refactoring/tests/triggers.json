@@ -5,8 +5,7 @@
   },
   {
     "query": "refactor the OrderService class without changing behavior and verify each step with the existing tests",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+    "should_trigger": true
   },
   {
     "query": "find circular dependencies and module boundary violations in our monorepo",

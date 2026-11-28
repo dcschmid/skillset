@@ -1,19 +1,13 @@
 ---
 name: godot
 description: >
-  Universal, genre-agnostic, art-style-agnostic game development with the Godot
-  Engine (version-gated: the current stable is checked at task time). Use for ANY
-  task inside a Godot project (.tscn/.tres/.gd/.cs/project.godot/export_presets.cfg)
-  or any Godot question: 2D/pixel-art/2.5D/3D/voxel/low-poly/high-poly/stylized/
-  realistic rendering, Forward+/Mobile/Compatibility renderer choice, scenes/nodes/
-  resources, GDScript static typing and C#, gameplay systems (movement, FSM, AI,
-  save games, input abstraction, cameras), Jolt and classic physics, navigation,
-  AnimationPlayer/AnimationTree, CanvasItem and Spatial shaders, TileMapLayer,
-  Control UI and accessibility, audio buses, multiplayer RPC, headless CI and
-  testing, export to Linux/Windows/macOS/Web/mobile, glTF and Blender intake.
-  Detects genre and art style from the project or request and loads only the
-  matching references. Engine claims are version-gated; unverified items are
-  marked, never invented.
+  Develops games with the Godot Engine in any genre and art style. Use for any task in a
+  Godot project (.tscn, .tres, .gd, project.godot) or any Godot question: scenes and
+  nodes, GDScript and C#, gameplay systems such as movement, state machines, AI, save
+  games and input, physics (Jolt), navigation, animation, shaders, UI, audio, multiplayer,
+  tilemaps, headless CI and testing, export to desktop, web and mobile, glTF and Blender
+  intake. Engine claims are version-gated against the current stable release; unverified
+  items are marked, never invented.
 ---
 
 # Godot Game Development (universal)

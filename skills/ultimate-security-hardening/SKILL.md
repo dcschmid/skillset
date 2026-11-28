@@ -1,18 +1,14 @@
 ---
 name: ultimate-security-hardening
 description: >
-  Universal security audit, hardening, and remediation for ANY project (web, API, CLI, game
-  backends, containers, IaC; any language/framework - detection is per-project, never
-  assumed). Baselines OWASP Top 10 2025, ASVS 5.0, API Security Top 10 2023, WSTG 4.2, CWE
-  Top 25, SSDF, KEV, EPSS, CVSS, CycloneDX (re-probe on update). Use for ANY security task:
-  audit projects, CONFIRM vulnerabilities (auth, authz, injection, XSS, CSRF, crypto,
-  secrets, deps/supply chain, config, headers, API, IaC), FIX confirmed findings with
-  minimal safe diffs, verify each fix with regression tests and a re-scan. Orchestrates
-  local tools (semgrep, gitleaks, osv-scanner, trivy, ZAP, framework auditors) with
-  zero-dependency fallback scanners; a missing tool is a coverage gap, never a pass. Spine:
-  DISCOVER → THREAT MODEL → AUDIT → VALIDATE → PRIORITIZE → FIX → REGRESSION TEST →
-  RE-SCAN → REPORT. Never claims 'secure', never leaks secrets, never destroys user
-  changes; errors surface as INCOMPLETE.
+  Audits, hardens and fixes the security of any project: web apps, APIs, CLIs, containers
+  and infrastructure as code. Use for security audits, suspected vulnerabilities (auth,
+  injection, XSS, CSRF, crypto, secrets, dependencies and CVE alerts, headers, OAuth
+  flows), Docker and Kubernetes hardening, and fixing confirmed findings with minimal
+  diffs, regression tests and a re-scan. Uses local tools (semgrep, gitleaks, osv-scanner,
+  trivy) with fallback scanners; a missing tool is a coverage gap, reported as INCOMPLETE,
+  never a pass. Never claims a project is secure, never leaks secrets, never discards user
+  changes.
 ---
 
 # Ultimate Security & Hardening

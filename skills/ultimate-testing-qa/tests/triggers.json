@@ -10,13 +10,11 @@
   },
   {
     "query": "our E2E tests are flaky: they pass locally and fail every third run in CI. diagnose it",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+    "should_trigger": true
   },
   {
     "query": "define a test strategy for a new checkout feature: what to test at which level and where the coverage gaps are",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+    "should_trigger": true
   },
   {
     "query": "open the site in a real browser and take a screenshot of the pricing page",

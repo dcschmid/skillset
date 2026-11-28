@@ -1,18 +1,13 @@
 ---
 name: ultimate-testing-qa
 description: >
-  Universal testing and QA engineering for ANY web project and framework (Astro, React,
-  Next.js, Vue/Nuxt, Svelte/SvelteKit, Vite, vanilla JS/TS, static HTML; baselines
-  Playwright, Vitest, axe-core re-probed against the project lockfile at task time). Use for
-  ANY testing/QA task on ANY web surface: equip projects with a test architecture, extend
-  existing suites, audit live sites for runtime/console/network errors, run E2E and
-  cross-browser flows, build unit/integration/component tests, detect visual and responsive
-  regressions, test forms, check APIs, reproduce bugs, FIX root causes in editable source,
-  re-test after fixes, generate QA reports, wire CI/CD gates. Ships a zero-dep Node analyzer
-  (scripts/qa.mjs: analyze|report) detecting framework, package manager, runners, routes, CI
-  - evidence-only reports. When source is editable: reproduce → locate → fix → retest →
-  regression. Existing setups extended, never replaced without cause. Automated PASS !=
-  quality claim: untested paths report NOT TESTED.
+  Tests and QA-checks web projects in any framework: reproduce a bug, write the failing
+  test, fix the root cause and retest; set up or extend unit, integration, component and
+  end-to-end tests (Playwright, Vitest, axe-core); diagnose flaky tests; audit live sites
+  for console and network errors; catch visual and responsive regressions; define a test
+  strategy; wire CI gates. Extends the existing setup, never replaces it without cause.
+  Ships scripts/qa.mjs to detect framework, runners and CI. Paths that did not run are
+  reported as NOT TESTED, never as a pass.
 ---
 
 # Ultimate Testing & QA (universal)

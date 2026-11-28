@@ -1,17 +1,13 @@
 ---
 name: defold-development
 description: >
-  Universal, genre-agnostic, art-style-agnostic game development with the
-  Defold engine (version-gated: the current stable is checked at task time). Use for ANY task inside a Defold project or any Defold question:
-  2D/pixel-art/voxel/2.5D/3D rendering, sprites, tilemaps, cameras, Lua
-  scripts and lifecycle, game objects/collections/factories/proxies,
-  gameplay systems (movement, AI, save games, input, cameras), physics,
-  shaders/materials/PBR, glTF/GLB and Draco/Meshopt/KTX2 import, local
-  multiplayer/split-screen, replay/rewind, GUI/fonts/vector fonts, audio,
-  performance/profiling, bob.jar builds for Linux/Windows/HTML5/mobile,
-  DAP debugging and automated tests. Detects genre and art style from the
-  project/request and loads only the matching references. Engine claims are
-  version-gated; unverified items are marked, never invented.
+  Develops games with the Defold engine in any genre and art style. Use for any task in a
+  Defold project or any Defold question: Lua scripts and lifecycle, game objects,
+  collections, factories and proxies, sprites, tilemaps, cameras, GUI and fonts, physics,
+  shaders and materials, glTF import, local multiplayer and split-screen, audio,
+  profiling, bob.jar builds for desktop, HTML5 and mobile, debugging and automated tests.
+  Engine claims are version-gated against the current stable release; unverified items are
+  marked, never invented.
 ---
 
 # Defold Game Development (universal)

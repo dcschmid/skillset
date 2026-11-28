@@ -1,18 +1,14 @@
 ---
 name: ultimate-code-quality-refactoring
 description: >
-  Code quality audit and controlled refactoring for ANY codebase (JS/TS, React/Next, Astro,
-  Vue/Svelte, Python, Go, Rust, Java/Kotlin, C#, PHP, Lua/Defold, GDScript/Godot, Blender
-  Python, C/C++, CLI, APIs, monorepos; unknown languages get a cautious generic mode). Use
-  to audit projects for technical debt, code smells, duplication, complexity hotspots, dead
-  code, architecture/boundary problems, perf suspects; and to refactor safely
-  (behavior-preserving, BUG FIX and FEATURE CHANGE separate) with before/after baselines,
-  per-step verification via the project's own lint/typecheck/test tools, risk-tiered
-  autonomy (LOW auto-fix, HIGH requires approval), safe rollback protecting the user's
-  uncommitted work, evidence-only reports (PASS/FAIL/UNVERIFIED, nothing faked, no invented
-  scores). Read-only AUDIT is the default. Triggers: 'quality audit', 'find technical debt',
-  'analyze architecture', 'refactor without changing behavior', 'verify changes before
-  merge', 'reduce complexity', '/quality-audit', '/quality-verify'.
+  Audits code quality and refactors safely in any language: technical debt, code smells,
+  duplication, complexity hotspots, dead code, architecture and module-boundary problems.
+  Use for 'quality audit', 'find technical debt', 'analyze architecture', 'refactor
+  without changing behavior', 'reduce complexity' and 'verify changes before merge'. Audit
+  is read-only by default; refactors keep behavior, are verified per step with the
+  project's own lint, typecheck and tests against a baseline, and separate bug fixes from
+  feature changes. Low-risk edits apply automatically, high-risk ones need approval.
+  Reports state PASS, FAIL or UNVERIFIED, never invented scores.
 ---
 
 # Ultimate Code Quality & Refactoring
