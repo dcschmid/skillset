@@ -41,7 +41,7 @@ const FILLER = /\b(?:unlock|unleash|seamless(?:ly)?|effortless(?:ly)?|empower(?:
 const CLASS_ATTR = /class(?:Name)?=["'`]([^"'`]{20,})["'`]/g;
 const GRID3 = /\b(?:sm:|md:|lg:)?grid-cols-3\b/g;
 // K — the current default landing template: count co-occurring hero markers
-// Markers of the default split hero. Each is legal alone; K reports when 4 of 7 meet.
+// Markers of the default split hero. Each is legal alone; K reports when 3 of 7 meet.
 const heroWindow = (t, before, after) => { const i = t.search(/<h1/i); return i < 0 ? null : t.slice(Math.max(0, i - before), i + after); };
 // eyebrow: a small/uppercase/pill label just above the H1 (not the site header or nav)
 const kEyebrow = (t) => { const i = t.search(/<h1/i); if (i < 0) return false; const w = t.slice(Math.max(0, i - 500), i);
@@ -135,7 +135,7 @@ function scan(paths) {
       add('G', rel, text, at >= 0 ? at : 0, `filler phrase "${m[0]}"`);
     }
     const kHits = K_MARKERS.filter(([, f]) => f(text)).map(([n]) => n);
-    if (kHits.length >= 4) { const at = text.search(/<h1/i); add('K', rel, text, at >= 0 ? at : 0, `default split-hero template (${kHits.length}/7: ${kHits.join(', ')})`); }
+    if (kHits.length >= 3) { const at = text.search(/<h1/i); add('K', rel, text, at >= 0 ? at : 0, `default split-hero template (${kHits.length}/7: ${kHits.join(', ')})`); }
     for (const m of text.matchAll(RADIUS_ANY)) radii.add(m[0]);
     for (const m of text.matchAll(ACCENT)) accents.add(m[1]);
   }

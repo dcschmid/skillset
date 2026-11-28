@@ -129,7 +129,7 @@ Each element is fine alone. Together, as the unexamined default, they are the cu
 template: swap the product and the page barely changes. A product artifact on the
 right (the "derive it from the product" advice) does not escape it; models already
 do that, always as the same tilted card.
-- Heuristic: `scripts/slop_scan.mjs` reports K when 4 of 7 markers meet in one file
+- Heuristic: `scripts/slop_scan.mjs` reports K when 3 of 7 markers meet in one file (a candidate, not a verdict: one of the 25 pages checked at 3 was a doubtful case)
   (eyebrow, two-tone H1, CTA pair, proof/fact row, split hero, tilted card or device
   mockup, cream + rust/orange palette). Confirm on the render.
 - Legal: a split hero argued from the product (the screen IS the pitch). Then break
