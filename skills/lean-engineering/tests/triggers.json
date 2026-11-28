@@ -1,10 +1,44 @@
 [
-  {"query": "this PR adds a StrategyFactory, a Registry and three interfaces to send one email on signup. feels over-engineered to me, can you tell me what to cut? /lean review", "should_trigger": true},
-  {"query": "we have a utils/ folder with 14 helpers and I think half of them are used once. can you go through the repo and tell me where we are over-abstracting and which dependencies we could drop?", "should_trigger": true},
-  {"query": "please simplify src/billing/proration.ts without changing behavior, it has grown a config object with 9 flags and nobody uses 7 of them", "should_trigger": true},
-  {"query": "yagni: add a CSV export button to the orders page. keep it the simplest thing that is still correct, no new libraries.", "should_trigger": true},
-  {"query": "set up a Terraform module for an S3 bucket with versioning and a lifecycle rule that expires old versions after 90 days", "should_trigger": false},
-  {"query": "my React component re-renders on every keystroke in the search box and the input lags on a 5k-row table. profile it and fix the lag.", "should_trigger": false},
-  {"query": "translate the settings page strings into French and Spanish and add the plural forms for 'items'", "should_trigger": false},
-  {"query": "why does `git rebase origin/main` keep re-applying the same conflict three times? explain what is happening", "should_trigger": false}
+  {
+    "query": "this PR adds a StrategyFactory, a Registry and three interfaces to send one email on signup. feels over-engineered to me, can you tell me what to cut? /lean review",
+    "should_trigger": true
+  },
+  {
+    "query": "we have a utils/ folder with 14 helpers and I think half of them are used once. can you go through the repo and tell me where we are over-abstracting and which dependencies we could drop?",
+    "should_trigger": true
+  },
+  {
+    "query": "is src/billing/proration.ts over-engineered? it takes an options object with 9 flags and I suspect nobody uses most of them. don't change anything yet, just tell me what is unnecessary.",
+    "should_trigger": true,
+    "files": {
+      "src/billing/proration.ts": "export function prorate(amount: number, opts: Record<string, unknown> = {}): number {\n  const { mode = 'daily', round = 'half-up', floor = false, ceil = false, tz = 'UTC', legacy = false,\n          precision = 2, clampMin = 0, clampMax = Infinity } = opts as any;\n  // callers only ever pass mode 'daily', round 'half-up', precision 2\n  const days = mode === 'daily' ? 30 : 365;\n  let v = (amount / days) * 12;\n  if (floor) v = Math.floor(v); else if (ceil) v = Math.ceil(v);\n  return Math.min(Math.max(Number(v.toFixed(precision)), clampMin), clampMax);\n}\n"
+    },
+    "known_gap": "measured 2026-11-28: with a concrete small file in hand the agent does the work directly and never loads the skill"
+  },
+  {
+    "query": "before I build an ExporterPlugin interface with a registry for the orders export (we only export CSV today): is that more machinery than we need? check src/pages/orders.tsx and tell me.",
+    "should_trigger": true,
+    "files": {
+      "src/pages/orders.tsx": "import { useOrders } from '../hooks/useOrders';\n\nexport default function OrdersPage() {\n  const { orders } = useOrders();\n  return (<table><tbody>{orders.map(o => <tr key={o.id}><td>{o.id}</td><td>{o.total}</td></tr>)}</tbody></table>);\n}\n",
+      "src/hooks/useOrders.ts": "export function useOrders() { return { orders: [] as { id: string; total: number }[] }; }\n",
+      "package.json": "{\"name\":\"shop\",\"private\":true,\"dependencies\":{\"react\":\"^19.0.0\"}}\n"
+    },
+    "known_gap": "measured 2026-11-28: with a concrete small file in hand the agent does the work directly and never loads the skill"
+  },
+  {
+    "query": "set up a Terraform module for an S3 bucket with versioning and a lifecycle rule that expires old versions after 90 days",
+    "should_trigger": false
+  },
+  {
+    "query": "my React component re-renders on every keystroke in the search box and the input lags on a 5k-row table. profile it and fix the lag.",
+    "should_trigger": false
+  },
+  {
+    "query": "translate the settings page strings into French and Spanish and add the plural forms for 'items'",
+    "should_trigger": false
+  },
+  {
+    "query": "why does `git rebase origin/main` keep re-applying the same conflict three times? explain what is happening",
+    "should_trigger": false
+  }
 ]

@@ -82,6 +82,11 @@
      so a case can only assert what `SKILL.md` itself says; the prompt must be
      self-contained.
    - `tests/triggers.json`: `[{"query", "should_trigger"}]`, at least one of each.
+     Optional per case: `files` (relative path → text) written into the temp directory, because a
+     request that names a file the agent cannot find sends it searching instead of routing; and
+     `known_gap` (a reason) for a measured limitation, reported as SKIPPED and turned into a
+     failure the day the case starts passing. A leading `/skill-name` cannot be tested this way:
+     headless runs expand a slash command into the prompt instead of calling the Skill tool.
      Write realistic, detailed requests (file names, backstory, casual phrasing) and
      make the negatives near-misses from neighbouring skills, not obviously
      unrelated. `skill-orchestrator eval --skill <name> --triggers` checks whether

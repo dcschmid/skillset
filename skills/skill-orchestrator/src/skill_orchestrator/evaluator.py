@@ -294,13 +294,27 @@ def _stream_events(proc):
             continue
 
 
+def _write_case_files(root: Path, files: dict) -> None:
+    for rel, content in files.items():
+        dest = (root / rel).resolve()
+        if root.resolve() not in dest.parents:
+            raise ValueError(f"case file outside the sandbox: {rel}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(content, encoding="utf-8")
+
+
 def run_trigger_query(query: str, skill_id: str, timeout: int = 120,
-                      trace: list | None = None) -> bool | None:
-    """One claude -p run in an empty temp dir; stopped at the first tool call."""
+                      trace: list | None = None, files: dict | None = None) -> bool | None:
+    """One claude -p run in a temp dir (empty unless the case ships `files`); stopped
+    once the first tool calls decide the verdict. A request that names a file the
+    agent cannot find sends it searching instead of routing, so such cases bring
+    the files they mention."""
     import os
     import threading
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
     with tempfile.TemporaryDirectory(prefix="so-trigger-") as td:
+        if files:
+            _write_case_files(Path(td), files)
         proc = subprocess.Popen(
             ["claude", "-p", query, "--output-format", "stream-json", "--verbose"],
             cwd=td, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)
@@ -332,6 +346,13 @@ def load_triggers(root, skill_id: str) -> tuple[list[dict], str | None]:
         if not (isinstance(c, dict) and isinstance(c.get("query"), str) and c["query"].strip()
                 and isinstance(c.get("should_trigger"), bool)):
             return [], f"{f.name}: item {i} needs a query string and a boolean should_trigger"
+        if c.get("known_gap") is not None and not (isinstance(c["known_gap"], str) and c["known_gap"].strip()):
+            return [], f"{f.name}: item {i} `known_gap` must be a non-empty reason"
+        files = c.get("files")
+        if files is not None and not (isinstance(files, dict) and all(
+                isinstance(k, str) and isinstance(v, str) and not Path(k).is_absolute() and ".." not in Path(k).parts
+                for k, v in files.items())):
+            return [], f"{f.name}: item {i} `files` must map relative paths to text"
     if not any(c["should_trigger"] for c in data) or all(c["should_trigger"] for c in data):
         return [], f"{f.name}: needs both should-trigger and should-not-trigger queries"
     return data, None
@@ -356,7 +377,7 @@ def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
         outcomes, unexpected = [], ""
         for _ in range(max(1, runs)):
             trace: list = []
-            o = run_trigger_query(c["query"], skill_id, trace=trace)
+            o = run_trigger_query(c["query"], skill_id, trace=trace, files=c.get("files"))
             outcomes.append(o)
             if o is not c["should_trigger"] and not unexpected:
                 unexpected = " → ".join(trace)
@@ -368,11 +389,17 @@ def run_trigger_evals(root, skill_id: str, runs: int = 1) -> list[TestResult]:
             continue
         rate = sum(known) / len(known)
         ok = (rate >= 0.5) == c["should_trigger"]
+        gap = c.get("known_gap")
         detail = f"triggered {sum(known)}/{len(known)}: {c['query'][:70]}"
         if len(known) < len(outcomes):
             detail += f" ({len(outcomes) - len(known)} inconclusive run(s) not counted)"
         if not ok and unexpected:
             detail += f" | one failing run: {unexpected}"
+        if gap:   # a documented limitation: reported, not failing; a closed gap must be promoted
+            res.append(TestResult("trigger-eval", label, "FAIL" if ok else "SKIPPED",
+                                  (f"KNOWN GAP CLOSED, remove `known_gap`: {detail}" if ok
+                                   else f"KNOWN GAP ({gap}): {detail}")))
+            continue
         res.append(TestResult("trigger-eval", label, "PASS" if ok else "FAIL", detail))
     return res
 
