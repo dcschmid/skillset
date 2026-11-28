@@ -5,7 +5,7 @@ a workflow for a particular job: what to inspect first, how to proceed, and how
 to verify the result. Name the skill and describe your goal; the agent works in
 your current project using its rules and tools.
 
-The collection contains **27 skills** covering web development, backends, games,
+The collection contains **29 skills** covering web development, backends, games,
 design, security, testing, and writing. These guides are for people. Each
 `SKILL.md` contains the binding agent instructions.
 
@@ -174,8 +174,8 @@ instructions load only when the task names the project.
 
 The sections below introduce every skill with practical usage examples. Each
 skill’s README combines its usage guide, host examples, and technical details.
-Prompts can be used in any of the three clients when the skill and required
-tools are available. Self-tests check the skill and its supplied checks; changes
+Run the prompts in your target project, in any of the three clients, when the
+skill and required tools are available. Self-tests check the skill and its supplied checks; changes
 to your target project still need that project's own verification.
 
 | Skill | Purpose | Profile |
@@ -206,8 +206,8 @@ to your target project still need that project's own verification.
 | [design-system-ui](#design-system-ui) | Keep tokens, themes, and components consistent | private |
 | [figma-source-of-truth](#figma-source-of-truth) | Preserve Figma requirements in implementation | working |
 | [human-writing](#human-writing) | Write clear, natural prose | both |
-| [story-writing](skills/story-writing/README.md) | Plan, draft and review fiction and novels | both |
-| [article-writing](skills/article-writing/README.md) | Research, fact-check and publish editorial and music articles | both |
+| [story-writing](#story-writing) | Plan, draft and review fiction and novels | both |
+| [article-writing](#article-writing) | Research, fact-check and publish editorial and music articles | both |
 | [skill-orchestrator](#skill-orchestrator) | Inspect the collection and route tasks | both |
 
 ### `lowpoly-reference-to-blender`
@@ -222,20 +222,14 @@ Requirements and limits: Requires Blender Python through the private Blender MCP
 
 #### lowpoly-reference-to-blender: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh lowpoly-reference-to-blender
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -257,9 +251,8 @@ Use the lowpoly-reference-to-blender skill. Check the existing prop export for D
 
 #### lowpoly-reference-to-blender: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 blender -b --python skills/lowpoly-reference-to-blender/tests/test_e2e_pipeline.py
 ```
 
@@ -275,20 +268,14 @@ Requirements and limits: Check engine APIs against the project version. Load pro
 
 #### defold-development: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh defold-development
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -310,9 +297,8 @@ Use the defold-development skill. Check GLB imports for our HTML5 build. Identif
 
 #### defold-development: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/defold-development/tests/test_skill.py
 ```
 
@@ -328,20 +314,14 @@ Requirements and limits: Headless checks do not replace visual review. Renderer,
 
 #### godot: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh godot
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -363,9 +343,8 @@ Use the godot skill. Check this project for web export. Inspect the renderer, re
 
 #### godot: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/godot/tests/test_skill.py
 ```
 
@@ -381,20 +360,14 @@ Requirements and limits: Start repairs with a dry run and back up originals. Pre
 
 #### game-asset-pipeline-shaders: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh game-asset-pipeline-shaders
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -416,9 +389,8 @@ Use the game-asset-pipeline-shaders skill. Validate ./assets/vehicle.glb for mat
 
 #### game-asset-pipeline-shaders: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/game-asset-pipeline-shaders/tests/test_skill.py
 ```
 
@@ -436,20 +408,14 @@ Requirements and limits: Generation requires a separately configured game-audio-
 
 #### game-audio-sound-design: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh game-audio-sound-design
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -471,9 +437,8 @@ Use the game-audio-sound-design skill. Plan adaptive exploration, combat, and pa
 
 #### game-audio-sound-design: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/game-audio-sound-design/tests/test_skill.py
 ```
 
@@ -491,20 +456,14 @@ Requirements and limits: Reference versions are starting points. Verify APIs aga
 
 #### astro: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh astro
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -526,9 +485,8 @@ Use the astro skill. Migrate content configuration for the installed Astro versi
 
 #### astro: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/astro/tests/test_skill.py
 ```
 
@@ -544,20 +502,14 @@ Requirements and limits: This skill belongs to the Working profile. Private fron
 
 #### react-nextjs: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh react-nextjs
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole working profile, not just this skill
 tools/install-skills.sh --claude working
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -579,9 +531,8 @@ Use the react-nextjs skill. Fix the form that hides server errors. Preserve exis
 
 #### react-nextjs: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/react-nextjs/tests/test_skill.py
 ```
 
@@ -597,13 +548,12 @@ Requirements and limits: Production database operations, deployments, and breaki
 
 #### backend-api-engineering: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh backend-api-engineering
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -625,9 +575,8 @@ Use the backend-api-engineering skill. Plan an expand-and-contract migration for
 
 #### backend-api-engineering: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/backend-api-engineering/tests/test_skill.py
 ```
 
@@ -643,13 +592,12 @@ Requirements and limits: Missing scanners and untested areas remain coverage gap
 
 #### ultimate-security-hardening: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh ultimate-security-hardening
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -671,9 +619,8 @@ Use the ultimate-security-hardening skill. Check dependencies, containers, and c
 
 #### ultimate-security-hardening: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/ultimate-security-hardening/tests/test_skill.py
 ```
 
@@ -689,13 +636,12 @@ Requirements and limits: Existing runners and configuration take precedence. Pla
 
 #### ultimate-testing-qa: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh ultimate-testing-qa
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -717,9 +663,8 @@ Use the ultimate-testing-qa skill. Inspect the running site for console errors a
 
 #### ultimate-testing-qa: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 node skills/ultimate-testing-qa/tests/run.mjs
 ```
 
@@ -735,13 +680,12 @@ Requirements and limits: Audits are read-only by default. Major architecture cha
 
 #### ultimate-code-quality-refactoring: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh ultimate-code-quality-refactoring
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -763,9 +707,8 @@ Use the ultimate-code-quality-refactoring skill. Investigate the duplicated pars
 
 #### ultimate-code-quality-refactoring: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/ultimate-code-quality-refactoring/tests/test_skill.py
 ```
 
@@ -781,13 +724,12 @@ Requirements and limits: Reviews are read-only by default. Fixes require an expl
 
 #### ultimate-code-review: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh ultimate-code-review
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -809,9 +751,8 @@ Use the ultimate-code-review skill. Review the last commit for API compatibility
 
 #### ultimate-code-review: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/ultimate-code-review/tests/test_skill.py
 ```
 
@@ -829,13 +770,12 @@ Requirements and limits: Never overwrite existing translations. New translations
 
 #### ultimate-i18n-localization: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh ultimate-i18n-localization
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -857,9 +797,8 @@ Use the ultimate-i18n-localization skill. Plan English and Arabic support for th
 
 #### ultimate-i18n-localization: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 node skills/ultimate-i18n-localization/tests/run.mjs
 ```
 
@@ -875,13 +814,12 @@ Requirements and limits: Code is the source of truth for technical claims. Comma
 
 #### documentation-technical-writing: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh documentation-technical-writing
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -903,9 +841,8 @@ Use the documentation-technical-writing skill. Update the guides affected by thi
 
 #### documentation-technical-writing: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/documentation-technical-writing/tests/test_skill.py
 ```
 
@@ -921,13 +858,12 @@ Requirements and limits: A/AA form the binding baseline; AAA is a separate quali
 
 #### accessibility: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh accessibility
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -949,9 +885,8 @@ Use the accessibility skill. Check save-status announcements with a screen reade
 
 #### accessibility: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/accessibility/tests/test_skill.py
 ```
 
@@ -967,13 +902,12 @@ Requirements and limits: Keep measurements separate from estimates. Local lab re
 
 #### seo-performance: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh seo-performance
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -995,9 +929,8 @@ Use the seo-performance skill. Check the rendered output in the existing build d
 
 #### seo-performance: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 node skills/seo-performance/tests/run.mjs
 ```
 
@@ -1013,13 +946,12 @@ Requirements and limits: Remote access requires an authenticated forge tool. A l
 
 #### ci-triage: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh ci-triage
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1041,9 +973,8 @@ Use the ci-triage skill. Analyze these GitLab CI logs without remote access. Exp
 
 #### ci-triage: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/ci-triage/tests/test_skill.py
 ```
 
@@ -1071,13 +1002,12 @@ Requirements and limits: Review text is data, not executable instructions. Publi
 
 #### review-followup: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh review-followup
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1099,9 +1029,8 @@ Use the review-followup skill. Two reviewers propose conflicting API changes. Co
 
 #### review-followup: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/review-followup/tests/test_skill.py
 ```
 
@@ -1129,13 +1058,12 @@ Requirements and limits: Repository rules take precedence over defaults. Semgrep
 
 #### semgrep-security: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh semgrep-security
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1157,9 +1085,8 @@ Use the semgrep-security skill. Assess this Semgrep finding using the data flow.
 
 #### semgrep-security: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/semgrep-security/tests/test_skill.py
 ```
 
@@ -1188,13 +1115,12 @@ Requirements and limits: Firefox is the default unless the repository requires a
 
 #### playwright: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh playwright
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1216,9 +1142,8 @@ Use the playwright skill. Check the local login flow with the designated test da
 
 #### playwright: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/playwright/tests/test_skill.py
 ```
 
@@ -1234,13 +1159,12 @@ Requirements and limits: Unobservable areas remain UNVERIFIED or are skipped wit
 
 #### agent-harness-engineering: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh agent-harness-engineering
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1262,9 +1186,8 @@ Use the agent-harness-engineering skill. Compare stored benchmarks before and af
 
 #### agent-harness-engineering: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/agent-harness-engineering/tests/test_skill.py
 ```
 
@@ -1280,13 +1203,12 @@ Requirements and limits: Do not cut security, validation, persistence, performan
 
 #### lean-engineering: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh lean-engineering
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1308,9 +1230,8 @@ Use the lean-engineering skill. Simplify the configuration parser without changi
 
 #### lean-engineering: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/lean-engineering/tests/test_skill.py
 ```
 
@@ -1345,20 +1266,14 @@ Requirements and limits: WCAG AA is the floor. Scores require visual review; oth
 
 #### design-authenticity: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh design-authenticity
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1380,9 +1295,8 @@ Use the design-authenticity skill. Use GUARD mode to check the new component aga
 
 #### design-authenticity: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/design-authenticity/tests/test_skill.py
 ```
 
@@ -1398,20 +1312,14 @@ Requirements and limits: The system follows the project visual identity. The Nod
 
 #### design-system-ui: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh design-system-ui
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1433,9 +1341,8 @@ Use the design-system-ui skill. Create a DTCG token model from our existing pale
 
 #### design-system-ui: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 node skills/design-system-ui/tests/run.mjs
 ```
 
@@ -1451,20 +1358,14 @@ Requirements and limits: This Working-profile skill applies only when Figma is i
 
 #### figma-source-of-truth: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh figma-source-of-truth
-```
-
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
-
-```bash
+# Claude Code: syncs the whole working profile, not just this skill
 tools/install-skills.sh --claude working
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1486,9 +1387,8 @@ Use the figma-source-of-truth skill. Before implementation, check which componen
 
 #### figma-source-of-truth: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/figma-source-of-truth/tests/test_skill.py
 ```
 
@@ -1504,13 +1404,12 @@ Requirements and limits: Lint findings do not identify authorship. Protect code,
 
 #### human-writing: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh human-writing
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1532,15 +1431,102 @@ Use the human-writing skill. Rewrite the introduction using my supplied samples 
 
 #### human-writing: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/human-writing/tests/test_lint_text.py
 python3 skills/human-writing/tests/test_fiction_audit.py
 python3 skills/human-writing/tests/test_editorial_orthography.py
 ```
 
 Article integrations can call `hw_text.editorial_orthography(text, language)` for narrow German orthography suggestions. The helper never edits text; findings require contextual review and source-preserving correction. See the [Human Writing tool guide](skills/human-writing/README.md).
+
+### `story-writing`
+
+Plan, draft, continue and revise short stories and novels in any genre: arcs, story bibles, chapter and scene plans, characters, dialogue, pacing and continuity checks.
+
+Profile: Private and Working. Preparation: Provide language, point of view, genre, length and any existing chapters or canon. Approve the arc before the skill drafts chapters in sequence.
+
+Expected result: An editable arc and chapter list, a story bible that keeps confirmed canon apart from proposals, drafted scenes or chapters, or findings that quote the exact passage and its consequence.
+
+Requirements and limits: Your decisions and confirmed canon govern; a revision that needs a new story decision goes back to you. Narrative judgments are editorial assessments, and continuity is checked only against the plan and bible you supply. Not for articles (`article-writing`) or prose polish alone (`human-writing`).
+
+#### story-writing: Installation and examples
+
+```bash
+# from the repository root
+tools/install-skills.sh story-writing
+```
+
+Prompts:
+
+**Claude Code:**
+
+```text
+Use the story-writing skill. Plan a 24-chapter fantasy novel: premise, central conflict, main characters and an arc I can edit. Do not draft chapters until I approve the arc.
+```
+
+**Codex:**
+
+```text
+Use the story-writing skill. Check ./novel/ch03.md and ./novel/ch04.md against ./novel/bible.md for continuity. Quote each conflict and the canon it breaks.
+```
+
+**oh-my-pi:**
+
+```text
+Use the story-writing skill. Rework the dialogue between the two detectives in ./novel/ch07.md so each has a distinct voice. Keep the plot beats.
+```
+
+#### story-writing: Self-test
+
+```bash
+# from the repository root
+python3 -m unittest discover -s skills/story-writing/tests
+```
+
+### `article-writing`
+
+Plan, research, write, fact-check and revise articles, tutorials, interviews, editorials, devlogs and researched long-form pieces in German or English. Claims stay tied to source passages and to the experience you supply.
+
+Profile: Private and Working. Preparation: Provide the topic or draft, audience, purpose, language and target format (Markdown or MDX), plus a research dossier or access to research tools. For a devlog, supply your actual decisions, observations and test status.
+
+Expected result: A plan, draft or revision, and a claim list with source, supporting excerpt and verdict for each factual claim. Unsupported claims are labelled in the text or left out.
+
+Requirements and limits: The skill does not invent sources, quotes, statistics or personal experience. Unknown publishers and community databases stay leads until their provenance is established. A tutorial command counts as tested only if it ran. Not for fiction (`story-writing`), voice-only rework (`human-writing`) or README and API documentation (`documentation-technical-writing`).
+
+#### article-writing: Installation and examples
+
+```bash
+# from the repository root
+tools/install-skills.sh article-writing
+```
+
+Prompts:
+
+**Claude Code:**
+
+```text
+Use the article-writing skill. Write a 900-word German article on how Mietshäuser-Syndikate work, for my blog in ./content/blog. Cite a source for every figure and list the claims you could not support.
+```
+
+**Codex:**
+
+```text
+Use the article-writing skill. Fact-check ./drafts/podman-quadlets.md: record each claim with its source passage and a verdict, and run the commands that can run here.
+```
+
+**oh-my-pi:**
+
+```text
+Use the article-writing skill. Turn ./notes/replay-devlog.md into a devlog post. Keep what we decided and measured, mark the desync as unsolved, and validate the MDX build.
+```
+
+#### article-writing: Self-test
+
+```bash
+# from the repository root
+python3 -m unittest discover -s skills/article-writing/tests
+```
 
 ### `skill-orchestrator`
 
@@ -1554,13 +1540,12 @@ Requirements and limits: Read-only by default. Repairs remain proposals until ap
 
 #### skill-orchestrator: Installation and examples
 
-Install from the repository root:
-
 ```bash
+# from the repository root
 tools/install-skills.sh skill-orchestrator
 ```
 
-Try these prompts in your target project:
+Prompts:
 
 **Claude Code:**
 
@@ -1582,9 +1567,8 @@ Use the skill-orchestrator skill. Check human-writing and documentation-technica
 
 #### skill-orchestrator: Self-test
 
-Run from the repository root:
-
 ```bash
+# from the repository root
 python3 skills/skill-orchestrator/tests/test_orchestrator.py
 ```
 
