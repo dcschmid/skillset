@@ -11,9 +11,10 @@ minutes; full site = all phases, real reviews).
    one (or 2–3 distinct candidates → pick with a one-line why). Write the 3
    concrete decisions it forces (type pair, color strategy, layout rhythm).
    Existing system present → direction must extend it, not replace.
-   **Composition check** (SKILL.md, binding): name the default split hero, change the
-   structure rather than the props, sketch two structurally different first screens and
-   pick one with a product reason (`anti-ai-patterns.md` K).
+   **Composition check** (SKILL.md, binding): name the default split hero, derive the
+   structure from what the visitor needs first and what shape that has, sketch three
+   first screens from different answers and pick one with a product reason
+   (`anti-ai-patterns.md` K).
 3. **Design System.** Author/extend tokens + component contracts:
    `typography.md`, `color-and-composition.md`, `design-principles.md`. In an
    existing system: additions over replacements; token-value edits need a reason.
