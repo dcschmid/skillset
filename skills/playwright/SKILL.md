@@ -34,7 +34,8 @@ playwright-cli snapshot
 
 Read fresh snapshots before using element references, and refresh after
 navigation, dialogs or significant DOM changes. Verify interaction state and
-browser errors as well as screenshots. Use traces for a difficult
+browser errors as well as screenshots; `console` and `requests` show errors and failed calls
+that a screenshot hides. Use traces for a difficult
 reproduction and retain artifacts in the repository's existing output
 location, or `output/playwright/`.
 

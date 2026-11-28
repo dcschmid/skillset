@@ -34,5 +34,17 @@ check("upstream provenance kept", (skill / "upstream.json").is_file())
 check("no empty files", all(f.stat().st_size > 100 for f in skill.rglob("*.md")
       if "__pycache__" not in str(f)))
 
+# every command the docs show must exist in the real CLI (SKIP, never PASS, without one)
+import re, shutil, subprocess
+cli = shutil.which("playwright-cli") or shutil.which("mm-playwright")
+if cli:
+    helptext = subprocess.run([cli, "--help"], capture_output=True, text=True, timeout=60).stdout
+    real = set(re.findall(r"(?m)^  ([a-z][a-z0-9-]+)\b", helptext))
+    docs = "\n".join((skill / f).read_text(encoding="utf-8") for f in ("references/cli.md", "references/workflows.md", "SKILL.md"))
+    used = set(re.findall(r"(?m)^\s*pwcli(?: (?:--session|-s=?)\s*\S+)? ([a-z][a-z0-9-]+)", docs))
+    check("CLI commands in the docs exist", bool(real) and used <= real, f"unknown: {sorted(used - real)}")
+else:
+    print("SKIP CLI command check: no playwright-cli or mm-playwright on PATH")
+
 print("VERDICT:", "PASS" if not failures else f"FAIL {failures}")
 raise SystemExit(0 if not failures else 1)

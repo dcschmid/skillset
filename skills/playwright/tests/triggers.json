@@ -1,0 +1,34 @@
+[
+  {
+    "query": "open https://example.com in a real browser, click the first link and take a screenshot of where it lands",
+    "should_trigger": true
+  },
+  {
+    "query": "reproduce this bug in the browser: after clicking 'Add to cart' twice the counter shows 3. capture a trace",
+    "should_trigger": true
+  },
+  {
+    "query": "walk through our signup form in a real browser and tell me which step breaks in a mobile viewport",
+    "should_trigger": true
+  },
+  {
+    "query": "snapshot the accessibility tree of the pricing page and tell me which buttons have no names",
+    "should_trigger": true
+  },
+  {
+    "query": "write a Playwright test suite with page objects for our checkout flow, to run in CI",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what CSS grid is",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the failing unit test in the pricing module",
+    "should_trigger": false
+  },
+  {
+    "query": "write a bash script that backs up my home directory",
+    "should_trigger": false
+  }
+]

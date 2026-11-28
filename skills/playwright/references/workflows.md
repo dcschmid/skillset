@@ -40,7 +40,7 @@ Capture console messages and network activity after reproducing an issue:
 
 ```bash
 pwcli console warning
-pwcli network
+pwcli requests --filter "/api/"
 ```
 
 Record a trace around a suspicious flow:

@@ -103,15 +103,31 @@ pwcli tab-select 0
 ```bash
 pwcli console
 pwcli console warning
-pwcli network
+pwcli requests --filter "/api/"   # numbered; add --static for assets, --all across navigations
+pwcli request 3                  # full details of request 3 (also request-headers, response-body)
 pwcli run-code "await page.waitForTimeout(1000)"
 pwcli tracing-start
 pwcli tracing-stop
 ```
 
+## Emulation and state
+
+```bash
+pwcli open https://example.com --browser firefox --device "iphone 15"   # or --mobile
+pwcli set-color-scheme dark
+pwcli set-reduced-motion reduce
+pwcli network-state-set offline
+pwcli state-save auth.json      # keep login state out of the repository
+pwcli state-load auth.json
+pwcli find "Add to cart"        # search the snapshot instead of reading all of it
+```
+
+`open` also takes `--headed`, `--persistent` and `--profile <dir>`. Headless sessions shut down
+after an hour without commands (`--idle-timeout 0` disables it).
+
 ## Sessions
 
-Use a named session to isolate work:
+Use a named session to isolate work (`-s=<name>` is the short form; `pwcli list` shows open sessions):
 
 ```bash
 pwcli --session todo open https://demo.playwright.dev/todomvc
