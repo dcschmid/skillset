@@ -95,3 +95,10 @@ python3 tests/test_fiction_audit.py
 ```
 
 `hw_text.editorial_orthography(text, language)` proposes narrow German technical compound and nominalization repairs. It preserves quoted material and code, never rewrites files, and requires contextual verification before application.
+
+## What is new in 1.4.0
+
+English editorial audit: `scripts/hw_repetition.py` (repetition and generation-collapse detection), `scripts/hw_fidelity.py` (revision against
+original: facts, names, quotes, order, length, repetition, pattern weight), `scripts/hw_variant.py` (American or British spelling), more English
+pattern rules in `hw_rules.py` (intensifier stacks, self-answered questions, uplifting endings, stock emotions, dash density) and a score that
+looks at findings in total instead of per axis. `references/editorial-profiles-en.md` holds the profiles. Tests: `tests/test_repetition_fidelity.py`.

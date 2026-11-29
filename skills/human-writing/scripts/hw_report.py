@@ -15,7 +15,7 @@ from hw_rules import RULES, Finding
 _AXES = {
     "clarity": {"signposting", "overexplaining", "hedging"},
     "specificity": {"promotional-inflation", "empty-conclusion", "pseudo-profundity"},
-    "naturalness": {"filler", "generic-transition", "synthetic-enthusiasm", "repetition"},
+    "naturalness": {"filler", "generic-transition", "synthetic-enthusiasm", "repetition", "emotional-overstatement", "consistency"},
     "variety": {"rhythm", "rule-of-three", "formatting-overuse"},
     "structure": {"formulaic-structure", "artificial-contrast", "formatting-overuse"},
 }
@@ -33,7 +33,14 @@ def scores(findings: list[Finding], prose_words: int) -> dict:
             if cat in cats:
                 axes[axis] += w
     out = {a: max(0, 100 - round(100 * v / (3 * dens / 4))) for a, v in axes.items()}
-    out["overall"] = round(sum(out.values()) / len(out)) if out else 100
+    average = round(sum(out.values()) / len(out)) if out else 100
+    # The average over five axes hides a text full of one kind of pattern. The density score looks at all findings together,
+    # and a generation collapse caps everything.
+    total = sum(_SEV_WEIGHT[RULES[f.rule][1]] for f in findings if f.rule not in ("rhythm", "formatting", "enthusiasm-punct"))
+    density = max(0, 100 - round(100 * total / max(dens / 4, 10)))
+    out["overall"] = min(average, density)
+    if any(f.rule == "collapse" for f in findings):
+        out["overall"] = min(out["overall"], 10)
     out["findings_per_100w"] = round(100 * len(findings) / dens, 1)
     out["note"] = "counted findings, not authorship; 100 = nothing flagged in this pass"
     return out

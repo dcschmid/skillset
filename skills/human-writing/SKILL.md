@@ -15,7 +15,7 @@ description: >
 license: MIT
 metadata:
     author: danielschmid
-    version: "1.3.1"
+    version: "1.4.0"
 compatibility: Python 3.10+, stdlib only. Network only for public URL audits;
     all text analysis works offline. Fixtures mode for offline crawl tests.
 ---
@@ -92,6 +92,27 @@ patch JSON; `apply` validates protected spans and applies — dry-run unless
 activation, limitations and honest capability notes (Python never rewrites
 prose productively).
 
+## English editorial audit (since 1.4.0)
+
+For English text the order is original, audit, targeted revision, verification. Load `references/editorial-profiles-en.md` for the profile of
+the text kind (fiction, long-form fiction, NPC dialogue and game narrative, article or devlog, website copy, rewrite job). Keep the
+original untouched and stored; the revision is a separate text.
+
+```bash
+python3 scripts/lint_text.py FILE --lang en --format json      # rule findings, density score, repetition and spelling-variant findings
+python3 scripts/hw_repetition.py FILE                          # repetition and generation-collapse report (exit 1 on collapse)
+python3 scripts/hw_fidelity.py ORIGINAL REVISED                # does the revision keep facts, names, quotes, order, length? (exit 1 = reject)
+```
+
+* A generation collapse (a line repeated many times in a row, a cycling block, a text that stops moving) is a failed generation: keep the
+  original, report it, do not edit the loop. A refrain the author planned is not a collapse.
+* A revision is accepted only when `hw_fidelity.py` finds no hard failure: no changed or added numbers or names, no changed quoted dialogue,
+  no length change beyond 25 % (beyond 10 % is a warning), no broken order of points, no more repetition than before. It counts as improved
+  only when the weighted pattern findings dropped or a repetition problem went away; many changes alone are not an improvement.
+* Maximum two revision passes; if a pass makes the text worse, keep the better earlier version and report the conflict.
+* The score counts findings. It is not evidence of who wrote a text and not a detector probability. Do not push a good text to 100.
+* Keep one spelling variant (en-US or en-GB) per text.
+
 ## Language review
 
 Check grammar, tense, syntax, punctuation and idiom in the original language.
@@ -131,5 +152,6 @@ python3 scripts/fiction_audit.py chapter-01.md chapter-02.md --lang en
 - `references/voice-calibration.md` + `assets/voice-profile.template.md`
 - `references/website-audit.md` / `website-rewrite.md` / `website-voice.md`
 - `references/seo-content.md` · `references/accessibility-content.md`
+- `references/editorial-profiles-en.md` — English profiles: fiction, long-form, NPC/game narrative, articles/devlogs, rewrite jobs
 - `references/agent-integration.md` — per-agent activation + integration table
 - `references/sources.md` — OSS lineage, licenses, attribution
