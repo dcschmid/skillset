@@ -19,7 +19,7 @@ import re
 import zlib
 from collections import Counter
 
-from hw_text import sentences, words
+from hw_text import PROTECT_RE, sentences, words
 
 # A unit repeated this often in a row is a loop, whatever it says.
 RUN_COLLAPSE = 5
@@ -109,7 +109,7 @@ def _progress(tokens: list[str]) -> float:
 
 
 def _compression(text: str) -> float:
-    raw = text.encode("utf-8")
+    raw = re.sub(r"\s+", " ", text).strip().encode("utf-8")      # blank space (and blanked-out code) says nothing about repetition
     return round(len(zlib.compress(raw, 9)) / max(len(raw), 1), 4)
 
 
@@ -120,6 +120,8 @@ def _quote(unit: str, limit: int = 140) -> str:
 
 def analyse(text: str) -> dict:
     """Full report. ``verdict`` is ``clean``, ``refrain`` (repetition that looks intended), ``repetitive`` or ``collapse``."""
+    # Code blocks, links and other protected spans may repeat lines legitimately and are not prose.
+    text = PROTECT_RE.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), text)
     lines = [(offset, value) for offset, value in _lines(text) if _has_words(value)]
     line_units = [_norm(value) for _, value in lines]
     para_units = [_norm(p) for p in re.split(r"\n\s*\n", text) if p.strip() and _has_words(p)]
@@ -170,7 +172,7 @@ def analyse(text: str) -> dict:
         collapse_signals.append(f"{round(100 * line_share)} % of the lines are copies of earlier lines")
     if len(para_units) >= MIN_UNITS_FOR_SHARE and para_copies / len(para_units) >= COPY_SHARE_COLLAPSE:
         collapse_signals.append(f"{round(100 * para_copies / len(para_units))} % of the paragraphs are copies")
-    if len(text) >= MIN_CHARS_FOR_COMPRESSION and ratio <= COMPRESSION_COLLAPSE:
+    if len(re.sub(r"\s+", " ", text)) >= MIN_CHARS_FOR_COMPRESSION and ratio <= COMPRESSION_COLLAPSE:
         collapse_signals.append(f"the text compresses to {round(100 * ratio)} % of its size")
     if len(tokens) >= 400 and progress <= 0.04 and coverage >= 0.5:
         collapse_signals.append("the last third of the text brings no new words")
@@ -222,7 +224,8 @@ def live(text: str, window: int = 2400) -> dict | None:
 
     Looks only at the last ``window`` characters, so it costs little to call every few hundred tokens."""
     tail = text[-window:]
-    if len(tail) < 400:
+    if len(tail) < 400 or tail.count("```") % 2:      # too little to judge, or inside a code block
+        return None
         return None
     lines = [_norm(raw) for raw in tail.split("\n") if raw.strip() and _has_words(raw)]
     run, _, _ = _runs(lines)

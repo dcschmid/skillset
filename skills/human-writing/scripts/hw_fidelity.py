@@ -40,15 +40,24 @@ def _anchors(text: str) -> set[str]:
     return {_stem(w) for w in words(text) if len(w) >= 6 and w.casefold() not in STOP}
 
 
-def _names(text: str) -> set[str]:
-    """Capitalised words that do not open a sentence: names of people, places and things. Rough on purpose; it only has to notice a change."""
+def _names(text: str, ordinary: frozenset = frozenset()) -> set[str]:
+    """Capitalised words that do not open a sentence or a line: names of people, places and things. Rough on purpose; it only has to notice a change.
+    A capitalised word whose lower-case form is an ordinary word of the text ("It", "The") is not a name."""
     found: set[str] = set()
-    for sentence in sentences(text):
-        tokens = re.findall(r"[A-Za-z][A-Za-z'’-]*", sentence)
-        for index, token in enumerate(tokens):
-            if index and token[0].isupper() and token not in ("I", "I'm", "I'll", "I've", "I'd") and not token.isupper():
-                found.add(token.rstrip("'’s") if token.endswith(("'s", "’s")) else token)
+    for line in text.split("\n"):
+        for sentence in sentences(line):
+            tokens = re.findall(r"[A-Za-z][A-Za-z'’-]*", sentence)
+            for index, token in enumerate(tokens):
+                if index and token[0].isupper() and token not in ("I", "I'm", "I'll", "I've", "I'd") and not token.isupper():
+                    base = token[:-2] if token.endswith(("'s", "’s")) else token
+                    if base.casefold() not in ordinary:
+                        found.add(base)
     return found
+
+
+def _ordinary(*texts: str) -> frozenset:
+    """Lower-case words that occur in the texts: if "it" is there, "It" is not a name."""
+    return frozenset(w.casefold() for t in texts for w in re.findall(r"\b[a-z][a-z'’-]*\b", t))
 
 
 def _weight(findings) -> int:
@@ -112,7 +121,8 @@ def compare(original: str, revised: str, *, lang: str = "en", max_length_deviati
     if na - nb:
         fail("numbers-added", "numbers that were not in the original: " + ", ".join(sorted(na - nb)))
 
-    names_b, names_a = _names(original), _names(revised)
+    ordinary = _ordinary(original, revised)
+    names_b, names_a = _names(original, ordinary), _names(revised, ordinary)
     if strict_names and names_b - names_a:
         fail("names-missing", "names that are gone: " + ", ".join(sorted(names_b - names_a)[:8]))
     if strict_names and names_a - names_b:
@@ -126,16 +136,21 @@ def compare(original: str, revised: str, *, lang: str = "en", max_length_deviati
     anchors_b, anchors_a = _anchors(original), _anchors(revised)
     kept = round(len(anchors_b & anchors_a) / len(anchors_b), 3) if anchors_b else 1.0
     new = round(len(anchors_a - anchors_b) / len(anchors_a), 3) if anchors_a else 0.0
-    if kept < 0.35:
+    small = wb < 40          # a few sentences give too little vocabulary and too few points to judge either
+    if small:
+        pass
+    elif kept < 0.35:
         fail("vocabulary", f"only {round(100 * kept)} % of the original's content words survive")
     elif kept < 0.5:
         warn("vocabulary", f"{round(100 * kept)} % of the original's content words survive")
-    if new > 0.65 and wa > 40:
+    if small:
+        pass
+    elif new > 0.65 and wa > 40:
         fail("new-content", f"{round(100 * new)} % of the revised content words are not in the original")
     elif new > 0.5 and wa > 40:
         warn("new-content", f"{round(100 * new)} % of the revised content words are not in the original")
 
-    order = _order_score(sentences(original), sentences(revised))
+    order = 1.0 if small else _order_score(sentences(original), sentences(revised))
     if order < 0.6:
         fail("order", f"the order of the points changed (kept for {round(100 * order)} % of neighbouring sentences)")
     elif order < 0.8:

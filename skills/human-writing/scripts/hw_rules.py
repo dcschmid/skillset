@@ -17,6 +17,8 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
+import hw_variant
+from hw_repetition import analyse as _repetition
 from hw_text import PROTECT_RE, damaged_joins, detect_lang, paragraphs, repeated_phrases, rhythm, sentences, words
 
 # id -> (category, default severity, why)
@@ -92,7 +94,7 @@ _DE = {
 # --------------------------------------------------------------- lexicons (en)
 _EN = {
     "filler": [
-        r"in today['\u2019]s \w+[- ]?\w* (?:world|era|age)", r"it['\u2019]s (?:important|crucial|essential|worth) to (?:note|remember|mention)",
+        r"in today['\u2019]s (?:[\w-]+ ){1,3}(?:world|era|age|landscape|economy|environment)", r"it['\u2019]s (?:important|crucial|essential|worth) to (?:note|remember|mention)",
         r"let['\u2019]s (?:dive|delve|jump|explore) (?:in|into)", r"at its core", r"here['\u2019]s the thing",
         r"needless to say", r"the ever[- ]?evolving landscape", r"the future isn['\u2019]t coming",
         r"what nobody tells you", r"the part everyone misses", r"let that sink in",
@@ -284,16 +286,14 @@ def _english_extras(text: str, clean_text: str, offs: list[int], out: list[Findi
     dashes = clean_text.count("—") + clean_text.count(" – ")
     if dashes >= 4 and 100 * dashes / count >= 1.2:
         emit("dash-density", f"{dashes} dashes in {count} words", clean_text.find("—") if "—" in clean_text else 0, "Use full stops and commas for most of them.")
-    from hw_variant import analyse as variant
-    mixed = variant(text)
+    mixed = hw_variant.analyse(text)
     if mixed["variant"] == "mixed":
         shown = ", ".join(list(mixed["minority"])[:4])
         emit("variant-mix", f"{mixed['dominant']} text with: {shown}", 0, "Keep one spelling variant: " + "; ".join(f"{w} → {v['suggest']}" for w, v in list(mixed["minority"].items())[:4]))
 
 
 def _repetition_findings(text: str, offs: list[int], out: list[Finding]) -> None:
-    from hw_repetition import analyse
-    report = analyse(text)
+    report = _repetition(text)
     if report["verdict"] == "collapse":
         position = report["collapse_starts_at"] or 0
         line, col = _locate(position, offs)

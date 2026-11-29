@@ -63,3 +63,15 @@ def analyse(text: str) -> dict:
     return {"variant": variant, "american": us, "british": uk, "dominant": ("en-US" if a >= b else "en-GB") if (a or b) else None,
             "minority": {w: {"suggest": s, "count": (uk if w in uk else us)[w]} for w, s in minority.items()},
             "note": "spelling pairs only; words that are the same in both variants are not evidence"}
+
+
+def convert(word: str, target: str) -> str | None:
+    """The spelling of ``word`` in ``target`` ("en-US" or "en-GB"), keeping its capitalisation, or None when it already fits or is not in the list."""
+    low = word.casefold()
+    table = _UK if target == "en-US" else _US
+    other = table.get(low)
+    if other is None:
+        return None
+    if word.isupper() and len(word) > 1:
+        return other.upper()
+    return other.capitalize() if word[:1].isupper() else other
