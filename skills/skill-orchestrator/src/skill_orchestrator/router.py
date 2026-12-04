@@ -58,6 +58,12 @@ DOMAIN_TOKENS = {
                 "schreib", "writing"),
     "asset3d": ("3d asset", "modell", "model ", "character", "mesh",
                 "concept art", "reference image", "low-poly"),
+    # one driver + vehicle pair from a reference sheet (Riff Racers pipeline);
+    # a plain "kart" or "character" stays with the generic 3D asset skill
+    "character-production": ("riff racers", "racing driver", "driver and kart",
+                             "driver and their kart", "driver + kart",
+                             "design lock", "seated pose", "driving animation",
+                             "personality animation", "drivers/", "fahrer"),
 }
 GAME_DOMAIN = ("game", "spiel", "level", "gameplay", "player", "npc",
                "tilemap", "genre", "platformer", "rpg", "shooter")
@@ -78,8 +84,8 @@ BASE_SCORE = 10
 class RouteChoice:
     skill: str
     score: int
+    role: str            # primary | support | gate | dependency
     reason: str
-    role: str            # primary | support | gate
 
 
 @dataclass
@@ -122,6 +128,10 @@ def detect(task: str) -> tuple[list[str], list[str]]:
     tech = sorted({t for t in TECH_SKILL_MAP if t in low and TECH_SKILL_MAP[t]})
     domains = sorted({d for d, toks in DOMAIN_TOKENS.items()
                       if any(t in low for t in toks)})
+    # "design lock" is a production gate, not a request for visual design
+    if "design" in domains and not any(
+            t in low.replace("design lock", "") for t in DOMAIN_TOKENS["design"]):
+        domains.remove("design")
     if ARTICLE_TASK.search(task):
         domains.extend(("article", "writing"))
     elif FICTION_TASK.search(task):
@@ -173,6 +183,9 @@ def route(task: str, catalog: dict, graph: Graph,
         if d == "asset3d":
             add("lowpoly-reference-to-blender", BASE_SCORE + 5,
                 "3D asset task")
+        if d == "character-production":
+            add("forma-character-production", BASE_SCORE + 20,
+                "driver + vehicle production from a reference sheet")
 
     for sid, s in skills.items():
         if sid.lower() in low and sid not in scores:

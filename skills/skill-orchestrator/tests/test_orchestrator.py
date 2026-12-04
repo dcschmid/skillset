@@ -642,6 +642,32 @@ description: Use when alpha tasks.
         self.assertNotIn("astro", [c.skill for c in plan.selected],
                          "no web skill hijack on game task")
 
+    # driver production goes to its own skill; generic 3D assets do not
+    def test_routing_character_production(self):
+        repo = make_repo(self.tmp, {
+            "lowpoly-reference-to-blender":
+                VALID.format(name="lowpoly-reference-to-blender"),
+            "forma-character-production":
+                VALID.format(name="forma-character-production")})
+        cat = build_catalog(Discovery(repo))
+        graph = build_graph(cat)
+
+        def picked(task):
+            plan = route(task, cat, graph)
+            return {c.skill: c.role for c in plan.selected}
+        p = picked("start driver 03 for riff racers from the approved "
+                   "reference sheet, model driver and kart, rig and animate")
+        self.assertEqual(p.get("forma-character-production"), "primary")
+        p = picked("create the driving animations for drivers/02-nova-pulse")
+        self.assertEqual(p.get("forma-character-production"), "primary")
+        p = picked("Neuer Fahrer für Riff Racers: Referenzblatt analysieren "
+                   "und Design Lock ausfüllen")
+        self.assertEqual(set(p), {"forma-character-production"})
+        for task in ("model a low-poly rock prop in blender from concept art",
+                     "compare ./assets/kart.blend with ./ref/kart.png",
+                     "update the database driver in the backend"):
+            self.assertNotIn("forma-character-production", picked(task), task)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
