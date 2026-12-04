@@ -23,14 +23,19 @@ Optional overlay for the Riff Racers project (loaded only when
 
 | Asset | Polygon budget (tris) | Draw materials |
 |---|---:|---|
-| Driver character | 2500–4000 | ≤ 4 |
-| Face region | ≤ 1200 (inside character budget) | — |
-| Kart | 1500–3000 | ≤ 6 |
+| Driver character | ≤ 7,500 | ≤ 24 |
+| Face region | — (inside character budget) | — |
+| Kart | ≤ 5,000 | ≤ 8 |
 | Track module | ≤ 1500 | ≤ 4, shared atlas |
 | Small prop | ≤ 300 | shared |
 
-Scene frame budget: 12 karts + 12 drivers + track must stay under
-~150k tris total, ~40 draw calls on integrated graphics.
+Driver and kart budgets were raised on 2026-12-04 to the approved Mika Blaze
+pilot (7,006 / 24 and 4,784 / 8). Drivers and karts are produced with the
+`forma-character-production` skill, which owns their budgets, facing (−Y in
+Blender) and folder layout; this profile keeps track modules and props.
+At the ceiling, 12 drivers + 12 karts alone reach 150k tris and 384 materials,
+so the old ~40 draw-call target on integrated graphics no longer holds;
+measure in Defold before promising performance.
 
 ## Quality gates (project override)
 

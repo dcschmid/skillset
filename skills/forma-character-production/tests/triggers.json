@@ -1,0 +1,36 @@
+[
+  {
+    "query": "we have the approved reference sheet for driver 03 of riff racers, 'Bass Boulder', a laid-back reggae driver. Start the production: set up drivers/03-bass-boulder, analyse the sheet and lock the design before any modelling.",
+    "should_trigger": true,
+    "files": {"drivers/01-mika-blaze/README.md": "# Driver 01: Mika Blaze (master archive)\n", "reference/bass_boulder_sheet.png": "png"}
+  },
+  {
+    "query": "Driver 02 Nova Pulse is rigged and seated in her kart. Create the 13 driving animations (drive_idle, accelerate, steer_left ... reverse) for her and the kart, keep the approved meshes untouched, and give me contact sheets to review.",
+    "should_trigger": true
+  },
+  {
+    "query": "check drivers/02-nova-pulse before I sign it off: are all 25 standard clips in the GLBs, does the master still match the approved design signature, and is the folder clean?",
+    "should_trigger": true,
+    "files": {"drivers/02-nova-pulse/README.md": "# Driver 02: Nova Pulse\n"}
+  },
+  {
+    "query": "model the second racer's kart in Forma from the side and top blueprint on the sheet, then render front, side, top and rear views and score it against the reference",
+    "should_trigger": true
+  },
+  {
+    "query": "model a low-poly tree and a rock set for the race track in Blender from this concept art",
+    "should_trigger": false
+  },
+  {
+    "query": "our exported GLBs have black textures in Godot; audit the materials and texture colour spaces",
+    "should_trigger": false
+  },
+  {
+    "query": "load mika_blaze_driver.glb in Defold and play drive_idle on the model component when the race starts",
+    "should_trigger": false
+  },
+  {
+    "query": "make a Forma model of a wall-mount bracket with two M4 holes and export it as STEP",
+    "should_trigger": false
+  }
+]

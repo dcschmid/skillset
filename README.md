@@ -5,7 +5,7 @@ a workflow for a particular job: what to inspect first, how to proceed, and how
 to verify the result. Name the skill and describe your goal; the agent works in
 your current project using its rules and tools.
 
-The collection contains **29 skills** covering web development, backends, games,
+The collection contains **30 skills** covering web development, backends, games,
 design, security, testing, and writing. These guides are for people. Each
 `SKILL.md` contains the binding agent instructions.
 
@@ -49,6 +49,7 @@ subsequent task.
 | Develop a visual identity, maintain tokens, or implement Figma requirements | `design-authenticity`, `design-system-ui`, `figma-source-of-truth` |
 | Build gameplay | `godot` or `defold-development` |
 | Work on 3D assets, textures, or audio | `lowpoly-reference-to-blender`, `game-asset-pipeline-shaders`, `game-audio-sound-design` |
+| Produce a rigged, animated racing driver and kart from a reference sheet | `forma-character-production` |
 | Review, simplify, or harden code | `ultimate-code-review`, `ultimate-code-quality-refactoring`, `lean-engineering`, `ultimate-security-hardening` |
 | Address failing CI or review comments | `ci-triage`, `review-followup` |
 | Check security-relevant changes with Semgrep | `semgrep-security` |
@@ -181,6 +182,7 @@ to your target project still need that project's own verification.
 | Skill | Purpose | Profile |
 |---|---|---|
 | [lowpoly-reference-to-blender](#lowpoly-reference-to-blender) | Build 3D assets from reference images | private |
+| [forma-character-production](#forma-character-production) | Produce a game driver and vehicle from a reference sheet | private |
 | [defold-development](#defold-development) | Develop games with Defold | private |
 | [godot](#godot) | Develop games with Godot | private |
 | [game-asset-pipeline-shaders](#game-asset-pipeline-shaders) | Check materials, textures, and exports | private |
@@ -254,6 +256,52 @@ Use the lowpoly-reference-to-blender skill. Check the existing prop export for D
 ```bash
 # from the repository root
 blender -b --python skills/lowpoly-reference-to-blender/tests/test_e2e_pipeline.py
+```
+
+### `forma-character-production`
+
+Produce one complete low-poly racing driver and their vehicle from an approved reference sheet: Forma modelling, Blender refinement, rigs, face controls, correctives, the 25 standard driving and personality animations, validated GLB exports and a clean `drivers/NN-name/` folder. Built from the approved Mika Blaze pilot of Riff Racers, which is the quality benchmark, not a template.
+
+Profile: Private. Preparation: Provide the driver ID, name, music genre, personality / biography and the approved master reference sheet. Needs the Forma CLI, Blender (Blender MCP add-on or background), Python 3 with numpy and Pillow; ffmpeg for preview videos.
+
+Expected result: A reviewed driver folder with Forma sources, the Blender master, driver and vehicle GLBs, previews and documentation, delivered through nine review gates from the design lock to delivery.
+
+Requirements and limits: The reference sheet is the only design source; each driver keeps an individual identity. Visual accuracy of at least 90/100 needs rendered comparisons, otherwise VISUAL_REVIEW_REQUIRED. Approved models are design-locked and checked by signature and GLB comparison. Defold runtime behaviour is not tested. At most 3 parallel EEVEE renders on this machine.
+
+#### forma-character-production: Installation and examples
+
+```bash
+# from the repository root
+tools/install-skills.sh forma-character-production
+# Claude Code: syncs the whole private profile, not just this skill
+tools/install-skills.sh --claude private
+```
+
+Prompts:
+
+**Claude Code:**
+
+```text
+Use the forma-character-production skill for Riff Racers. Start driver 02: name "Nova Pulse", genre Synthwave, biography in notes/nova_pulse.md, approved sheet reference/nova_pulse_sheet.png. Scaffold the folder, analyse the sheet and fill the design lock. Stop at gate G1.
+```
+
+**Codex:**
+
+```text
+Use the forma-character-production skill. Driver 02 is at gate G6. Fit the seated pose to the approved kart and report penetration, IK error and seat contact with renders. Do not change the kart.
+```
+
+**oh-my-pi:**
+
+```text
+Use the forma-character-production skill. Validate drivers/02-nova-pulse: exports against the animation standard, the master against the last approved design signature, and the folder against the directory standard. Report only.
+```
+
+#### forma-character-production: Self-test
+
+```bash
+# from the repository root (Blender part is SKIP without blender or with NO_BLENDER=1)
+python3 skills/forma-character-production/tests/test_skill.py
 ```
 
 ### `defold-development`
@@ -1614,6 +1662,7 @@ python3 -m py_compile skills/*/scripts/*.py skills/*/tests/*.py
 node skills/design-system-ui/tests/run.mjs
 TEST_HOME=$(mktemp -d) bash tools/test_installer.sh
 python3 skills/godot/tests/test_skill.py
+python3 skills/forma-character-production/tests/test_skill.py
 bash skills/godot/scripts/headless_check.sh skills/godot/examples/base-project
 ```
 
@@ -1629,7 +1678,7 @@ skill section and its local README together.
 ### Documented local environment
 
 Repository instructions record Blender 5.3.0, hash `02f0899d`, with bundled
-Python 3.13, and Godot 4.7.2-stable, commit `ed1daf0b`. These describe the
+Python 3.13, Godot 4.7.2-stable, commit `ed1daf0b`, and Forma 0.4.2. These describe the
 documented local baseline, not requirements for every target project or versions
 newly measured during this documentation change. System Python has no `bpy`;
 run scripts importing it inside Blender. Verify engine and framework claims

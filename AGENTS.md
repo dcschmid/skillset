@@ -30,7 +30,11 @@ symlink, never copied, into `~/.claude/skills` (Claude Code) and
   by string inside try/except.
 - glTF: `io_scene_gltf2` with `export_format/export_yup/use_selection/
   export_apply` verified present.
-- Convention for all assets: **+Z up, +Y facing, +X right; 1 BU = 1 m.**
+- Convention for all assets: **+Z up, +Y facing, +X right; 1 BU = 1 m.** Recorded exception (2026-12-04):
+  Riff Racers drivers and karts from forma-character-production face −Y in Blender (+Z in glTF), as the approved
+  pilot does.
+- Forma 0.4.2 at `~/.local/bin/forma` (`forma eval --strict --scene`, `forma render`) used by
+  forma-character-production; rebuilds are surface-identical, not byte-identical.
 - Godot 4.7.2-stable (`ed1daf0b`) at `~/.local/opt/godot-4.7.2/godot` (`godot`
   on PATH); `--headless --import` / `--quit-after` verified on this machine.
 

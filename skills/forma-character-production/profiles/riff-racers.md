@@ -1,0 +1,66 @@
+# Profile: Riff Racers
+
+Loaded for Riff Racers drivers (music-themed kart racing, Defold, 12 drivers each with their own kart). The skill
+was built on this project; the base workflow stays usable for other character + vehicle pairs.
+
+## Art direction (shared by every driver)
+
+- Stylized low-poly: flat-shaded facets, purposeful chamfers, readable silhouettes at game distance, no smooth
+  shading, no texture painting beyond small palette textures.
+- Chunky, slightly heroic proportions: large head (the pilot head group was scaled +7 % around the chin), big hands
+  and footwear, compact torso. The exact ratios come from each sheet.
+- Faces carry the identity: decal-shell eyes, brows, mouth on an angular head; expressions through shape keys.
+- Vehicles: angular faceted shells, chunky tyres, a visible engine and exhaust, decals that echo the driver's emblem.
+- Shared look, individual design: the drivers share the rendering style and level of detail, not the shapes. Each
+  driver gets its own silhouette, palette, emblem, hair mass and vehicle silhouette from its sheet.
+
+## Music genre → design and motion
+
+Genre informs personality and motion; the sheet decides every visual. Write the chosen mapping into the brief:
+tempo (bpm) for the groove loops, the signature gesture (`character_select`, `victory_*`), and the attitude at the
+wheel (`drive_idle`, `boost`). Mika (rock): 120 bpm, rock "horns", fist pumps, confident smirk.
+
+## Benchmark: Mika Blaze (driver 01, approved)
+
+`drivers/01-mika-blaze/` is the quality benchmark and the reference implementation. Use it to calibrate level of
+detail, rig and clip quality. Do not use its geometry, palette, silhouette or key poses as a template.
+
+| Item | Mika Blaze |
+|---|---|
+| Driver | 3,703 vertices, 7,006 triangles, 24 materials, 57 bones (44 deform), 39 shape keys (29 face controls, 6 correctives) |
+| Kart | 15 meshes, 4,784 triangles, 8 materials, 11 bones |
+| Clips | 25 driver clips, 17 kart clips, 60 fps, driver GLB 9.4 MB |
+| Forma stage | kart ≈ 88 → 90, driver ≈ 83 → 90 (edge) on the Forma rubric |
+| Blender stage | driver ≈ 90.5, kart ≈ 92.5 |
+| Effort | 9 tasks; the largest losses: design-lock regression of the kart (Task 07), reactions too small at game distance |
+
+## Budgets
+
+Decided by the reviewer on 2026-12-04: the budget is raised to the level of the approved pilot. These ceilings
+replace the older 2,500–4,000 triangles / ≤ 4 materials of the `lowpoly-reference-to-blender` profile for drivers and
+karts. Copy them into section 7 of every brief and pass them to `validate_glb.py`.
+
+| Asset | Ceiling | Mika Blaze |
+|---|---|---|
+| Driver triangles | 7,500 | 7,006 |
+| Driver materials | 24 | 24 |
+| Kart triangles | 5,000 | 4,784 |
+| Kart materials | 8 | 8 |
+| Driver + kart clips | 25 + 17 | 25 + 17 |
+
+Consequence to measure, not assume: 12 drivers and 12 karts at the ceiling are up to 150,000 triangles and 384
+materials before the track, far above the old target of about 40 draw calls on integrated graphics. Defold
+performance with a full grid is UNVERIFIED; if it is too slow, merging materials into one palette texture per
+driver is the first lever (it changes no geometry), and that change needs its own review.
+
+## Engine
+
+Defold, glTF 2.0 GLB. Nothing of the pilot has been tested in Defold yet; the open runtime points are listed in
+`references/export-validation.md`. Engine integration belongs to `defold-development`.
+
+## Conventions that differ from repository defaults
+
+- Facing (decided 2026-12-04): drivers and karts face **−Y in Blender** (+Z in glTF, the glTF / Defold forward),
+  as the approved pilot does, so rigs, clips and scripts stay compatible. This is a recorded exception to the
+  repository-wide "+Y facing" in `AGENTS.md`.
+- Driver folders live in `drivers/NN-driver-name/` of the production project, not in `assets/`.
