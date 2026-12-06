@@ -57,8 +57,9 @@ Run all of it after every export; a FAIL blocks the delivery.
       (`cmp` or `compare_glb.py`).
 - [ ] Visual: reimport render (turnaround + one seated frame) compared with the master render. Numbers do not catch
       a wrong material or a missing decal.
-- [ ] `defold-development/scripts/gltf_preflight.py` on all GLBs (static importability). Anything not run in the
-      engine stays UNVERIFIED in the report.
+- [ ] `defold-development/scripts/gltf_preflight.py` on all GLBs (static importability), then
+      `scripts/defold_runtime_test.py … --engine-run` when Java, bob.jar and a display exist (section "Engine
+      hand-over notes"). Anything not run in the engine stays UNVERIFIED in the report.
 - [ ] Sizes and SHA-256 of every shipped file recorded in `technical_validation_report.md`.
 
 ## Commands
@@ -79,14 +80,24 @@ only after compare and review pass.
 
 ## Engine hand-over notes (Defold)
 
-Open points from the pilot's static review (none were tested in Defold; keep them UNVERIFIED until a runtime test):
+Runtime test with `scripts/defold_runtime_test.py` (Defold 1.14.1, Linux, Vulkan on AMD RADV, 2026-12-06): Mika,
+Daniel, Tex and Nia **PASS**: bob build without errors, engine start without errors, all 25 driver clips and 17 vehicle
+clips play, morph target counts match the GLB (37–40), the clips animate the morph weights (max 0.99–1.10), the
+vehicle's rigid bone children (wheels, steering wheel) follow the vehicle clips, the podium loads.
 
-| Topic | Risk |
+```bash
+python3 scripts/defold_runtime_test.py drivers/NN-slug --bob PATH/bob.jar --out WORK/defold_test --engine-run \
+  --shot-cmd 'spectacle -b -n -a -o {out}'      # screenshots optional; without --engine-run: build only
+```
+
+What the integration must do (the GLBs themselves need no change):
+
+| Topic | Finding |
 |---|---|
-| Vehicle meshes are rigid bone children, not skinned | whether Defold animates them with the bones; fallback: rigid 1.0 skin weights or drive chassis / steering from code |
-| Morph `weights` channels inside clips | whether they play automatically; fallback: `model.set_blend_weights()` from code |
-| One clip per model component | analog steering via `steer_*` hold clip + cursor instead of blending |
-| Sparse accessors (morph deltas) | importer support; re-export with sparse disabled if needed |
+| Clips | An animation set takes **one animation per GLB file**, named after the file; the other clips of a multi-clip GLB are dropped silently. Split the clips into one GLB per clip (the test script does it) or export them that way for the game |
+| Morph targets | Imported (2D array texture `morph_targets`, three layers per target) and animated by the clips; they render only with a vertex shader that samples `morph_targets` with the weights uniform `morph_targets_weights[ceil(n/4)]` (manual: model-animation, "Shader support"). The built-in 1.14.1 shaders contain no morph code. `model.set_blend_weights()` overrides work |
+| Vulkan shaders | Without `[shader] output_spirv = 1` every shader failed on Vulkan ("Unable to get a valid shader from a ShaderDesc") |
+| Vehicle | Rigid bone-child meshes need a non-skinned material (bob refuses a skinned one); they follow the bones |
+| Not tested | the game's own materials and pipeline, OpenGL / GLES2 / WebGL, Windows, HTML5, performance and draw calls |
 | Draw calls | one primitive per material per mesh; many materials = many draw calls |
-| GPU skinning on GLES2 / WebGL1 | needs float textures or CPU skinning |
-| File size | driver GLB ≈ 9.4 MB, mostly per-frame keys |
+| File size | driver GLB ≈ 9.4–10.4 MB, mostly per-frame keys; one GLB per clip repeats the mesh unless the clip files carry only the animation |

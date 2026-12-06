@@ -24,6 +24,15 @@ Game task (godot + 3D assets):
     only when 3D assets are in scope) → verification(godot tests /
     project runner)
 
+3D character production (Riff Racers driver, workflow V2.0 of the
+production skill):
+
+    coordinate+gates(forma-character-production: analysis, component plan,
+    gates G1, D, A, B, C, E, G5–G9) → modelling support
+    (lowpoly-reference-to-blender when Blender modelling is named)
+    → asset-pipeline(game-asset-pipeline-shaders for counts, draw calls,
+    glTF checks) → engine integration (defold-development, separate task)
+
 Quality gates between steps are emitted only when the selected skills
 imply them (a11y PASS != conformance; security confirm-before-fix;
 perf lab-vs-field; functional test gate). Duplicate gates are deduped;

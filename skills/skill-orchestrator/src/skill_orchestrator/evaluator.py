@@ -448,4 +448,8 @@ DEFAULT_ROUTING_PROBES = [
      ["godot"]),
     ("Audit the security of our Next.js dashboard",
      ["ultimate-security-hardening", "react-nextjs"]),
+    ("Produce Riff Racers driver 04 and their kart from the approved reference sheet",
+     ["forma-character-production"]),
+    ("check triangle count, materials and draw calls of the driver and kart GLB",
+     ["game-asset-pipeline-shaders"]),
 ]

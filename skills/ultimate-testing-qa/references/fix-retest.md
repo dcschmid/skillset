@@ -53,6 +53,16 @@ Report rows move FAIL → PASS with evidence pointers (trace file, vitest
 output, screenshot pair). qa.mjs report renders both snapshots; never
 overwrite the before-file (dated suffix).
 
+## Stop rule (no endless fix loops)
+
+Two consecutive fix attempts that leave the failing test red (or only move
+the failure) mean the hypothesis is wrong, not that the patch needs one more
+tweak. Stop, keep the best state (git stash / branch), go back to step 2 with
+a new hypothesis and, if needed, a different technique (bisect instead of
+reading, trace instead of logs). If the new approach also fails twice, stop
+and hand the evidence to the user (handoff packet below) with status NEEDS
+REVIEW. Never widen a symptom patch to make a test pass.
+
 ## Handoff packet (source not editable)
 
 repro steps · failing artifact (spec file) · observed vs expected · located

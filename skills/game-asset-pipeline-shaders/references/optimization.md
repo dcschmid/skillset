@@ -35,6 +35,29 @@ measurement.
 - vertex-cache/fetch optimize: reversible reindex, verify render unchanged.
 - instancing: identical meshes report; merge only with approval.
 
+## Characters and vehicles: performance evidence
+
+For rigged characters and vehicles, report from the exported GLB, not from
+the Blender scene: `gltf_validate.py FILE.glb` prints a `stats:` note with GPU
+vertices (after seam / hard-edge splits), triangles, mesh primitives drawn per
+node instance (`draw_calls(est)`), materials used, skins, max joints per skin,
+influences per vertex, morph targets, clips, channels, keyframes and bytes.
+
+- Measured example (Riff Racers driver 02, 2026-12-05): driver 7,264 tris,
+  14,235 GPU verts (seams and flat shading split vertices), 16 primitives, 68 joints,
+  39 morph targets, 25 clips, 10.6 MB; kart 4,772 tris, 27 primitives for 9
+  materials (one primitive per mesh object and material: separate rigid parts
+  cost draw calls even when they share a material).
+- A grid of N characters multiplies these numbers; state the sum and mark the
+  frame-time effect `estimated` until measured in the engine.
+- Optimise only with evidence and only where the approved look survives:
+  merging rigid parts that share a material and bone, a palette texture
+  instead of many flat materials, keyframe reduction of baked clips. Each
+  change of an approved asset needs its owner's design-lock check (pixel diff
+  of turnarounds, geometry compare) before it ships.
+- No triangle limit (a reviewer may lift one) is not a reason to skip the
+  numbers: report them anyway.
+
 ## Optimization report (every optimize/benchmark/compare run)
 
 before/after per asset: file size · VRAM (est/meas) · verts · tris · draw

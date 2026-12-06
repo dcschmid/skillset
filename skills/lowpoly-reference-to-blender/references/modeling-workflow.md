@@ -57,6 +57,11 @@ later ops work on clean data.
 A pass is not "done" because it looks good in the viewport. It is done when
 the rendered views match the reference within tolerance.
 
+Stop rule: two consecutive rounds without meaningful improvement on a
+component → find the cause, keep the best version, switch the construction
+method for that component; if that also fails, ask the user. Keep lighting and
+cameras fixed while judging geometry.
+
 ## Blender 5.3 API notes (verified on 5.3.0 / 02f0899d)
 
 - `Mesh.validate()` exists; `Mesh.is_manifold` and `Mesh.use_auto_smooth` are

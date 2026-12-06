@@ -9,6 +9,8 @@
 3. forma (SKIP without the CLI): build a two-part model, forma_previews, forma_rebuild_check identical / different
 4. Blender end-to-end (SKIP without blender): fixture master with all 25 clips -> bake_export -> validate_glb PASS,
    driven shape key baked, design_signature stable, render_clip_frames writes frames
+5. V2.0 modelling tools: profile_cmp width delta on synthetic silhouettes; mesh_lib builders give closed meshes and
+   retire() parks the replaced part (Blender, SKIP without it)
 Prints PASS / FAIL / SKIP per check; exit 0 only if nothing failed and at least one check ran.
 Usage: python3 tests/test_skill.py [--no-blender]   (or NO_BLENDER=1)
 """
@@ -291,6 +293,15 @@ for rel in ["README.md", "source/forma/nova_pulse_driver.forma", "source/forma/n
 shutil.rmtree(proj / "work")
 r = py("check_driver_dir.py", drv)
 check("check_driver_dir.final_pass", r.returncode == 0 and "VERDICT PASS" in r.stdout, r.stdout[-800:])
+# V2.0: Forma optional per asset; a source without its export fails, no Forma at all is a WARN
+fsrc, fexp = drv / "source/forma/nova_pulse_kart.forma", drv / "source/forma/forma_export/nova_pulse_kart_forma.glb"
+fexp.rename(fexp.with_suffix(".bak"))
+r = py("check_driver_dir.py", drv)
+check("check_driver_dir.forma_source_needs_export", r.returncode == 1 and "FAIL  approved_forma_export_vehicle" in r.stdout, r.stdout[-500:])
+fsrc.rename(fsrc.with_suffix(".bak"))
+r = py("check_driver_dir.py", drv)
+check("check_driver_dir.blender_only_vehicle_warns", r.returncode == 0 and "WARN  forma_vehicle" in r.stdout, r.stdout[-500:])
+fsrc.with_suffix(".bak").rename(fsrc); fexp.with_suffix(".bak").rename(fexp)
 (drv / "source" / "blender" / "nova_pulse_master.blend1").write_text("x")
 r = py("check_driver_dir.py", drv)
 check("check_driver_dir.flags_leftovers", r.returncode == 1 and "FAIL  no_temporary_leftovers" in r.stdout)
@@ -382,6 +393,45 @@ else:
                 "--frames", "2", "--views", "front3q", "--size", "160x180", "--engine", "WORKBENCH")
         frames = sorted((tmp / "frames").rglob("*.png"))
         check("e2e.render_clip_frames", len(frames) == 4 and "RENDER_DONE" in r.stdout, r.stdout[-400:] + r.stderr[-400:])
+
+# ------------------------------------------------------------------ 5. V2.0 modelling tools
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+if Image is None or np is None:
+    skip("profile_cmp", "numpy / Pillow not installed")
+else:
+    ref = np.full((200, 200, 3), 255, "uint8"); ref[0:200, 50:150] = (90, 60, 40)          # 100 px wide, 200 tall
+    ren = np.zeros((400, 400, 4), "uint8"); ren[0:400, 120:280, 3] = 255                   # 160 / 400 -> 80 units
+    Image.fromarray(ref).save(tmp / "pref.png"); Image.fromarray(ren).save(tmp / "pren.png")
+    r = py("profile_cmp.py", tmp / "pref.png", tmp / "pren.png", "--height", "200", "--z0", "100", "--z1", "100",
+           "--json", tmp / "prof.json")
+    rows = json.loads((tmp / "prof.json").read_text())["rows"] if (tmp / "prof.json").exists() else []
+    check("profile_cmp.width_delta", r.returncode == 0 and rows and abs(rows[0]["delta"] + 20) <= 2.5, r.stdout[-300:])
+if NO_BLENDER or not shutil.which("blender"):
+    skip("mesh_lib", "--no-blender" if NO_BLENDER else "blender not on PATH")
+else:
+    code = tmp / "ml.py"
+    code.write_text(
+        "import sys, bpy, bmesh\n"
+        f"sys.path.insert(0, {str(S)!r})\n"
+        "from mesh_lib import *\n"
+        "col = bpy.context.scene.collection; bpy.data.materials.new('m')\n"
+        "H = [(0, [(0,-10),(6,-8),(9,0),(6,8),(0,10)]), (20, [(0,-12),(8,-9),(11,0),(8,9),(0,12)])]\n"
+        "bm = bmesh.new(); loft(bm, [full_ring(lerp_half(H, z), z) for z in (0, 10, 20)], cap0=(0,0,-3), cap1=None)\n"
+        "ok = project(bm, bvh_of(bm), [(-3,8),(3,8),(3,12),(-3,12)], 'y', -1, 0.3, 0.8, cuts=1)\n"
+        "objs = [to_object('head', bm, 'm', col, scale=0.01)]\n"
+        "bm = bmesh.new(); shell(bm, [[(x,-12,z) for x in (-4,0,4)] for z in (0,4)], [[(x,-11,z) for x in (-4,0,4)] for z in (0,4)]); objs.append(to_object('slab', bm, 'm', col))\n"
+        "bm = bmesh.new(); tube(bm, [oval(0,0,5,5,z,8) for z in (0,3)], [oval(0,0,4,4,z,8) for z in (0,3)]); objs.append(to_object('tube', bm, 'm', col))\n"
+        "bm = bmesh.new(); hull(bm, [(0,0,0),(1,0,0),(0,1,0),(0,0,1),(0.2,0.2,0.2)]); objs.append(to_object('hull', bm, 'm', col))\n"
+        "retire(['tube'])\n"
+        "print('MESHLIB', ok, [mesh_report(o)[1:] for o in objs], bpy.data.objects['tube_forma'].users_collection[0].name)\n")
+    r = run(shutil.which("blender"), "-b", "--factory-startup", "--python", code)
+    line = next((ln for ln in r.stdout.splitlines() if ln.startswith("MESHLIB")), "")
+    check("mesh_lib.closed_meshes_and_retire",
+          line == "MESHLIB True [(0, 0, False), (0, 0, False), (0, 0, False), (0, 0, False)] _replaced_forma",
+          line or r.stderr[-400:])
 
 shutil.rmtree(tmp, ignore_errors=True)
 print(f"SUMMARY pass={n_pass} fail={n_fail} skip={n_skip}")

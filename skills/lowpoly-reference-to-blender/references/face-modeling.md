@@ -16,8 +16,9 @@ generic face is not.
 
 ## Face construction sequence (inside Pass 2)
 
-1. **Skull block.** Scaled cube or UV sphere reduced to the designed head
-   shape. Establish the eye line height and face-forward plane first.
+1. **Skull block.** Preferably a ring lattice of half rings at the landmark
+   heights (`character-modeling.md`, construction methods); a scaled cube or
+   UV sphere only as a starting block that is reshaped vertex by vertex. Establish the eye line height and face-forward plane first.
    Head axis convention: face looks along **+Y** (see modeling-workflow).
 2. **Jaw and cheeks.** Taper the lower skull; cheek line as a single edge loop
    is enough at low poly. The jaw angle is identity-bearing — match it to the
@@ -67,6 +68,11 @@ dot eyes, flat planes. That is a floor of ~60-70 against a painterly
 reference, not 90+. Reference-true anime eyes need mesh operations
 (boolean sockets, inset+skill, or shape keys) or a documented higher
 budget. Score must cite the actual render: feature-present != face-matching.
+
+Direct construction (vertex ring lattice + BVH-projected feature slabs, no
+booleans) avoids most of that surgery and puts each plane on a measured
+landmark; in production it produced clean faces with readable identity, but a
+90+ score from it was not yet confirmed by a reviewer. Do not claim it.
 
 Boolean surgery in code (verified on 5.3 background): DIFFERENCE with
 solver='EXACT' via modifier_apply works, but costs debug rounds —

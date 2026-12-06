@@ -25,6 +25,11 @@ new approval entry at the bottom. The reference sheet in `reference/` is the onl
 - Resolution and crop scale per view (sheet units → metres):
 - Where the sheet contradicts itself, and the decision taken:
 - Views that must be reconstructed (flag them in every report):
+- Measured proportions (sheet units): figure height, head height, head-to-body ratio, shoulder / waist / hip width,
+  arm and leg joint heights:
+- Facial landmarks (gridded head crop): eye line, eye spacing, brow line, nose tip (front / side), mouth, chin, ears:
+- Hair, headwear and accessory silhouettes (widths per height where they widen the figure):
+- Vehicle proportions: length, width, height, wheel diameters and positions, track, wheelbase:
 
 ## 3. Character identity lock (step 2)
 
@@ -46,6 +51,18 @@ Fill every row from the sheet. "Same as Mika" is not an answer; write what this 
 | Footwear | |
 | Accessories | |
 | Palette (hex per material role) | |
+
+## 3a. Component modelling plan (step 2)
+
+Method per component (Forma / direct mesh in Blender / hybrid), chosen by the component's kind and the evidence in
+`references/modeling-strategy.md`, never by habit. Update the row when a method is switched (iteration limit).
+
+| Component | Method | Why | Gate |
+|---|---|---|---|
+| Vehicle body, wheels, mechanics | | | D |
+| Body base (torso, limbs) | | | A |
+| Head, face, hair, headwear | | | B |
+| Clothing, hands, footwear, accessories | | | C |
 
 ## 4. Vehicle identity lock (step 2)
 
@@ -85,8 +102,12 @@ One line per clip: what this driver does differently. Clip names, playback and p
 | Driver materials | | |
 | Vehicle triangles | | |
 | Vehicle materials | | |
+| Driver vertices / mesh objects / bones | | |
+| Export sizes (driver, vehicle) | | |
 
 ## 8. Approval log
+
+Gates (workflow V2.0): G1, D, A, B, C, E, G5, G6, G7, G8, G9.
 
 | Date | Gate | Decision (APPROVED / CHANGES / REJECTED) | Evidence | Reviewer note |
 |---|---|---|---|---|

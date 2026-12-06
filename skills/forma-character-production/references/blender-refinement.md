@@ -1,12 +1,14 @@
-# Blender import, technical and visual refinement (steps 7–8)
+# Blender master: import, rebuild script, technical and visual refinement (steps 3–8)
 
 General Blender modelling, mesh validation and ortho view renders belong to `lowpoly-reference-to-blender`
-(`validate_mesh.py`, `render_reference_views.py`, `check_bpy_api.py`); this file covers what the Forma → Blender
-hand-over needs on top of it.
+(`validate_mesh.py`, `render_reference_views.py`, `check_bpy_api.py`); this file covers what the driver master needs
+on top of it: the Forma hand-over, the rebuild script that also runs the direct-mesh builders
+(`references/direct-mesh-modeling.md`), inspection, colour, studio and vehicle preparation.
 
 ## Contents
 - How to drive Blender
 - Import and archive
+- Rebuild script
 - Inspection and what to fix or keep
 - Colour and studio
 - Visual refinement without losing the design
@@ -16,7 +18,7 @@ hand-over needs on top of it.
 
 ## How to drive Blender
 
-- **Live (Blender MCP add-on, `execute_code` on 127.0.0.1:9876):** best for steps 7–10, where you look, adjust and
+- **Live (Blender MCP add-on, `execute_code` on 127.0.0.1:9876):** best for steps 3–10, where you look, adjust and
   look again. Keep each script in `work/NN-slug/scripts/` so it can be re-run.
 - **Background (`blender -b file.blend --python script.py -- args`):** repeatable, parallel, scriptable. Used for
   steps 11–16. A background script never saves unless that is its explicit job.
@@ -31,6 +33,16 @@ hand-over needs on top of it.
 - Before changing a part, duplicate it as `<name>_forma` into a collection `_archive_forma_import`, excluded from
   render and export. This kept every Forma original recoverable without a second file.
 - Record the SHA-256 of the Forma sources and exports before Blender work starts; they are approved inputs now.
+
+## Rebuild script
+
+Status: Used on Tex Rivers for every round since the Blender stage.
+
+
+One shell script rebuilds the master from its sources, so any component can be changed and the whole asset
+reproduced: generate Forma sources → strict-check them (**before** deleting the old master; a failed variant once
+deleted it) → import → weld → vehicle pivots and steering cut → direct-mesh builders → degenerate cleanup → colour,
+lights, AO → clearance check, inspection, review renders. Keep the previous master as a dated copy before each pass.
 
 ## Inspection and what to fix or keep
 
@@ -65,6 +77,13 @@ transforms, intersecting pairs. Then decide per finding:
   open-mouth expressions reveal them.
 - Rebuilding a part (e.g. the ponytail into 8 broad blades + core, 372 instead of 740 triangles) is allowed when the
   rebuild matches the sheet better; archive the original first.
+- **No blanket bevel or subdivision** (Failure, Tex round 11): a 10 mm bevel plus one Catmull-Clark level on every
+  driver part (72.7k triangles) rounded the blocks but left the wrong shapes; the reviewer still saw the same
+  differences. Bevels are local design decisions (kart edges: 2 segments, 22 mm, Proven). When a part reads blocky,
+  check its construction and proportions and rebuild it (direct-mesh-modeling.md).
+- Review light and cameras are presentation: matching the sheet's painted contrast and its ~25° eye-level 3/4 view
+  with a long lens (120 mm at 8.4 m) made renders comparable (Tex round 4), but changed no geometry. Freeze them before
+  geometry rounds and report light changes separately.
 - Smoothing does not work on union geometry: Laplacian smoothing folded the knee. A convex envelope interpolated
   between the two joint rings (shin ring ↔ thigh ring) fixed the knee step; panels and piping followed through
   displacement transfer.

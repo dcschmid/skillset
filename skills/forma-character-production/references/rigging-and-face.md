@@ -57,6 +57,25 @@ rig_props: ik_arm_L/R, ik_leg_L/R, ik_<chain> (FK↔IK blends), in_kart, hands_o
   overlap 3.9 mm. Refit for every new steering wheel and hand size.
 - Release / regrip: fingers open on the rim *before* the hand lifts; on return the open hand comes down onto the rim
   from above and closes there. This removed every glove-through-rim intersection.
+- **Measure the hand's anatomy before tuning any pose** (Nia, two rejected rounds). In the hand-bone frame (origin
+  at the wrist, u toward the middle knuckle, v toward the index, w = u × v toward the palm): palm thickness at the
+  knuckles and over the thenar, palm width, thumb rest angle from the hand axis, knuckle line. Nia's approved hand
+  (stylised, 1.62 m driver): palm 29 mm thick at the knuckles, 39 mm over the thenar, 84 mm wide; thumb rest 35°
+  abducted with a thenar pad and a web to the index; a DIP bend; the knuckles on an arc. Her rejected hand had a
+  55–64 mm block palm and a thumb glued to the index edge: no posture fixes that.
+- **Joint limits in every preset and every optimiser**: finger MCP −20…90°, PIP −5…105°; thumb flexion across
+  the palm −45…55°, palmar abduction −40…45°, IP −20…75°. An optimiser without hard limits found a grip with
+  the thumb at 124° flexion; one with a silent clamp reported a value it never used. Clamp only with an explicit
+  flag and log the clamp.
+- Palm-side test: bend the index MCP *and* PIP joints when finding which side the palm is on; with a pre-curled
+  finger rest the one-joint test returned the wrong side.
+- **Enclosed grip** (Nia G6, the reviewer asked for more than a hook over the rim): the fingers wrap the outer side,
+  ≈ 65 % of the rim under the hand hidden in the fist, plus `corr_grip_L/R` correctives for the rigid palm block and
+  per-hand switches `grip_L` / `grip_R` keyed in every release. An enclosing fist cannot open on a thick rim without
+  sweeping through it: open in stages (tips and thumb, then roots and hand) inside declared transit windows
+  (Nia: ≤ 30 mm for ≤ 0.2 s).
+- Check every hand posture **in a render next to the sheet crop**, not by its numbers: a hip fist turned +90° about
+  the finger direction showed the palm and a hanging thumb; −60° gave the sheet's fist with the thumb on top.
 
 ## Face controls and expressions
 

@@ -58,6 +58,20 @@ Use `scripts/inspect_scene.py` before editing to capture starting state.
 | Environment / Prop | `references/environment-modeling.md` |
 | General mesh | `references/modeling-workflow.md` |
 
+**Choose the construction method per component**, not per asset and not by habit:
+hard-surface parts (chassis, wheels, mechanics, technical props) suit primitives,
+booleans and procedural/blueprint construction; organic parts (heads, faces,
+anatomy, hair, hands, clothing, hats, footwear) need direct mesh construction:
+hand-placed vertex rings at the reference's landmark heights, controlled
+extrusion, edge loops, shells and surface-projected feature slabs
+(`references/character-modeling.md`). Mixing methods in one asset is normal.
+
+**Authentic low poly:** deliberately placed vertices, natural stylized anatomy,
+intentional flat facets, polygons where silhouette and identity need them.
+Reject the primitive mannequin (cylinder limbs, box torso, block hair, generic
+head with stuck-on features), excessive bevels, blanket subdivision, smoothing
+that hides wrong shapes, and polygon inflation mistaken for quality.
+
 **Modeling passes for characters (mandatory for faces):**
 
 | Pass | Focus | Never |
@@ -86,6 +100,19 @@ Back camera ≠ front view. Side camera ≠ 3/4 view.
 For each view render, compare to reference. Log every deviation.
 Fix the largest deviation first. Re-render. Repeat.
 
+**Geometry vs presentation.** Judge geometry with constant neutral lighting,
+matched cameras (ortho or long lens), the same scale and a comparable pose;
+measure silhouettes (width per height, IoU or overlays). A change of light,
+shading or camera is presentation and never counts as a geometry improvement.
+
+**Iteration limit.** After two consecutive rounds without meaningful
+improvement on a component (no named deviation measurably smaller, or the
+reviewer repeats the same complaint): stop, find the cause (proportion,
+construction method, presentation), keep the best version recoverable, switch
+the construction method for that component only, rebuild, compare again. If
+the new method also does not improve it, stop and ask the user for a review.
+Never answer a shape or proportion problem with more bevels or subdivision.
+
 ### 5. Mesh Validation
 
 Run `scripts/validate_mesh.py` on every object before export.
@@ -108,7 +135,10 @@ FAIL: any FAIL → fix before export.
 Target: **≥ 90 for final characters and karts.**
 
 Score only from observable comparisons. If no visual comparison is possible,
-output `VISUAL_REVIEW_REQUIRED`. Do not invent a number.
+output `VISUAL_REVIEW_REQUIRED`. Do not invent a number. Scores are structured
+estimates, not measurements. Silhouette and identity cannot be compensated:
+if either scores below 80 % of its points, the asset is not final whatever the
+total (`references/quality-assurance.md`).
 
 See `references/quality-assurance.md` for the scoring rubric and
 `assets/quality-report-template.md` for the report format.

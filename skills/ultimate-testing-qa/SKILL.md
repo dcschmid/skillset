@@ -23,6 +23,10 @@ probed 2026-11-14; Vitest, axe-core, MSW and Astro re-probed 2026-11-27
 Testing and QA of web projects. Do not use it for security audits
 (ultimate-security-hardening) or for reviewing a diff's quality
 (ultimate-code-review), and do not migrate a project's test framework.
+Visual QA of 3D game assets (reference comparisons, model quality gates,
+GLB validation) belongs to forma-character-production,
+lowpoly-reference-to-blender and game-asset-pipeline-shaders; they follow the
+same evidence rules (a check that did not run is NOT TESTED).
 
 ## Prime Directive
 
@@ -88,7 +92,10 @@ Full protocol `references/fix-retest.md`:
 reproduce (failing test is the artifact) → minimize → locate source (LSP/
 grep on stack frames) → smallest fix preserving intent → re-run failing test
 → run affected suite → add regression test if none exists → update report
-before/after. Never mark fixed on inspection alone.
+before/after. Never mark fixed on inspection alone. Stop rule: two fix
+attempts on the same hypothesis that leave the test red → stop patching,
+isolate again with a new hypothesis; if that approach fails too, hand the
+evidence to the user instead of starting another round.
 
 ## Workflow F — CI
 

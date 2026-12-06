@@ -668,6 +668,29 @@ description: Use when alpha tasks.
                      "update the database driver in the backend"):
             self.assertNotIn("forma-character-production", picked(task), task)
 
+    # V2.0 production chain: production skill leads, Blender skill supports,
+    # asset-pipeline audits; web design skills stay out of 3D work
+    def test_routing_3d_pipeline(self):
+        names = ["lowpoly-reference-to-blender", "forma-character-production",
+                 "game-asset-pipeline-shaders", "design-authenticity"]
+        repo = make_repo(self.tmp, {n: VALID.format(name=n) for n in names})
+        cat = build_catalog(Discovery(repo))
+        graph = build_graph(cat)
+        plan = route("rebuild the racing driver's head in Blender by direct "
+                     "mesh modeling, the Forma version looks like a mannequin",
+                     cat, graph)
+        sel = [c.skill for c in plan.selected]
+        self.assertEqual(sel[0], "forma-character-production", sel)
+        self.assertIn("lowpoly-reference-to-blender", sel)
+        self.assertNotIn("design-authenticity", sel)
+        plan = route("check triangle count, materials and draw calls of the "
+                     "driver and kart GLB", cat, graph)
+        sc = {c.skill: c.score for c in plan.selected}
+        self.assertGreater(sc.get("game-asset-pipeline-shaders", 0),
+                           sc.get("lowpoly-reference-to-blender", 0), sc)
+        plan = route("the landing page looks dated, redesign the hero", cat, graph)
+        self.assertIn("design-authenticity", [c.skill for c in plan.selected])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -2,7 +2,12 @@
 """gltf_validate.py — glTF 2.0 / GLB structural validator (stdlib only).
 
 Checks container, JSON parse, buffer/image/material/UV/normal/skin/animation
-reference integrity against the declared counts. Extensions are REPORTED for
+reference integrity against the declared counts. Also prints a `stats:` note
+with the runtime-relevant numbers read from accessor counts (no buffer decode):
+GPU vertices and triangles, mesh primitives drawn per node instance
+(draw-call estimate, labelled est), materials used, skins and max joints per
+skin, influences per vertex, morph targets, animation clips / channels /
+keyframes, file bytes. Extensions are REPORTED for
 adapter gating (mesh-codecs = mesh-only; basisu = textures) — support proof
 lives in the engine adapter, not here. Read-only.
 
@@ -161,10 +166,39 @@ def main(argv):
     blocking = [f for f in rep.findings if f["severity"] in ("Critical",)]
     rep.note(f"extensions: {sorted(ext)} | meshes={nm} materials={len(doc.get('materials') or [])} "
              f"images={nimg} anims={len(doc.get('animations') or [])}")
+    rep.note(_stats(doc, path))
     _emit(rep, out_json)
     md = rep.to_markdown()
     print(md)
     return 1 if blocking else 0
+
+
+def _stats(doc, path):
+    accs = doc.get("accessors") or []
+    cnt = lambda i: accs[i].get("count", 0) if isinstance(i, int) and 0 <= i < len(accs) else 0
+    meshes = doc.get("meshes") or []
+    verts = tris = morphs = 0
+    infl = 0
+    for m in meshes:
+        for prim in m.get("primitives") or []:
+            a = prim.get("attributes") or {}
+            v = cnt(a.get("POSITION"))
+            n = cnt(prim["indices"]) if "indices" in prim else v
+            verts += v
+            tris += n // 3 if prim.get("mode", 4) == 4 else 0
+            morphs = max(morphs, len(prim.get("targets") or []))
+            infl = max(infl, 4 * sum(1 for k in a if k.startswith("JOINTS_")))
+    draws = sum(len((meshes[n["mesh"]].get("primitives") or []))
+                for n in doc.get("nodes") or [] if isinstance(n.get("mesh"), int) and n["mesh"] < len(meshes))
+    used_mats = {p.get("material") for m in meshes for p in m.get("primitives") or [] if p.get("material") is not None}
+    skins = doc.get("skins") or []
+    anims = doc.get("animations") or []
+    chans = sum(len(a.get("channels") or []) for a in anims)
+    keys = sum(cnt(s.get("input")) for a in anims for s in a.get("samplers") or [])
+    return (f"stats: gpu_vertices={verts} triangles={tris} draw_calls(est)={draws} materials_used={len(used_mats)} "
+            f"skins={len(skins)} max_joints={max((len(s.get('joints') or []) for s in skins), default=0)} "
+            f"influences={infl} morph_targets={morphs} clips={len(anims)} channels={chans} keyframes={keys} "
+            f"bytes={path.stat().st_size}")
 
 
 def _emit(rep, out_json):

@@ -44,6 +44,7 @@ the ownership table below says who does.
 | Area | Owner |
 |---|---|
 | Modeling, geometry, rigging, asset design | `lowpoly-reference-to-blender` (Blender) |
+| Driver + vehicle productions from a reference sheet (gates, design lock, standard clips) | `forma-character-production` |
 | Engine gameplay, scenes, architecture, engine APIs | `defold-development`, `godot` |
 | Cross-cutting gameplay/build/platform QA, CI harnesses | `ultimate-testing-qa` |
 | Skill coordination, overlap detection | `skill-orchestrator` |

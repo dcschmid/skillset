@@ -38,6 +38,11 @@ Target for final characters and karts: **≥ 90**.
 
 - Any identity feature missing → cap score at 70, return for correction —
   even with perfect mesh stats.
+- Silhouette or identity below 80 % of its points → not final, total reported
+  as at most 85: materials, accessories or detail cannot compensate.
+- Geometry claims need a same-light, same-camera comparison or a silhouette
+  measurement; light, shading and camera changes are reported separately as
+  presentation.
 - Any view gate failure (back shows front, side is 3/4) → visual gate fails.
 - Reconstructed (unseen) views: score the reconstruction on internal
   consistency, mark interpretation in the report; do not demand reference

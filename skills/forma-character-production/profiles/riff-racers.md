@@ -6,10 +6,12 @@ was built on this project; the base workflow stays usable for other character + 
 ## Art direction (shared by every driver)
 
 - Stylized low-poly: flat-shaded facets, purposeful chamfers, readable silhouettes at game distance, no smooth
-  shading, no texture painting beyond small palette textures.
+  shading, no texture painting beyond small palette textures. Handcrafted, organic but simplified forms with natural
+  anatomy; never a primitive mannequin and never a blanket bevel or subdivision (`references/modeling-strategy.md`).
 - Chunky, slightly heroic proportions: large head (the pilot head group was scaled +7 % around the chin), big hands
   and footwear, compact torso. The exact ratios come from each sheet.
-- Faces carry the identity: decal-shell eyes, brows, mouth on an angular head; expressions through shape keys.
+- Faces carry the identity: decal-shell eyes, brows, mouth on an angular head with planes placed on the sheet's
+  landmarks (cheekbones, jaw, chin); expressions through shape keys.
 - Vehicles: angular faceted shells, chunky tyres, a visible engine and exhaust, decals that echo the driver's emblem.
 - Shared look, individual design: the drivers share the rendering style and level of detail, not the shapes. Each
   driver gets its own silhouette, palette, emblem, hair mass and vehicle silhouette from its sheet.
@@ -34,6 +36,17 @@ detail, rig and clip quality. Do not use its geometry, palette, silhouette or ke
 | Blender stage | driver ≈ 90.5, kart ≈ 92.5 |
 | Effort | 9 tasks; the largest losses: design-lock regression of the kart (Task 07), reactions too small at game distance |
 
+## Roster and what each production taught
+
+| Driver | Status (2026-12-05) | Modelling | Lesson carried into V2.0 |
+|---|---|---|---|
+| 01 Mika Blaze | delivered, approved, frozen | Forma → Blender refinement | the benchmark; Forma + Blender works for this style of character |
+| 02 Daniel Stormforge | delivered (G9, five change rounds), frozen | Forma → Blender refinement | measure before editing; collision proxies; seat and clearance sweeps; scaling checklist |
+| 03 Tex Rivers | in production, corrective pass D17 paused for review | Forma → Blender refinement failed (rounds 1–11) → direct mesh for head, face, hair, hat, cloth, boots | adaptive method per component; iteration limit; geometry vs presentation |
+
+Tex's records use the V1 gate names (G2–G4 approved as "documented Forma limit", G4 open); at the next gate the
+mapping of `references/quality-gates.md` applies.
+
 ## Budgets
 
 Decided by the reviewer on 2026-12-04: the budget is raised to the level of the approved pilot. These ceilings
@@ -47,6 +60,11 @@ karts. Copy them into section 7 of every brief and pass them to `validate_glb.py
 | Kart triangles | 5,000 | 4,784 |
 | Kart materials | 8 | 8 |
 | Driver + kart clips | 25 + 17 | 25 + 17 |
+
+Exception (Tex Rivers, D14, 2026-12-05): the reviewer lifted the triangle and material limits for Tex ("keine limits
+mehr"). That decision applies to Tex only. Without limits the numbers are still measured and reported at every gate,
+because the full grid's cost adds up (Tex's bevel + subdivision round reached 72.7k driver triangles before it was
+abandoned).
 
 Consequence to measure, not assume: 12 drivers and 12 karts at the ceiling are up to 150,000 triangles and 384
 materials before the track, far above the old target of about 40 draw calls on integrated graphics. Defold

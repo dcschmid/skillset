@@ -24,6 +24,15 @@ Threshold: ≥10 to be considered; primary ≥25; support ≥15; cap 8
   naming one web framework suppresses the rival unless both are named.
 - Web-domain skills (seo-performance) do not hijack game tasks:
   "Optimiere ein Godot-Spiel" routes to godot only.
+- Web/UI design skills (design-authenticity) do not hijack 3D asset work:
+  "looks like a mannequin" in a model task is rejected with a reason unless
+  the task also names a web context.
+- Driver + vehicle production (forma-character-production) leads whenever its
+  tokens match, even if Blender is named: it owns the gates and the design
+  lock; lowpoly-reference-to-blender joins as support for Blender modelling.
+- Runtime cost and export truth (triangle / material counts, draw calls,
+  glTF validity, VRAM, shaders) score game-asset-pipeline-shaders above the
+  modelling skill.
 - A skill's declared scope wins: `accessibility` owns a11y across all
   frameworks; framework skills own framework specifics.
 

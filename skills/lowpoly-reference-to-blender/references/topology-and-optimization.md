@@ -27,6 +27,8 @@ gameplay camera ranges get none. A flat panel stays flat.
 Bevels exist to catch highlights on readable edges. Rules:
 - Character helmets, kart body edges, prop corners: small bevel (0.5–2% of
   part size), 1–2 segments.
+- Bevels are local design decisions where the reference shows a rounded edge,
+  never a blanket pass over every part to soften a blocky look.
 - Bevels are applied and real at low poly — no bevel modifier with 6
   segments shipped inside a low-poly deliverable.
 

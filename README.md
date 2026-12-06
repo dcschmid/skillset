@@ -260,13 +260,13 @@ blender -b --python skills/lowpoly-reference-to-blender/tests/test_e2e_pipeline.
 
 ### `forma-character-production`
 
-Produce one complete low-poly racing driver and their vehicle from an approved reference sheet: Forma modelling, Blender refinement, rigs, face controls, correctives, the 25 standard driving and personality animations, validated GLB exports and a clean `drivers/NN-name/` folder. Built from the approved Mika Blaze pilot of Riff Racers, which is the quality benchmark, not a template.
+Produce one complete low-poly racing driver and their vehicle from an approved reference sheet: reference analysis, adaptive modelling (Forma for vehicles and technical parts, direct Blender mesh modelling for faces, anatomy, hair, clothing and footwear, hybrids allowed), rigs, face controls, correctives, the 25 standard driving and personality animations, validated GLB exports and a clean `drivers/NN-name/` folder. Built from the approved Mika Blaze pilot of Riff Racers, which is the quality benchmark, not a template. Workflow V2.0 adds component gates, an iteration limit with a method switch, and separate scoring of geometry and presentation, learned from Daniel Stormforge and Tex Rivers.
 
 Profile: Private. Preparation: Provide the driver ID, name, music genre, personality / biography and the approved master reference sheet. Needs the Forma CLI, Blender (Blender MCP add-on or background), Python 3 with numpy and Pillow; ffmpeg for preview videos.
 
-Expected result: A reviewed driver folder with Forma sources, the Blender master, driver and vehicle GLBs, previews and documentation, delivered through nine review gates from the design lock to delivery.
+Expected result: A reviewed driver folder with the Blender master and its builder scripts, Forma sources where Forma was used, driver and vehicle GLBs, previews and documentation, delivered through eleven review gates: design lock, vehicle, base silhouette, head and identity, clothing and final geometry, final visual approval (before rigging), rigs and face, seated pose, driving clips, personality clips, delivery.
 
-Requirements and limits: The reference sheet is the only design source; each driver keeps an individual identity. Visual accuracy of at least 90/100 needs rendered comparisons, otherwise VISUAL_REVIEW_REQUIRED. Approved models are design-locked and checked by signature and GLB comparison. Defold runtime behaviour is not tested. At most 3 parallel EEVEE renders on this machine.
+Requirements and limits: The reference sheet is the only design source; each driver keeps an individual identity. Visual accuracy of at least 90/100 for character and vehicle separately needs rendered comparisons, otherwise VISUAL_REVIEW_REQUIRED; facial identity, anatomy and silhouette cannot be compensated by accessories. The direct-mesh techniques are in production use but not yet approved at a gate. Approved models are design-locked and checked by signature and GLB comparison. Defold runtime behaviour is not tested. At most 3 parallel EEVEE renders on this machine.
 
 #### forma-character-production: Installation and examples
 

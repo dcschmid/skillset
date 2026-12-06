@@ -109,6 +109,8 @@ r = run("gltf_validate.py", FIX / "skin_meshopt.gltf")
 check("gltf.skin_joints_are_nodes", r.returncode == 0 and "skin" not in r.stdout.split("extensions:")[0].lower().replace("skin_meshopt", ""), r.stdout[-300:])
 check("gltf.meshopt_is_buffer_codec", "KHR_meshopt_compression" in r.stdout and "domain=buffer-compression" in r.stdout)
 check("gltf.archived_extension_flagged", "archived in the Khronos registry" in r.stdout)
+r = run("gltf_validate.py", FIX / "triangle.glb")
+check("gltf.stats_note", "stats: gpu_vertices=3 triangles=1 draw_calls(est)=1" in r.stdout, r.stdout[-300:])
 r = run("gltf_validate.py", FIX / "skin_bad_joint.gltf")
 check("gltf.skin_bad_joint_blocks", r.returncode == 1 and "joint node 7" in r.stdout, r.stdout[-300:])
 bad = Path(tempfile.mkdtemp()) / "broken.glb"

@@ -6,7 +6,8 @@ usage: python3 check_driver_dir.py drivers/NN-slug [--stage scaffold|final] [--v
 
 System Python, standard library only; read-only. --stage scaffold checks only the skeleton and the brief.
 --stage final (default) also requires every deliverable, forbids temporary leftovers and warns while the work area
-still exists. --blender additionally opens the master in the background and fails on missing files, absolute paths
+still exists. Forma is optional per asset (workflow V2.0): a Forma source needs its approved export and vice versa;
+an asset with neither is reported as WARN "Blender-only" (correct only if the brief's component plan says so). --blender additionally opens the master in the background and fails on missing files, absolute paths
 and linked libraries (the pilot once shipped absolute texture paths into an old stage folder).
 Prints PASS / WARN / FAIL lines and `VERDICT PASS|FAIL`; exit 0 only on PASS.
 """
@@ -17,7 +18,7 @@ import re
 import subprocess
 import sys
 
-STD_DIRS = ["reference", "source/forma", "source/blender", "exports", "previews", "documentation"]
+STD_DIRS = ["reference", "source/blender", "exports", "previews", "documentation"]
 LEFTOVER = [r"\.blend\d+$", r"\.blend@$", r"(^|/)__pycache__(/|$)", r"(^|/)(build|frames|tmp|temp|_work)(/|$)",
             r"\.unstripped\.glb$", r"\.tmp$", r"(^|/)\.DS_Store$", r"(^|/)untitled[^/]*$", r"\.pyc$"]
 results = []
@@ -62,6 +63,8 @@ def main():
     slug, veh = m.group(2).replace("-", "_"), a.vehicle
     for s in STD_DIRS:
         rec("PASS" if (d / s).is_dir() else "FAIL", f"dir {s}/")
+    if not (d / "source" / "forma").is_dir():
+        rec("WARN", "dir source/forma/", "absent: no Forma components")
     extra = sorted(p.name for p in d.iterdir() if p.name not in {"README.md", "reference", "source", "exports", "previews", "documentation"})
     rec("WARN" if extra else "PASS", "no_unexpected_top_level_entries", str(extra) if extra else "")
     refs = [p for p in (d / "reference").glob("*") if p.suffix.lower() in {".png", ".webp", ".jpg", ".jpeg"}] if (d / "reference").is_dir() else []
@@ -70,10 +73,14 @@ def main():
 
     if a.stage == "final":
         need(d / "README.md", "driver_readme")
-        need(d / "source" / "forma" / f"{slug}_driver.forma", "forma_source_driver")
-        need(d / "source" / "forma" / f"{slug}_{veh}.forma", "forma_source_vehicle")
-        need(d / "source" / "forma" / "forma_export" / f"{slug}_driver_forma.glb", "approved_forma_export_driver")
-        need(d / "source" / "forma" / "forma_export" / f"{slug}_{veh}_forma.glb", "approved_forma_export_vehicle")
+        for asset, label in ((f"{slug}_driver", "driver"), (f"{slug}_{veh}", "vehicle")):
+            src = d / "source" / "forma" / f"{asset}.forma"
+            exp = d / "source" / "forma" / "forma_export" / f"{asset}_forma.glb"
+            if src.exists() or exp.exists():
+                need(src, f"forma_source_{label}")
+                need(exp, f"approved_forma_export_{label}")
+            else:
+                rec("WARN", f"forma_{label}", "no Forma source or export: Blender-only asset (check the brief's component plan)")
         need(d / "source" / "blender" / f"{slug}_master.blend", "blender_master")
         need(d / "exports" / f"{slug}_driver.glb", "export_driver")
         need(d / "exports" / f"{slug}_{veh}.glb", "export_vehicle")

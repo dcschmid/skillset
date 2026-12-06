@@ -85,9 +85,19 @@ https://defold.com/manuals/model-animation/ (checked 2026-11-13):
 
 - **Baked skeletal only**: matrices per bone per keyframe — exporters must
   bake; non-linear curves must be pre-baked to linear.
-- One animation playing per model component at a time; skeletal + morph can
-  combine only via `model.set_blend_weights()` overrides, not two
-  `play_anim` calls.
+- Animation set: **one animation per glTF/GLB file**, its id is the file
+  name; further animations in the same file are dropped without an error
+  (verified 1.14.1, 2026-12-06). Export one clip per file.
+- One clip carries skeletal and morph-weight tracks together and plays them
+  on the base layer; additional layers drive only the skeleton (manual:
+  model-animation). `model.set_blend_weights()` overrides the weights.
+- Morph targets render only if the material's vertex shader samples the
+  `morph_targets` 2D array texture (3 layers per target: position, normal,
+  tangent delta) with `morph_targets_weights[ceil(n/4)]` in `vs_uniforms`;
+  the 1.14.1 built-in shaders have no morph code (verified 2026-12-06).
+- Vulkan (Linux): without `[shader] output_spirv = 1` every model shader
+  failed with "Unable to get a valid shader from a ShaderDesc" in a fresh
+  project (verified 1.14.1, 2026-12-06).
 - `model.play_anim("#model", "wiggle", go.PLAYBACK_LOOP_PINGPONG)`;
   `cursor` property tweenable with `go.animate`; bones are internal GOs,
   reachable with `model.get_go("#model", "Bone_002")`.

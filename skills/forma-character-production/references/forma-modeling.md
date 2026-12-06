@@ -1,7 +1,13 @@
-# Forma modelling techniques (steps 3–6)
+# Forma modelling techniques (steps 3–7, components the plan assigns to Forma)
 
 Proven on the Mika Blaze pilot with Forma 0.4.2 (`forma eval --strict --scene`). Operators below are Forma-Pipe; read
 the `forma` skill for syntax. Every snippet is a pattern to adapt to the new sheet, never geometry to copy.
+
+Since V2.0 Forma is one modelling method among others, chosen per component in the component plan
+(`references/modeling-strategy.md`). It stays the first choice for vehicles, wheels, mechanical and technical parts
+and accessories. The character techniques below worked for Mika; for Tex Rivers the same approach (intersections,
+octagon lofts, bisects, later bevel + subdivision in Blender) did not reach the sheet's organic face, anatomy, hair
+and clothing, and those components were rebuilt by direct mesh modelling (`references/direct-mesh-modeling.md`).
 
 ## Contents
 - Source layout, units and axes
@@ -131,7 +137,7 @@ Lights in their own material (emission is added in Blender) and in a dark bezel 
   `trim_gold`), not by part. The pilot passed sRGB hex / 255 (`#C8201E` → `(0.784,0.125,0.118)`) and recorded the
   hex of every role in the brief.
 - Forma writes those numbers unchanged into `baseColorFactor`, which glTF defines as **linear**, so the raw Forma GLB
-  renders washed out. In Blender (step 8) every base colour is converted sRGB → linear (measured: jacket red 0.784 →
+  renders washed out. In Blender (step 8, technical finish) every base colour is converted sRGB → linear (measured: jacket red 0.784 →
   0.577, hair red 0.74 → 0.507 in the final export). Do the conversion once, for all materials, and compare the render
   with the sheet afterwards.
 - Use the driver's own sheet palette. Reusing Mika's red/black/gold is only allowed where the new sheet shows it.
@@ -152,6 +158,8 @@ Lights in their own material (emission is added in Blender) and in a dark bezel 
   approved export with `scripts/forma_rebuild_check.py SOURCE.forma forma_export/<slug>_driver_forma.glb`
   (surface identity per part). Keep that approved export in `source/forma/forma_export/`.
 - Strict mode per part: watertight, 0 non-manifold, 0 boundary, 0 degenerate. A preview union may be non-strict.
-- Forma has no sculpting, vertex editing, emission, textures; subdivision made shapes lumpy and shrank them. Expect
-  ≈ 88–90 for hard-surface vehicles and ≈ 83–90 for characters from Forma alone. The remaining organic gap (face
-  planes, joints, hair) closes in Blender (blender-refinement.md); do not burn iterations fighting it in Forma.
+- Forma has no sculpting, vertex editing, emission, textures; subdivision made shapes lumpy and shrank them. Measured
+  from Forma alone: hard-surface vehicles ≈ 79–90 (Tex kart ≈ 79, Mika kart ≈ 88–90), characters ≈ 74–90 (Tex ≈ 74,
+  Mika ≈ 83–90). The organic gap (face planes, joints, hair, cloth) does not close by refining or bevelling Forma
+  parts: after two non-improving rounds switch those components to direct mesh modelling (modeling-strategy.md)
+  instead of burning iterations in Forma or in Blender modifiers.

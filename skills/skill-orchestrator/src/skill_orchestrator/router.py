@@ -36,6 +36,7 @@ DOMAIN_SKILLS = {
     "design": ["design-authenticity"], "ui": ["design-authenticity"],
     "writing": ["human-writing"], "prose": ["human-writing"],
     "fiction": ["story-writing"], "article": ["article-writing"],
+    "asset-pipeline": ["game-asset-pipeline-shaders"],
 }
 DOMAIN_TOKENS = {
     "accessibility": ("accessib", "wcag", "barrier", "screenreader",
@@ -58,6 +59,11 @@ DOMAIN_TOKENS = {
                 "schreib", "writing"),
     "asset3d": ("3d asset", "modell", "model ", "character", "mesh",
                 "concept art", "reference image", "low-poly"),
+    # runtime cost and import truth of exported assets (counts, draw calls, glTF)
+    "asset-pipeline": ("draw call", "drawcall", "triangle count", "tri count",
+                       "material count", "vram", "gltf", "glb valid",
+                       "export size", "bone count", "skinning", "shader",
+                       "texture compression", "colour space", "color space"),
     # one driver + vehicle pair from a reference sheet (Riff Racers pipeline);
     # a plain "kart" or "character" stays with the generic 3D asset skill
     "character-production": ("riff racers", "racing driver", "driver and kart",
@@ -169,10 +175,15 @@ def route(task: str, catalog: dict, graph: Graph,
     web_context = ("web" in domains or "web" in "".join(tech)
                    or {"astro", "react", "next.js", "nextjs"} & set(tech)
                    or "seo" in domains)
+    asset_context = bool({"asset3d", "character-production", "game"} & set(domains))
     for d in domains:
         for sid in DOMAIN_SKILLS.get(d, []):
             if d in ("seo", "performance-web") and not web_context:
                 continue  # web perf/seo skills must not hijack game tasks
+            if d in ("design", "ui") and asset_context and not web_context:
+                rejected.append((sid, "visual words in a 3D asset task; "
+                                      "web/UI design skill does not apply"))
+                continue
             add(sid, BASE_SCORE + 5, f"domain '{d}' detected")
         if d == "game":
             for sid in ("godot", "defold-development"):
@@ -183,8 +194,13 @@ def route(task: str, catalog: dict, graph: Graph,
         if d == "asset3d":
             add("lowpoly-reference-to-blender", BASE_SCORE + 5,
                 "3D asset task")
+        if d == "asset-pipeline":
+            # counts, draw calls, glTF truth: the pipeline skill measures them
+            add("game-asset-pipeline-shaders", 20,
+                "runtime cost / export validation is this skill's domain")
         if d == "character-production":
-            add("forma-character-production", BASE_SCORE + 20,
+            # owns gates and design lock, so it leads even when Blender is named
+            add("forma-character-production", BASE_SCORE + 40,
                 "driver + vehicle production from a reference sheet")
 
     for sid, s in skills.items():
