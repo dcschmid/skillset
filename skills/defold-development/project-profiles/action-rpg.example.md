@@ -8,7 +8,7 @@ Defold defaults.
 ## Project identity
 
 - Game: <name> — action-RPG, <2D top-down | 2.5D>, single player
-- Engine: Defold 1.14.1 Stable · Art: <pixel | low-poly 3D>
+- Engine: Defold 1.14.2 Stable · Art: <pixel | low-poly 3D>
 - Scope gates: no split-screen, no voxel editing.
 
 ## Systems adopted (each with exactly one owner)

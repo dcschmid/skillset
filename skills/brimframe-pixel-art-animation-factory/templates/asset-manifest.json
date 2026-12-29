@@ -1,0 +1,14 @@
+{
+  "asset_id": "wanderer",
+  "canvas": [64, 64],
+  "anchor": [32, 54],
+  "alpha_required": true,
+  "master": "source/master.png",
+  "master_sha256": "REPLACE_WITH_APPROVED_MASTER_SHA256",
+  "provenance": {"creator": "", "license": "", "source": "", "attribution": "", "commercial_use_reviewed": false},
+  "required_actions": ["idle"],
+  "required_directions": ["n", "ne", "e", "se", "s", "sw", "w", "nw"],
+  "clips": [
+    {"action": "idle", "direction": "s", "fps": 6, "frames": ["frames/wanderer__idle__s__000.png", "frames/wanderer__idle__s__001.png", "frames/wanderer__idle__s__002.png", "frames/wanderer__idle__s__003.png"]}
+  ]
+}

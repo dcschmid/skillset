@@ -5,8 +5,7 @@ the version facts.
 
 ## Steps
 
-1. **Confirm scope** — which project(s), from→to (e.g. 4.7.2 → 4.8.x stable
-   when stable exists; betas/dev snapshots only on explicit opt-in).
+1. **Confirm scope** — which project(s), from→to (e.g. 4.7.2 → 4.8 stable; betas/dev snapshots only on explicit opt-in).
 2. **Research** — release article + GitHub release body + interactive
    changelog for the to-version; classify: API renames, resource format,
    renderer, exporters, editor behavior. Copy breaking-change wording verbatim

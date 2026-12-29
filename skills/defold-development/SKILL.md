@@ -12,8 +12,8 @@ description: >
 
 # Defold Game Development (universal)
 
-Target baseline: **Defold 1.14.1 Stable** (`ee283d4dad9fa451dd6399d83602e1dc25133681`,
-2026-11-10). Version gates, channel discipline, and the update routine for
+Target baseline: **Defold 1.14.2 Stable** (`6e41e89fcfe6b560631b4387edbe3740c398f73c`,
+2026-12-10). Version gates, channel discipline, and the update routine for
 future releases live in `references/version-compatibility.md`. This skill is
 **not** tied to any genre or art style: identify both first, then load only
 what the task needs.

@@ -39,6 +39,6 @@ tolerance handle lab noise; project budgets in `config/performance-budgets.json`
 Local parity: same command, no keys, stdlib — CI and laptop run identically.
 
 ## Version baseline (probe at task time, `seo.mjs tools`)
-node ≥18.17 · lighthouse 13.6.0 · @lhci/cli 0.16.1 · unlighthouse 0.19.1 ·
-playwright 1.65.1 · astro 7.4.x · next 16.x (verified 2026-11-14; re-probe
+node ≥18.17 · lighthouse 13.9.1 · @lhci/cli 0.18.0 · unlighthouse 0.20.0 ·
+playwright 1.66.1 · astro 7.5.x · next 16.x (verified 2026-12-29; re-probe
 before citing).

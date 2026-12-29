@@ -1,4 +1,4 @@
-# Audio — Defold 1.14.1 baseline
+# Audio — Defold 1.14.2 baseline
 
 Load for SFX, music, mixing questions, or music-driven mechanics. Facts from
 `/manuals/sound`, `/manuals/sound-streaming`, `/ref/sound-lua` (verified

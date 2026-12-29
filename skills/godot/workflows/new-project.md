@@ -10,7 +10,7 @@ with honest scope notes. No genre/style defaults leak in.
    into the project README. Ask ONLY when a wrong guess is expensive
    (e.g. C# vs GDScript with a codebase promise).
 2. **Version pin** — engine = current stable per
-   `references/godot-versions.md` (4.7.2) unless user pins another; record
+   `references/godot-versions.md` (4.8) unless user pins another; record
    version+channel in README + `config/features` comes free from editor saves.
 3. **Derive architecture from needs** — one yes/no per system: physics?
    multiplayer? savegames? UI scale? (`references/architecture.md` decision

@@ -78,7 +78,7 @@ for proj in ("riff-racers", "portfolio-2024", "acme-corp"):
 check("universal:frameworks-optin", "correlation" not in corpus.lower()
       and re.search(r"(only|opt-?in|when|unless)", corpus, re.I) is not None)
 check("universal:no-fixed-hosting", not re.search(r"deploy (only|always) to (netlify|vercel)", corpus, re.I))
-check("baseline:version-gated", "7.4.13" in corpus and "npm view astro version" in corpus)
+check("baseline:version-gated", "7.5.4" in corpus and "npm view astro version" in corpus)
 check("baseline:not-frozen-only", "re-probe" in corpus.lower() or "Re-probe" in corpus)
 
 # --- 6. version floors present, truth ladder present ---
@@ -122,11 +122,11 @@ check("audit:smoke-minimal-project", ok, (r.stdout + r.stderr)[:300])
 # --- 9b. node vs the installed astro's engines.node ---
 def audit_with_engines(engines):
     d = Path(tempfile.mkdtemp())
-    (d / "package.json").write_text(json.dumps({"dependencies": {"astro": "^7.4.13"}}))
+    (d / "package.json").write_text(json.dumps({"dependencies": {"astro": "^7.5.4"}}))
     if engines is not None:
         (d / "node_modules/astro").mkdir(parents=True)
         (d / "node_modules/astro/package.json").write_text(
-            json.dumps({"name": "astro", "version": "7.4.13", "engines": {"node": engines}}))
+            json.dumps({"name": "astro", "version": "7.5.4", "engines": {"node": engines}}))
     return subprocess.run(["node", str(ROOT / "scripts/audit_astro_project.mjs"), str(d)],
                           capture_output=True, text=True, timeout=30).stdout
 check("audit:node-below-astro-engines", "BELOW MINIMUM" in audit_with_engines(">=999.0.0"))

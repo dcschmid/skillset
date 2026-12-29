@@ -1,4 +1,4 @@
-# Asset Pipelines — Defold 1.14.1 baseline
+# Asset Pipelines — Defold 1.14.2 baseline
 
 Load when setting up or debugging an art→engine flow. Four gated flows;
 each gate is a check that must pass before the next stage. Import-time vs

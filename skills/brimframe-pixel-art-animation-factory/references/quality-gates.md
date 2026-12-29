@@ -1,0 +1,11 @@
+# Quality gates and evidence
+Gate A: approved brief and commercial-use provenance (source URL or own-work record, creator, license, attribution, modifications, generated-model terms if applicable). Unknown rights are a hard stop. Gate B: approved master and SHA-256; inspect directions, anatomy, handedness, silhouette, scale and palette. Gate C: structural validation of frames, canvas, alpha, anchor bounds, contiguous naming and hash. Gate D: human/visual review at 1x and integer scale, all required directional loops and one-shots; no jitter, drifting anchor, unintended flicker, duplicate or wrong action frames. Gate E: actual in-engine tests of sorting, collisions, attack telegraphs, animation transitions, lighting, camera and UI. Gate F: actual benchmark and acceptance sign-off. An automated pass is not approval of any other gate.
+
+## Score (manual, evidence required)
+Identity/reference fidelity 20; native pixel quality and style 15; perspective/anatomy/directional consistency 15; animation readability/timing 20; technical integration 15; gameplay/accessibility readability 10; runtime performance 5. Total 100. >=90 plus all hard gates for final. No fabricated score; report N/A or pending if evidence absent. Asset licensing and provenance are binary hard gates, not weighted points. Do not average away critical defects.
+
+## Runtime test plan
+Play a small scene at least 60 seconds with representative actors, camera movement, effects and a combat loop; repeat with the final encounter and record hardware, OS, engine, resolution, settings, mean FPS and p95 frame time. Target 60 FPS / p95 <=16.7 ms in representative steady-state gameplay, excluding documented loading transitions. Record draw calls, memory and spikes if available. If target fails, reduce effects/overdraw or atlas footprint and retest. Never infer iGPU performance from dGPU-only results.
+
+## Release record
+Asset ID, version, reviewer, date, locked reference hash, source files, license/attribution, exported resources, screenshots/captures, test report, score, gate state, unresolved issues and acceptance decision. Retain editable source and final outputs; rejected drafts outside runtime. No automatic user approval.

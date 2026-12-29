@@ -9,7 +9,7 @@ paraphrase from memory when precision matters.
 | Manuals | https://defold.com/manuals/ | workflows, settings, platform pages |
 | API reference | https://defold.com/ref/ | exact function signatures per version |
 | Releases | https://github.com/defold/defold/releases | version/channel/date/sha, change lists |
-| Release blog | https://defold.com/2026-11-10/Defold-1-14-1/ | 1.14.1 narrative |
+| Release blog | https://defold.com/2026/12/10/Defold-1-14-2/ | 1.14.2 narrative |
 | Forum | https://forum.defold.com/ | release threads, staff answers |
 
 Key manual pages for this skill (verify paths resolve at use time):

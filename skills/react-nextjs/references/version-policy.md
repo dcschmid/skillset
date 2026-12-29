@@ -5,9 +5,9 @@ Central version config. Baselines rot; re-probe at task start.
 ## Central version config
 
 ```
-REACT             = 19.3.1        (npm dist-tag "latest", probe 2026-11-14)
-NEXT              = 16.4.6        (npm dist-tag "latest", probe 2026-11-14)
-TYPESCRIPT        = 7.0.2         (probe 2026-11-14; native-compiler line)
+REACT             = 19.3.1        (npm dist-tag "latest", probe 2026-12-29)
+NEXT              = 16.5.3        (npm dist-tag "latest", probe 2026-12-29)
+TYPESCRIPT        = 7.1.2         (probe 2026-12-29; native-compiler line)
 REACT_COMPILER    = babel-plugin-react-compiler 1.0.0 (stable)
 NODE_LTS          = 22.x ("Jod"), probe `node -v`
 DOCS_LOCAL        = node_modules/next/dist/docs/   (ships inside the installed next; version-matched)
@@ -79,7 +79,7 @@ project decision; major = ordered migration per `references/migrations.md`).
 
 1. Probe latest stable of each core dep (above commands).
 2. Cross-check compatibility: Next release notes state its React floor
-   (next 16.4.6 declares the peer range `^18.2.0 || ^19.0.0`; the App Router runs on the React build bundled with Next, and features like `<Activity>` need React 19.2+). TypeScript: respect Next's bundled
+   (next 16.5.3 declares the peer range `^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0`; the App Router runs on the React build bundled with Next, and features like `<Activity>` need React 19.2+). TypeScript: respect Next's bundled
    types; TS 7 line is the current stable.
 3. Security patches: prefer latest patch of latest minor; `npm audit`/
    `pnpm audit` after install.

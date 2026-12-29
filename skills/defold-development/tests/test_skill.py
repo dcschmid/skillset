@@ -79,11 +79,11 @@ for key, (label, must, must_not) in SCENARIOS.items():
 check("universal.no_racing_default", not re.search(r"\b(add|build|include) (a )?(race|racing|inventory) system by default\b", skill_md, re.I))
 check("universal.optional_profiles", "only" in skill_md.lower() and "profile" in skill_md.lower())
 check("universal.truth_ladder", all(x in skill_md for x in ("STATIC", "AUTOTEST", "BUILT", "RUNTIME", "VISUAL", "UNVERIFIED")))
-check("universal.version_gated", "1.14.1" in skill_md and "UNVERIFIED" in skill_md)
+check("universal.version_gated", "1.14.2" in skill_md and "UNVERIFIED" in skill_md)
 
 # 6. baseline version consistency across skill
 vc = (ROOT / "references/version-compatibility.md").read_text(encoding="utf-8")
-sha = "ee283d4dad9fa451dd6399d83602e1dc25133681"
+sha = "6e41e89fcfe6b560631b4387edbe3740c398f73c"
 check("version.skill_consistent", skill_md.count(sha[:7]) >= 1 and sha in vc)
 check("version.gles2_optin", "exclude_gles_sm100" in vc and "exclude_gles_sm100" in skill_md)
 
@@ -102,7 +102,7 @@ for name, must_have in [("audit_defold_project.py", "READ-ONLY"),
     txt = (ROOT / "scripts" / name).read_text(encoding="utf-8")
     check(f"scripts.nondestructive.{name}", must_have.lower() in txt.lower())
 
-# --- API references vs the official 1.14.1 reference (network or cache; SKIP otherwise) ---
+# --- API references vs the official 1.14.2 reference (network or cache; SKIP otherwise) ---
 import subprocess as _sp, tempfile as _tf
 _d = Path(_tf.mkdtemp())
 (_d / "bad.script").write_text('local p = go.get_position()\nphysics.cast_ray(a, b)\ngo.animate(".", "position", go.PLAYBACK_LOOP_PINGPONG, p, go.EASING_LINEAR, 1)\n')

@@ -40,7 +40,7 @@ Probe date: 2026-11-14. Re-probe before any rules change (see audit-methodology.
 
 ## Version pin of the tool's rule engine
 
-axe-core 4.14.1 · Playwright 1.65.1 · Node 22.x type-stripping execution.
+axe-core 4.14.1 · Playwright 1.66.1 · Node 22.x type-stripping execution.
 Guidepup: @guidepup/guidepup 0.40.0, @guidepup/playwright 0.21.0,
 @guidepup/setup 0.29.3 (assets under ~/.cache/guidepup — project scope only).
 

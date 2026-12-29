@@ -5,7 +5,7 @@ a workflow for a particular job: what to inspect first, how to proceed, and how
 to verify the result. Name the skill and describe your goal; the agent works in
 your current project using its rules and tools.
 
-The collection contains **30 skills** covering web development, backends, games,
+The collection contains **31 skills** covering web development, backends, games,
 design, security, testing, and writing. These guides are for people. Each
 `SKILL.md` contains the binding agent instructions.
 
@@ -47,6 +47,7 @@ subsequent task.
 | Audit or improve accessibility | `accessibility` |
 | Investigate SEO or loading performance | `seo-performance` |
 | Develop a visual identity, maintain tokens, or implement Figma requirements | `design-authenticity`, `design-system-ui`, `figma-source-of-truth` |
+| Produce and validate Defold pixel art | `brimframe-pixel-art-animation-factory` |
 | Build gameplay | `godot` or `defold-development` |
 | Work on 3D assets, textures, or audio | `lowpoly-reference-to-blender`, `game-asset-pipeline-shaders`, `game-audio-sound-design` |
 | Produce a rigged, animated racing driver and kart from a reference sheet | `forma-character-production` |
@@ -183,6 +184,7 @@ to your target project still need that project's own verification.
 |---|---|---|
 | [lowpoly-reference-to-blender](#lowpoly-reference-to-blender) | Build 3D assets from reference images | private |
 | [forma-character-production](#forma-character-production) | Produce a game driver and vehicle from a reference sheet | private |
+| [brimframe-pixel-art-animation-factory](#brimframe-pixel-art-animation-factory) | Produce and validate Defold pixel art | private |
 | [defold-development](#defold-development) | Develop games with Defold | private |
 | [godot](#godot) | Develop games with Godot | private |
 | [game-asset-pipeline-shaders](#game-asset-pipeline-shaders) | Check materials, textures, and exports | private |
@@ -302,6 +304,18 @@ Use the forma-character-production skill. Validate drivers/02-nova-pulse: export
 ```bash
 # from the repository root (Blender part is SKIP without blender or with NO_BLENDER=1)
 python3 skills/forma-character-production/tests/test_skill.py
+```
+
+### `brimframe-pixel-art-animation-factory`
+
+[Usage and examples](skills/brimframe-pixel-art-animation-factory/README.md) cover sprites, terrain, animation and
+Defold checks. The validator requires Python 3 and Pillow. Review visual quality,
+rights and runtime behavior separately.
+
+```bash
+tools/install-skills.sh brimframe-pixel-art-animation-factory
+python3 skills/brimframe-pixel-art-animation-factory/scripts/validate_asset.py /path/to/asset-manifest.json
+python3 skills/brimframe-pixel-art-animation-factory/tests/test_skill.py
 ```
 
 ### `defold-development`

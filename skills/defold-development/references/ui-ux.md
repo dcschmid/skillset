@@ -1,4 +1,4 @@
-# UI/UX — Defold 1.14.1 baseline
+# UI/UX — Defold 1.14.2 baseline
 
 Load for menus, HUDs, fonts, localization, or cross-device layout. GUI facts:
 `/manuals/gui` + node pages (`gui-box`, `gui-text`, `gui-pie`,

@@ -1,4 +1,4 @@
-# Stylized / Low-Poly 3D — Defold 1.14.1 baseline
+# Stylized / Low-Poly 3D — Defold 1.14.2 baseline
 
 ## Contents
 

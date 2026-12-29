@@ -1,4 +1,4 @@
-# Build & Deployment — Defold 1.14.1 baseline
+# Build & Deployment — Defold 1.14.2 baseline
 
 Load for bundling, CI, store uploads. All flags below verified against
 `/manuals/bob` (bob requires OpenJDK 25; download bob.jar from the GitHub

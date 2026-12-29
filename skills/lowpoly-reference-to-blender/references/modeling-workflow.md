@@ -64,6 +64,10 @@ cameras fixed while judging geometry.
 
 ## Blender 5.3 API notes (verified on 5.3.0 / 02f0899d)
 
+[Blender 5.3.1](https://download.blender.org/release/Blender5.3/) is available.
+The local pipeline was tested on 5.3.0. After a patch upgrade, rerun the
+background export and reimport tests before accepting new deliverables.
+
 - `Mesh.validate()` exists; `Mesh.is_manifold` and `Mesh.use_auto_smooth` are
   gone. Manifold checks via bmesh (`bm.edges.ensure_lookup_table()`,
   count linked faces per edge) — see `validate_mesh.py`.

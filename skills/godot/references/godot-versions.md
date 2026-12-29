@@ -1,32 +1,26 @@
-# Version Compatibility — Godot 4.7.2 stable
+# Version Compatibility — Godot 4.8 stable
 
 ## Central version config
 
 ```
-ENGINE_VERSION   = 4.7.2
+ENGINE_VERSION   = 4.8
 ENGINE_CHANNEL   = stable
-ENGINE_COMMIT    = ed1daf0bf001b61586d9930840f2f1394092c079 (ed1daf0b)
-RELEASE_DATE     = 2026-08-18
-RELEASE_NOTICE   = https://godotengine.org/article/maintenance-release-godot-4-7-2/
+ENGINE_COMMIT    = 6b1d9928daae3867beddb1110a99468b4b09cf34 (6b1d9928)
+RELEASE_DATE     = 2026-12-10
+RELEASE_NOTICE   = https://godotengine.org/releases/4.8/
 RELEASES_ARCHIVE = https://godotengine.org/download/archive/
-DOCS_PIN         = https://docs.godotengine.org/en/4.7/
+DOCS_PIN         = https://docs.godotengine.org/en/4.8/
 ```
 
-Verified 2026-11-13 against https://godotengine.org/download/archive/ and re-checked
-2026-11-27 (GitHub releases API: 4.7.2-stable, 2026-08-18, is still the newest
-stable): 4.7 line is `stable`; 4.7.2 is the newest 4.7 patch; the official notice
-reports **no known incompatibilities with 4.7.1**; 4.8 is at `beta4` (2026-11-18;
-the announcement calls it "potentially even the last" beta) — pre-release, never a
-default. Previous stables: 4.7.1, 4.7
-(2026-06-18, `5b4e0cb`, feature release, compat-preserving), 4.6.x, 4.5.x.
+## Upstream stable and local test baseline
 
-## 4.8 preview facts (beta only, from the 4.8 beta 4 announcement, 2026-11-18)
-
-Not a default and not a reason to change a 4.7 project. Worth knowing before an
-upgrade decision: the **.NET build of 4.8 requires .NET 10.0 or newer** (the minimum
-moves from .NET 8 to 10), so C# projects need their SDK and CI images updated first.
-Beta 4 is built from commit `b070e63b1`; it reports 123 fixes since beta 3, mostly
-regression fixes.
+[Godot 4.8](https://github.com/godotengine/godot/releases/tag/4.8-stable)
+shipped on 2026-12-10. The base example passed script parsing, import and a 120-frame headless
+boot on both 4.8 and the installed 4.7.2 (`ed1daf0b`) on 2026-12-29.
+This check excludes visual rendering, exports and add-ons.
+Use the target project's documentation branch. Before adopting 4.8, follow
+`workflows/engine-upgrade.md` and check the .NET SDK and CI images for C#
+projects against the [4.8 release notes](https://godotengine.org/releases/4.8/).
 
 ## Channel discipline
 
@@ -72,11 +66,11 @@ Full item list: cite the changelog link; do not restate 57 fixes as claims.
 | C# export per-platform | version+build | .NET mono builds only; verify platform matrix per release |
 
 Anything not in this table and version-sensitive: check
-`https://docs.godotengine.org/en/4.7/` before claiming support.
+`https://docs.godotengine.org/en/4.8/` before claiming support.
 
 ## Update routine (future Godot releases)
 
-When a new stable appears (4.7.3+, or 4.8 stable):
+When a newer stable appears:
 
 1. Read the release article + GitHub release body + interactive changelog.
 2. Classify each item: API rename / resource format / renderer / exporter /

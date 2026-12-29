@@ -9,7 +9,7 @@ for THIS project only).
 ## Project identity
 
 - Game: <name> — voxel survival, single player, editable terrain
-- Engine: Defold 1.14.1 Stable · Voxel source: <MagicaVoxel/generator>
+- Engine: Defold 1.14.2 Stable · Voxel source: <MagicaVoxel/generator>
 - Scope gates: no online multiplayer, no high-poly pipeline.
 
 ## Feasibility decision (recorded, not silently assumed)

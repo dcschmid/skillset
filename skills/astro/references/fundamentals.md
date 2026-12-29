@@ -106,7 +106,7 @@ rolling, then strip what the project does not need.
 
 ## Runtime truth
 
-- Node.js: the floor is a recent Node 22 patch, not 18.17. `astro@7.4.13` declares
+- Node.js: the floor is a recent Node 22 patch, not 18.17. `astro@7.5.4` declares
   `engines.node >=22.23.4` and the floor has been raised in patch releases for Node
   security fixes (details: `references/versions.md`). Read it from the installed
   package. Rolldown/Rust toolchains ship platform binaries — native

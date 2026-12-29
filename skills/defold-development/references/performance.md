@@ -1,4 +1,4 @@
-# Performance — Defold 1.14.1 baseline
+# Performance — Defold 1.14.2 baseline
 
 Load for profiling passes, budgets, or "it stutters". Facts:
 `/manuals/profiling`, `/manuals/optimization*`, `/ref/profiler/`. Measure on

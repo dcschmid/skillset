@@ -13,7 +13,7 @@ Source of truth: `ref-doc.zip` attached to the GitHub release of that version
   (`html5.heap_size`) or a message field. Listed, not failed.
 No network and no cache -> SKIP (exit 0), never a pass.
 
-Usage: check_defold_api.py [--version 1.14.1] [--ref-doc ZIP] PATH [PATH ...]
+Usage: check_defold_api.py [--version 1.14.2] [--ref-doc ZIP] PATH [PATH ...]
 Exit: 0 clean or skipped · 1 errors · 2 usage
 """
 from __future__ import annotations
@@ -57,7 +57,7 @@ def load_names(version: str, ref_doc: str | None) -> set[str] | None:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("paths", nargs="+")
-    ap.add_argument("--version", default="1.14.1")
+    ap.add_argument("--version", default="1.14.2")
     ap.add_argument("--ref-doc", help="use a local ref-doc.zip instead of downloading")
     a = ap.parse_args(argv)
     names = load_names(a.version, a.ref_doc)

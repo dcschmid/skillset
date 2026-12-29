@@ -7,7 +7,7 @@ default; the base skill behaves identically with zero profiles.
 ## Project identity
 
 - Game: <name> — 2D pixel-art platformer, single player
-- Engine: Defold 1.14.1 Stable · Art source: Aseprite/sheets
+- Engine: Defold 1.14.2 Stable · Art source: Aseprite/sheets
 - Scope gates for THIS project: no 3D, no voxel, no online.
 
 ## Engine feature surface

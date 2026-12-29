@@ -1,4 +1,4 @@
-# Detailed / High-Poly 3D + PBR — Defold 1.14.1 baseline
+# Detailed / High-Poly 3D + PBR — Defold 1.14.2 baseline
 
 ## Contents
 

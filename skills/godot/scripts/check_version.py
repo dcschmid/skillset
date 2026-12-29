@@ -2,7 +2,7 @@
 """check_version.py — Godot release-channel gate (stdlib only, network-aware).
 
 Answers: what is the current stable Godot, what is the skill baseline
-(4.7.2 stable, ed1daf0b), and does a project's declared version sit on an
+(4.8 stable, 6b1d9928), and does a project's declared version sit on an
 allowed channel. Never mutates anything.
 
 Usage:
@@ -17,9 +17,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
-BASELINE = {"version": "4.7.2", "channel": "stable",
-            "commit": "ed1daf0bf001b61586d9930840f2f1394092c079",
-            "docs": "https://docs.godotengine.org/en/4.7/"}
+BASELINE = {"version": "4.8", "channel": "stable",
+            "commit": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+            "docs": "https://docs.godotengine.org/en/4.8/"}
 API = "https://api.github.com/repos/godotengine/godot/releases?per_page=20"
 DOCS_OK = re.compile(r"^\d+\.\d+\.\d+$")
 
@@ -34,7 +34,7 @@ def fetch(url: str, timeout: int = 15) -> bytes | None:
 
 
 def stable_tag(t: str) -> bool:
-    return bool(re.fullmatch(r"\d+\.\d+\.\d+-stable", t))
+    return bool(re.fullmatch(r"\d+\.\d+(?:\.\d+)?-stable", t))
 
 
 def probe_latest_stable() -> str | None:

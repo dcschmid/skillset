@@ -1,4 +1,4 @@
-# Hybrid 2.5D — Defold 1.14.1 baseline
+# Hybrid 2.5D — Defold 1.14.2 baseline
 
 Load when 2D and 3D share a screen: sprites in 3D worlds, 3D over painted
 backdrops, isometric, billboards, mixed pixel/voxel/3D art. Depth-crispness

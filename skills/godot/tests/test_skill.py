@@ -8,6 +8,7 @@ not a live LLM call — reported as such. Exit 0 = PASS. Non-destructive.
 Usage: python3 tests/test_skill.py [skill_dir]
 """
 import os
+import runpy
 import py_compile
 import re
 import sys
@@ -39,7 +40,7 @@ check("frontmatter.description_triggers",
 # baselines live in the body, not in the description (official authoring guidance:
 # no time-sensitive data in the description, which sits in every session's listing)
 check("baseline.in_body_not_description",
-      bool(desc) and "4.7.2" not in desc.group(1) and "4.7.2" in skill_md.split("\n---", 2)[-1])
+      bool(desc) and "4.8" not in desc.group(1) and "4.8" in skill_md.split("\n---", 2)[-1])
 
 # 2. every routed reference/workflow/example exists and is non-empty
 routed_refs = set(re.findall(r"(?:references|workflows)/[\w./-]+\.md", skill_md))
@@ -57,8 +58,12 @@ for style in ("pixel-art", "voxel-art", "low-poly", "high-poly",
               "stylized-rendering", "realistic-rendering"):
     check(f"style.route.{style}", f"references/{style}.md" in routed_refs)
 
+stable_tag = runpy.run_path(str(ROOT / "scripts/check_version.py"))["stable_tag"]
+check("version.feature_and_patch", stable_tag("4.8-stable") and stable_tag("4.7.2-stable"))
+check("version.prerelease", not stable_tag("4.8-beta4"))
+
 # 4. version honesty: baseline + channel rule present, no beta-as-stable
-check("version.baseline_pinned", "4.7.2" in body and "ed1daf0b" in body)
+check("version.baseline_pinned", "4.8" in body and "6b1d9928" in body)
 check("version.beta_gated", "beta" in body.lower())
 
 # 5. truth ladder: UNVERIFIED reporting mandated

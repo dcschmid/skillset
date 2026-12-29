@@ -1,22 +1,21 @@
-# Version Compatibility — Defold 1.14.1 Stable
+# Version Compatibility — Defold 1.14.2 Stable
 
 ## Central version config
 
 ```
-ENGINE_VERSION   = 1.14.1
+ENGINE_VERSION   = 1.14.2
 ENGINE_CHANNEL   = stable
-ENGINE_SHA       = ee283d4dad9fa451dd6399d83602e1dc25133681
-RELEASE_DATE     = 2026-11-10
-RELEASE_URL      = https://github.com/defold/defold/releases/tag/1.14.1
-STABLE_ANNOUNCE  = https://defold.com/2026-11-10/Defold-1-14-1/
+ENGINE_SHA       = 6e41e89fcfe6b560631b4387edbe3740c398f73c
+RELEASE_DATE     = 2026-12-10
+RELEASE_URL      = https://github.com/defold/defold/releases/tag/1.14.2
+STABLE_ANNOUNCE  = https://defold.com/2026/12/10/Defold-1-14-2/
 ```
 
-Previous stable: 1.14.0 (2026-10-12, `d295ed4`); before that 1.13.2
-(2026-09-29, `8620195`). Verified via the GitHub releases API
-(`api.github.com/repos/defold/defold/releases`) on 2026-11-27: newest stable
-tag is still 1.14.1; 1.14.2-beta and 1.14.3-alpha (both 2026-11-24) exist only on
-the pre-release channels. Re-verify with
-`scripts/check_version.py` before pinning anything else.
+Verified against the stable channel and GitHub release on 2026-12-29.
+For 1.14.2, test curved label and GUI text with localized strings and check
+GUI blend modes in the running game. For layered skeletal animation, verify
+upper-body actions while moving and check the bone mask in each clip.
+Keep 1.14.1 projects on their existing animation path until upgraded.
 
 ## Channel discipline
 
@@ -57,7 +56,7 @@ their Bitmap/SDF mode.
 
 When a new Defold release appears:
 
-1. Read the successor of the 1.14.1 announcement — release blog + forum
+1. Read the successor of the 1.14.2 announcement — release blog + forum
    thread — and the GitHub release body.
 2. Classify each item: engine API / resource format / shader / build flags /
    editor behavior. Copy exact wording of breaking changes.
@@ -87,7 +86,7 @@ in the answer, else mark UNVERIFIED.
 ## Stable vs beta vs experimental reporting
 
 When answering, tag every engine claim:
-- **Stable-in-baseline** — documented for 1.14.1 stable, cite URL.
+- **Stable-in-baseline** — documented for 1.14.2 stable, cite URL.
 - **Newer-channel** — exists only in alpha/beta; present as "available on the
   X channel, not stable", never as a project default.
 - **Engine extension required** — not engine built-in; name the extension or

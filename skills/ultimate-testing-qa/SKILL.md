@@ -13,9 +13,9 @@ description: >
 # Ultimate Testing & QA (universal)
 
 Baselines (probe live; never trust these over the project's lockfile):
-**Playwright 1.65.1** · **Vitest 5.1.2** · **axe-core 4.14.1** ·
-**MSW 3.0.8** · **Lighthouse 13.6.0 / @lhci/cli 0.16.1** · Node 22 LTS ·
-probed 2026-11-14; Vitest, axe-core, MSW and Astro re-probed 2026-11-27
+**Playwright 1.66.1** · **Vitest 5.1.2** · **axe-core 4.14.1** ·
+**MSW 3.0.13** · **Lighthouse 13.9.1 / @lhci/cli 0.18.0** · Node 22 LTS ·
+probed 2026-12-29
 (`references/standards.md`).
 
 ## Scope
