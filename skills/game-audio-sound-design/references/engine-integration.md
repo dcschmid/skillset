@@ -6,18 +6,17 @@
 delivery + manifest only; adapters idle). Version from project files or the
 defold/godot skills' probes — never assume.
 
-## Defold (baseline 1.14.1, sha ee283d4)
+## Defold (baseline 1.14.2, sha 6e41e89)
 
-`engine_defold.py --facts` inventory · `--sound/--music ENTRY` emits `.sound`
-(sound/looping/gain/stream/sample_rate) · `--lua` manager using ONLY verified
-APIs: `sound.play/stop/set_gain/set_pan/set_group_gain/get_groups/
-get_group_gain/get_peak/get_rms`, `[audio] max_sound_instances`. NOT emitted
-(verify per project): listener/source 3D, bus FX, ducking — computed fallbacks
-in spatial-audio.md. Assets: short sfx wav (stream false), music/ambience ogg
-or long wav (stream true). msg-based GO components: `msg.post("#sound",
-"play_sound")` — carry play_id for handle control.
+Use `engine_defold.py --facts` for inventory. Supply a manifest entry with an
+existing project-relative WAV or OGG path. The [component schema](https://github.com/defold/defold/blob/1.14.2/engine/gamesys/proto/gamesys/sound_ddf.proto)
+uses integer looping (0 for `--sound`, 1 for `--music`). Set up
+[streaming](https://defold.com/manuals/sound-streaming/) separately.
+The Lua manager uses [linear gain](https://defold.com/ref/sound/) from 0 to 1.
+Set the voice cap with `[sound] max_sound_instances`. Use pan and gain for
+positional fallbacks and test group gain ramps in the running project.
 
-## Godot (baseline 4.7.2)
+## Godot (baseline 4.8)
 
 `engine_godot.py --facts` (version/features, audio file count, bus layout) ·
 `--sound` → res:// path + import note · `--gd` AudioDirector autoload

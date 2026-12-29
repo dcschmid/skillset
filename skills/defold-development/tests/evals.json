@@ -1,0 +1,9 @@
+[
+  {
+    "name": "api-check",
+    "prompt": "Use the defold-development skill. A script may call an invented Lua API. Which bundled script checks calls against the engine API reference?",
+    "expect": [
+      "check_defold_api.py"
+    ]
+  }
+]

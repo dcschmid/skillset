@@ -1,0 +1,9 @@
+[
+  {
+    "name": "creative-review",
+    "prompt": "Use the game-audio-sound-design skill. Peak and loudness checks passed. What exact status remains for creative quality until listening review?",
+    "expect": [
+      "AUDIO_REVIEW_REQUIRED"
+    ]
+  }
+]

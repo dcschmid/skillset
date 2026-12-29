@@ -145,8 +145,8 @@ check("adapters.no_engine_budget_literals_in_lib",
       all(x not in lib for x in ("etc2", "astc", "bc7", "bob.jar", "uastc")))
 god = (ROOT / "references" / "godot.md").read_text()
 defd = (ROOT / "references" / "defold.md").read_text()
-check("adapter.godot_version_gated", "4.7" in god and "ed1daf0b" in god)
-check("adapter.defold_version_gated", "1.14.1" in defd and "ee283d4" in defd)
+check("adapter.godot_version_gated", "4.8 stable" in god and "6b1d9928" in god and "4.8 is beta" not in god)
+check("adapter.defold_version_gated", "1.14.2" in defd and "6e41e89" in defd)
 check("adapter.docs_beat_files", "beat" in god.lower() or "docs" in god.lower())
 
 # 10. consolidated README usage contract

@@ -11,7 +11,7 @@
 
 Astro: HTML-first, TypeScript-first web framework. Ships zero JS by default,
 static output by default, islands for interactivity, content collections for
-data. Baseline: 7.4.x (7.0 2026-06-22).
+data. Baseline: 7.5.4 (7.0 2026-06-22).
 
 ## When Astro is the right tool
 

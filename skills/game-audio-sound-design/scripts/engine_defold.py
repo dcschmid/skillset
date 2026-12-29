@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""engine_defold.py — Defold integration for audio assets (baseline 1.14.1).
+"""engine_defold.py — Defold integration for audio assets (baseline 1.14.2).
 
 Emit (non-destructive unique names):
   --facts           game.project audio facts + .sound inventory (read-only)
   --sound ENTRY     manifest entry → .sound component
-  --music ENTRY     long-form music → streaming .sound component
+  --music ENTRY     long-form music → looping .sound component
   --lua PATH        music/sound manager snippet (verified APIs only)
 
-Verified Defold 1.14.1 surface (defold.com/ref, cross-checked with the
-defold-development skill's audio reference):
+Verified Defold 1.14.2 surface (defold.com/ref, cross-checked with the
+release's sound_ddf.proto):
   sound.play(url|component[, props]) / sound.stop(url[, {play_id}])
   sound.set_gain(url, gain[, {play_id}])  sound.set_pan(url, pan) (-1..1 CP)
   sound.set_group_gain(group, gain[0..1]) / get_groups() / get_group_gain()
   sound.get_peak/get_rms(group, window)  sound.is_music_playing()
-  game.project [audio] max_sound_instances; .sound: sound/looping/gain/stream
+  game.project [sound] max_sound_instances; .sound: sound/looping/gain
 NOT available at this baseline (do not emit): sound.set_listener,
 source-listener 3D API, native bus FX/ducking — positional audio is computed
 in Lua (pan+gain from relative position), ducking via set_group_gain ramps.
@@ -32,23 +32,22 @@ from pathlib import Path
 
 import audio_common as ac
 
-SOUND_TPL = ('sound: "{ref}"\nlooping: {looping}\ngain: 1.0\n'
-             'stream: {stream}\nsample_rate: 0\n')
+SOUND_TPL = 'sound: {ref}\nlooping: {looping}\ngain: 1.0\n'
 
-LUA_MANAGER = '''-- game-audio-sound-design — sound & music manager (Defold 1.14.1 verified APIs)
+LUA_MANAGER = '''-- game-audio-sound-design — sound & music manager (Defold 1.14.2 verified APIs)
 local M = {}
-local music_play_id = nil
+local music_play_id, music_url
 
 function M.play_sfx(url, opts)
     opts = opts or {}
-    return sound.play(url, { gain = opts.gain or 0.0,
-                             looping = opts.looping or false })
+    return sound.play(url, { gain = opts.gain or 1.0 })
 end
 
-function M.play_music(url, looping)
-    if music_play_id then sound.stop("#music", { play_id = music_play_id }) end
-    music_play_id = sound.play("#music", { gain = 0.0,
-                                           looping = looping ~= false })
+-- Configure looping on the .sound component.
+function M.play_music(url)
+    if music_play_id then sound.stop(music_url, { play_id = music_play_id }) end
+    music_url = url or "#music"
+    music_play_id = sound.play(music_url, { gain = 1.0 })
     return music_play_id
 end
 
@@ -63,7 +62,7 @@ function M.place(url, x, z, gain)
     local dist = math.sqrt(x * x + z * z)
     local pan = (dist > 0.001) and (x / dist) or 0.0
     sound.set_pan(url, pan)
-    sound.set_gain(url, (gain or 0.0) - 6.0 * dist)  -- dB falloff, tune it
+    sound.set_gain(url, math.max(0, math.min(1, gain or 1)) / (1 + dist))
 end
 return M
 '''
@@ -82,15 +81,21 @@ def _facts(project: Path) -> dict:
 
 
 def _emit_sound(project: Path, entry: dict, music: bool) -> dict:
-    ref = Path(entry.get("file", ""))
-    out = ac.unique_path(project / "sounds" /
-                         f"{entry.get('asset_id', ref.stem)}.sound")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    dur = entry.get("duration_seconds") or 0
+    ref = Path(entry["file"])
+    source = (project / ref).resolve()
+    relative = source.relative_to(project)
+    if not source.is_file() or source.suffix.lower() not in {".ogg", ".wav"}:
+        raise ValueError("expected an existing project WAV or OGG")
+    asset_id = entry.get("asset_id", ref.stem)
+    if not isinstance(asset_id, str) or not re.fullmatch(r"[\w.-]+", asset_id):
+        raise ValueError("invalid asset_id")
+    folder = (project / "sounds").resolve()
+    folder.relative_to(project)
+    out = ac.unique_path(folder / f"{asset_id}.sound")
+    folder.mkdir(parents=True, exist_ok=True)
     out.write_text(SOUND_TPL.format(
-        ref=ref.as_posix(),
-        looping="true" if (music or dur > 8) else "false",
-        stream="true" if dur > 8 else "false"), encoding="utf-8")
+        ref=json.dumps("/" + relative.as_posix(), ensure_ascii=False),
+        looping=int(music)), encoding="utf-8")
     return {"sound": str(out), "source": str(ref), "action": "applied",
             "recheck": "PASS" if out.is_file() else "FAIL"}
 
@@ -110,8 +115,11 @@ def main(argv: list[str]) -> int:
               file=sys.stderr)
         return 1
     if ns.sound or ns.music:
-        out = _emit_sound(project, json.loads(ns.sound or ns.music),
-                          music=bool(ns.music))
+        try:
+            out = _emit_sound(project, json.loads(ns.sound or ns.music),
+                              music=bool(ns.music))
+        except (ValueError, KeyError, TypeError) as exc:
+            ap.error(str(exc))
     elif ns.lua:
         p = ac.unique_path(Path(ns.lua).expanduser().resolve())
         p.parent.mkdir(parents=True, exist_ok=True)

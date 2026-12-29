@@ -1,0 +1,10 @@
+[
+  {
+    "name": "openapi-diff",
+    "prompt": "Use the backend-api-engineering skill. Which script compares a proposed OpenAPI specification against a previous contract, and what flag supplies that contract?",
+    "expect": [
+      "validate-openapi.py",
+      "--baseline"
+    ]
+  }
+]

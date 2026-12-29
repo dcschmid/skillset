@@ -25,7 +25,7 @@ it does not replace the project's test suite. Add test files when they
 materially verify a requested behavior change.
 
 ```bash
-playwright-cli open http://localhost:4321
+playwright-cli open http://localhost:4321 --browser=firefox
 playwright-cli snapshot
 # Use a real element reference from the returned snapshot:
 playwright-cli click e15

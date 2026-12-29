@@ -4,7 +4,7 @@
 Runs with system python3, no deps. Verdict lines parseable: OK/FAIL per check.
 Run from skill root:  python3 tests/test_skill.py
 """
-import json, re, subprocess, sys, tempfile
+import os, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,6 +77,18 @@ check("finds weak RNG", "RNG" in out or "random" in out.lower())
 check("finds cookie/header area", "SameSite" in out or "TLS" in out)
 check("mask applied", "MASKED" in out or "masked" in out.lower())
 check("gaps reported honestly", "gap" in out.lower() or "coverage" in out.lower())
+
+# Distinguish Gitleaks candidates from execution errors without handling secrets.
+with tempfile.TemporaryDirectory() as td:
+    stub = Path(td) / "gitleaks"
+    stub.write_text('#!/bin/sh\ntest "$1 $2" = "dir --redact" || exit 3\nexit "$TEST_RC"\n')
+    stub.chmod(0o700)
+    for code, expected in [(0, "no matches in working tree"), (42, "Gitleaks found candidates"),
+                           (3, "gitleaks-error")]:
+        env = dict(os.environ, PATH=td + os.pathsep + os.environ["PATH"], TEST_RC=str(code))
+        result = subprocess.run(["bash", str(ROOT / "scripts/run-security-audit.sh"),
+                                 "secrets", td], env=env, capture_output=True, text=True)
+        check(f"gitleaks exit {code}", result.returncode == 0 and expected in result.stdout)
 
 # 6 clean fixture contrast (FP pressure)
 clean = ROOT / "tests/fixtures/clean_app"

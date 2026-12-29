@@ -1,0 +1,9 @@
+[
+  {
+    "name": "canon",
+    "prompt": "Use the story-writing skill. Which reference file guides checking canon and scene transitions before continuing a chapter?",
+    "expect": [
+      "continuity.md"
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "no-renderer",
+    "prompt": "Use the game-asset-pipeline-shaders skill. There is no renderer. What status should the visual test report?",
+    "expect": [
+      "NOT_RUN"
+    ]
+  }
+]

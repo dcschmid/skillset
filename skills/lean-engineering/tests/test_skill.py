@@ -50,10 +50,10 @@ check("frontmatter block", bool(fm))
 if fm:
     check("name matches dir", "name: lean-engineering" in fm.group(1))
     check("description present", "description:" in fm.group(1))
-    check("argument-hint present", "argument-hint:" in fm.group(1))
+    check("portable command syntax", "argument-hint:" not in fm.group(1) and "/lean [" in skill)
     for mode in ["lite", "full", "ultra", "off", "review", "audit",
                  "simplify", "debt", "status", "help"]:
-        check(f"hint has {mode}", mode in fm.group(1))
+        check(f"hint has {mode}", mode in skill.split("/lean [")[-1].split("]")[0])
     check("license MIT", "license: MIT" in fm.group(1))
 
 # ---------- 3 SKILL.md core contracts ----------

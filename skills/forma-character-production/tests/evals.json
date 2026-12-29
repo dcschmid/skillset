@@ -1,0 +1,9 @@
+[
+  {
+    "name": "unseen-driver",
+    "prompt": "Use the forma-character-production skill. A driver passed mesh checks but has no visual comparison. Which exact marker replaces a numeric score?",
+    "expect": [
+      "VISUAL_REVIEW_REQUIRED"
+    ]
+  }
+]

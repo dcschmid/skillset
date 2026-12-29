@@ -56,13 +56,13 @@ async function main(): Promise<number> {
         url: values.url, config: values.config, out: values.out ?? 'a11y-report',
         level, strictAaa: values['strict-aaa'] === true,
         formats: (values.format ?? 'json,html').split(','),
-        viewports: values.viewport, browser: values.browser ?? 'chromium',
+        viewports: values.viewport, browser: values.browser,
         name: values.name,
       });
     case 'keyboard':
       return runKeyboard({
         url: values.url, config: values.config, out: values.out ?? 'a11y-report',
-        browser: values.browser ?? 'chromium',
+        browser: values.browser,
       });
     case 'report': {
       const source = argv[1];

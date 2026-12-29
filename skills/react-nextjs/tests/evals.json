@@ -1,0 +1,9 @@
+[
+  {
+    "name": "census",
+    "prompt": "Use the react-nextjs skill. Name the read-only script for inspecting a React project before recommending changes.",
+    "expect": [
+      "audit_react_project.mjs"
+    ]
+  }
+]

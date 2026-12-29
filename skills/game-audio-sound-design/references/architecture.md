@@ -13,8 +13,8 @@ game-audio-sound-design (control layer)
  │   audio_batch.py       sets: process/convert/report (idempotent)
  │   audio_validate.py    profile QA gate PASS|WARNING|FAIL|NOT_TESTED
  │   audio_manifest.py    provenance + license status records
- │   engine_defold.py     verified 1.14.1 API emit/facts
- │   engine_godot.py      verified 4.7.2 API emit/facts
+ │   engine_defold.py     verified 1.14.2 API emit/facts
+ │   engine_godot.py      verified 4.8 API emit/facts
  ├─ references/         domain depth (this router loads per step)
  ├─ templates/          audio-config / audio-manifest / audio-budget
  └─ tests/              static + live E2E (no GPU required)

@@ -1,18 +1,11 @@
 ---
 name: design-authenticity
 description: >
-  Keeps UI from looking generic or AI-generated. Use whenever a page, section or
-  screen is built (before writing its markup, including a single-file HTML answer)
-  or restyled: landing pages, Startseite or Webseite bauen, hero, feature and
-  pricing sections, dashboards, docs, PWA, game menus/HUDs, "make it look modern"
-  or "schöner machen" requests, and reviews of existing React/Next/Astro UI.
-  Detects default patterns (the split hero with eyebrow label, two-tone headline
-  and tilted card; indigo-violet gradients; hero+3-card grids; glass/glow blobs;
-  template headlines) and replaces them with product-specific layout and copy.
-  Modes: CREATE, REVIEW, REFACTOR, GUARD; visual gate (target at least 90),
-  screenshot review when a browser exists, WCAG AA as hard floor. Framework skills
-  own the code, accessibility owns a11y engineering; this skill owns visual
-  originality and product fit.
+  Reviews visual identity. Use when building or restyling a page, hero, dashboard or game HUD,
+  fixing generic AI-looking UI, or checking visual regressions. Includes requests like
+  "Startseite gestalten" and "schöner machen". Covers
+  typography, color, composition, imagery and interaction. Respect supplied designs
+  and project tokens.
 ---
 
 # Design Authenticity (universal)

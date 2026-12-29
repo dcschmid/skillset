@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import type { AuditResult, Config, Finding, StepDef } from './types.ts';
 import { writeHtml } from './reports.ts';
 
-interface KbOpts { url?: string; config?: string; out: string; browser: string }
+interface KbOpts { url?: string; config?: string; out: string; browser?: string }
 
 interface FocusStop {
   tag: string; text: string; id: string; visible: boolean; offscreen: boolean;
@@ -43,7 +43,12 @@ export async function runKeyboard(o: KbOpts): Promise<number> {
     : { routes: [{ name: 'default', url: o.url ?? '' }] };
   const url = cfg.routes[0]?.url;
   if (!url) { process.stderr.write('a11y keyboard: need --url or config routes[].url\n'); return 2; }
-  const browser: Browser = o.browser === 'firefox' ? await firefox.launch() : await chromium.launch();
+  const browserKind = o.browser ?? cfg.browser ?? 'firefox';
+  if (browserKind !== 'firefox' && browserKind !== 'chromium') {
+    process.stderr.write('a11y: expected firefox or chromium\n');
+    return 2;
+  }
+  const browser: Browser = browserKind === 'firefox' ? await firefox.launch() : await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
   const findings: Finding[] = [];
   const notes: string[] = [];
@@ -90,7 +95,7 @@ export async function runKeyboard(o: KbOpts): Promise<number> {
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
   const result: AuditResult = {
     tool: 'a11y-keyboard', toolVersion: '1.0.0', axeVersion: 'n/a', generatedAt: new Date().toISOString(),
-    standard: 'WCAG 2.2 keyboard/focus slice', level: 'aa', browser: o.browser, os: process.platform,
+    standard: 'WCAG 2.2 keyboard/focus slice', level: 'aa', browser: browserKind, os: process.platform,
     summary: { routes: 1, scenariosRun: 1, violationsAa: findings.length, violationsAaa: 0, needsManualReview: 3, passes: 0 },
     findings,
     manual: [

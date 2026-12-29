@@ -45,6 +45,13 @@ def run_static(root, profile: str = "portable") -> list[TestResult]:
             "PASS" if not errs else "FAIL",
             "; ".join(f"{f['check']}" for f in errs)[:280] or
             f"score={a['score']['score']}"))
+        # Validate supplied cases without starting a client or claiming a live pass.
+        for filename, loader in (("evals.json", load_cases), ("triggers.json", load_triggers)):
+            if (Path(root) / "skills" / sid / "tests" / filename).is_file():
+                cases, error = loader(root, sid)
+                res.append(TestResult("static", f"{filename}:{sid}",
+                                      "FAIL" if error else "PASS",
+                                      error or f"{len(cases)} cases, schema only"))
     return res
 
 

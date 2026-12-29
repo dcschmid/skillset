@@ -10,7 +10,7 @@ import { scName, levelOf, fixHint, wcagLevel } from './catalog.ts';
 
 export interface AuditOpts {
   url?: string; config?: string; out: string; level: Level; strictAaa: boolean;
-  formats: string[]; viewports?: string; browser: string; name?: string;
+  formats: string[]; viewports?: string; browser?: string; name?: string;
 }
 
 // Rules axe disables by default that ARE normative WCAG — enable per level.
@@ -30,6 +30,7 @@ function loadConfig(path: string): Config {
   }
   const cfg = parsed as Config; // validated boundary: config file, project-owned shape
   if (!Array.isArray(cfg.routes)) throw new Error('config: "routes" must be an array');
+  for (const route of cfg.routes) route.name ||= route.url;
   return cfg;
 }
 
@@ -138,7 +139,11 @@ export async function runAudit(o: AuditOpts): Promise<number> {
   const level = o.level;
   const viewports = (o.viewports === 'both' || !o.viewports ? ['desktop', 'mobile']
     : [o.viewports as 'desktop' | 'mobile']);
-  const browserKind = (o.browser || cfg.browser || 'chromium') as 'chromium' | 'firefox';
+  const browserKind = o.browser ?? cfg.browser ?? 'firefox';
+  if (browserKind !== 'firefox' && browserKind !== 'chromium') {
+    process.stderr.write('a11y: expected firefox or chromium\n');
+    return 2;
+  }
   const browser: Browser = browserKind === 'firefox' ? await firefox.launch() : await chromium.launch();
   const results: RouteResult[] = [];
   let passes = 0, manual = 0;

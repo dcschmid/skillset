@@ -1,19 +1,10 @@
 ---
 name: accessibility
 description: >
-  Universal accessibility engineering and auditing (WCAG 2.2 A/AA binding, AAA as a separate quality tier).
-  Use for ANY accessibility task on ANY surface: plan/build/review/test/fix
-  a11y in HTML/CSS/JS/TS, React, Next.js, Astro, Vue/Svelte, SPAs/SSR/SSG,
-  webshops, dashboards, forms, design systems, component libraries; audits of
-  existing projects; WCAG-conformance questions; screenreader/keyboard/focus
-  testing; remediation of found issues. Ships a real runnable audit tool
-  (TypeScript + Playwright + axe-core, JSON/HTML/JUnit/SARIF, level-aware AAA,
-  scenario scanning, CI exit codes), a keyboard/focus auditor, Guidepup/Orca
-  screenreader harness with honest environment gating, and reference docs for
-  WCAG2ICT/native/mobile. Framework skills (astro, react-nextjs) own framework
-  specifics; this skill owns the accessibility layer across all of them.
-  Automated PASS ≠ conformance — reports always separate automated gate from
-  manual and SR evidence.
+  Audits and improves accessibility. Use for accessibility work on web or native interfaces, including WCAG 2.2 audits,
+  ARIA, keyboard navigation, focus, screen readers and remediation. Includes a
+  Playwright and axe-core audit CLI. Automated checks alone cannot prove
+  conformance.
 ---
 
 # Accessibility Engineering & Auditing (universal)
@@ -66,10 +57,13 @@ as PASS. Never claim conformance from an automated run alone.
 
 ## Workflow B — Audit (WCAG-EM 2.0 slice)
 
+Firefox is the default for audit and keyboard. A project config can select Chromium. An explicit `--browser` overrides the config.
+
 Full protocol `references/audit-methodology.md`. Mechanics:
 
 ```bash
-cd tooling/a11y-audit && npm install            # once (axe 4.14, playwright 1.65)
+cd tooling/a11y-audit && npm ci
+npx playwright install firefox
 node bin/a11y.mjs check                          # environment capability matrix
 node bin/a11y.mjs audit --url <url> --level aa   # single URL, desktop+mobile
 node bin/a11y.mjs audit --config a11y.config.json --level aaa --format json,html,junit,sarif

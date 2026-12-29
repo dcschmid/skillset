@@ -169,11 +169,12 @@ def engine_audit(project: Path) -> tuple[list[dict], dict]:
 
     def note(ref: str, base: Path) -> None:
         facts["referenced"] += 1
-        hit = next((c for c in (base / ref, project / ref) if c.is_file()), None)
+        paths = [project / ref.lstrip("/")] if ref.startswith("/") else [base / ref, project / ref]
+        hit = next((c for c in paths if c.is_file()), None)
         if hit is not None:
             wanted.add(str(hit.resolve()))
         else:
-            facts["missing"].append(str(base / ref))
+            facts["missing"].append(ref)
 
     if (project / "game.project").is_file():
         facts["engine"] = "defold"

@@ -1,4 +1,4 @@
-# Defold adapter — baseline 1.14.1 Stable (ee283d4, 2026-11-10)
+# Defold adapter — baseline 1.14.2 Stable (6e41e89, 2026-12-10)
 
 Version-gated; official docs (https://defold.com/ref/) beat this file.
 Engine gameplay/API depth → `defold-development` skill; this adapter maps

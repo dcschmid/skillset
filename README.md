@@ -460,6 +460,8 @@ The modes `audit`, `validate`, `fix`, `optimize`, `material`, `textures`, `shade
 
 ### `game-audio-sound-design`
 
+The Defold adapter accepts project-relative WAV/OGG files. Use `--music` for looping components or `--sound` for one-shot playback.
+
 Manage sound effects, music, mixing, and audio QA. Generate audio through game-audio-forge; use ffmpeg and ffprobe for analysis and repairs.
 
 Profile: Private. Preparation: Provide the game project, audio category, mood, duration, and output format. Use a separate output directory for repairs.
@@ -643,6 +645,9 @@ python3 skills/backend-api-engineering/tests/test_skill.py
 ```
 
 ### `ultimate-security-hardening`
+
+The secrets check scans current files with Gitleaks when available. Run `gitleaks git --redact .` separately for Git history.
+
 
 Inspect attack surfaces, confirm suspected vulnerabilities in code, and verify fixes with regression tests and another scan. Cover application code, dependencies, and infrastructure as needed.
 
@@ -909,6 +914,8 @@ python3 skills/documentation-technical-writing/tests/test_skill.py
 ```
 
 ### `accessibility`
+
+The audit and keyboard commands default to Firefox. Set `browser` in the project config or pass `--browser` to override it.
 
 Develop accessible interfaces and audit against WCAG 2.2. Combine automated axe checks with keyboard, focus, and screen reader evidence where the environment supports it.
 
@@ -1591,6 +1598,8 @@ python3 -m unittest discover -s skills/article-writing/tests
 ```
 
 ### `skill-orchestrator`
+
+`test --all` validates the format of supplied trigger and behavior cases. Use `eval` for live model responses.
 
 Inventory actual skills, validate their structure, and investigate overlap. Produce a reasoned skill selection and sequence for a concrete task.
 

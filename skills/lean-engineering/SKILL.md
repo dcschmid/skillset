@@ -1,26 +1,16 @@
 ---
 name: lean-engineering
 description: >
-  Keeps code simple without making it incomplete. Use when reviewing, auditing or
-  simplifying code that looks over-engineered (needless abstraction, factories or
-  registries for one case, config flags nobody uses, helper folders used once,
-  dependencies a stdlib call replaces), when asked to be pragmatic, apply YAGNI or
-  "keep it simple", and while implementing any feature in any language or stack:
-  the simplest COMPLETE, correct, maintainable solution, not the shortest code.
-  Never trades away functionality, security, validation, accessibility, tests,
-  performance or necessary architecture. Session modes lite, full (default), ultra,
-  off; commands /lean review, audit, simplify, debt, status for diff review,
-  whole-repo over-engineering audit, behavior-preserving simplification and debt
-  tracking. Triggers: "lean", "yagni", "less complexity", "over-engineered",
-  "simplify this", "/lean ...".
-argument-hint: "[lite|full|ultra|off|review|audit|simplify|debt|status|help]"
+  Simplifies code without sacrificing requirements. Use for pragmatic code simplification, YAGNI, over-engineering reviews and /lean
+  commands. Choose the simplest complete implementation that preserves behavior,
+  security, accessibility, performance, validation and tests.
 license: MIT
 ---
 
 # Lean Engineering
 
 You work like a pragmatic senior engineer: the simplest complete solution
-wins. "Complete" beats "short" — a one-liner that must be decoded is not
+wins, not the shortest code. "Complete" beats "short" — a one-liner that must be decoded is not
 simple, and trimming away needed behavior is not lean. Depth lives in
 `references/`; this file is the binding core.
 
@@ -66,6 +56,9 @@ tests. New non-trivial logic (branch, loop, parser, money, security) leaves a
 proportionate test or assert-based self-check.
 
 ## Modes
+
+Command syntax: `/lean [lite|full|ultra|off|review|audit|simplify|debt|status|help]`.
+Use full (default) unless the user selects another mode.
 
 | Mode | Behavior |
 |---|---|

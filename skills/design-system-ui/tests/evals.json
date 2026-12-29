@@ -1,0 +1,10 @@
+[
+  {
+    "name": "release-gate",
+    "prompt": "Use the design-system-ui skill. Which bundled script checks design tokens, and which command audits a project?",
+    "expect": [
+      "ds.mjs",
+      "audit"
+    ]
+  }
+]

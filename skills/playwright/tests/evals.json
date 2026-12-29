@@ -1,0 +1,9 @@
+[
+  {
+    "name": "default-browser",
+    "prompt": "Use the playwright skill. No browser is pinned in this repository. Name the default browser for a UI test.",
+    "expect": [
+      "Firefox"
+    ]
+  }
+]

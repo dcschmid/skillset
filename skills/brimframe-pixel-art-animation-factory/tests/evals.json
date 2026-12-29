@@ -1,0 +1,9 @@
+[
+  {
+    "name": "missing-visuals",
+    "prompt": "Use the brimframe-pixel-art-animation-factory skill. The manifest passed, but no visual comparison was possible. Give the required marker in place of a score.",
+    "expect": [
+      "VISUAL_REVIEW_REQUIRED"
+    ]
+  }
+]

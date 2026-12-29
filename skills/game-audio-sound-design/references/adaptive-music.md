@@ -14,9 +14,9 @@ Engine-agnostic director (Lua/GDScript via engine_* adapter emit):
   component pause) — document per engine; never leave orphan streams.
 
 Verified limits (never promise native):
-- Defold 1.14.1: no listener API, no native ducking/bus FX — gain ramps via
+- Defold 1.14.2: no listener API, no native ducking/bus FX — gain ramps via
   `sound.set_group_gain`; bar-sync by reading play position in update().
-- Godot 4.7.2: `AudioStreamPlayer.stream_paused`, bus volume/` AudioServer`;
+- Godot 4.8: `AudioStreamPlayer.stream_paused`, bus volume/` AudioServer`;
   one listener per viewport type (2D/3D) — multi-listener needs extra
   Viewports/audio buses.
 

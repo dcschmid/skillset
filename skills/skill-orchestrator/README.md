@@ -71,6 +71,8 @@ python3 scripts/skill-orchestrator scan
 
 ## Inventory versus evaluation
 
+`test --all` validates the format of supplied trigger and behavior cases. Use `eval` for live model responses.
+
 The launcher works without package installation and reads the actual collection
 files. Check subcommand help before use. A scan inventories files; executing
 tests and evaluating agent behavior are separate steps.

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""engine_godot.py — Godot integration for audio assets (baseline 4.7.2).
+"""engine_godot.py — Godot integration for audio assets (baseline 4.8).
 
 Emit / inspect (non-destructive unique names):
   --facts           engine version + audio bus + import facts (read-only)
   --sound ENTRY     manifest entry → res:// path + import-plan note
   --gd PATH         AudioDirector autoload (verified 4.x APIs only)
 
-Verified Godot 4.x audio surface (docs.godot.org/4.7):
+Verified Godot 4.x audio surface (docs.godotengine.org/en/4.8):
   AudioStreamPlayer / AudioStreamPlayer2D / AudioStreamPlayer3D
-  AudioServer.play_bus/play_server; bus layout .bus resource;
-  AudioStreamWAV/OggVorbis/DMP; import settings .import files;
+  AudioServer.add_bus/get_bus_index; AudioBusLayout resource;
+  AudioStreamWAV, AudioStreamOggVorbis, AudioStreamMP3; import settings .import files;
   listener defaults: 2D→window, 3D→camera (AudioListener3D overrides).
 NOT native: multi-listener split-screen (one listener per viewport type) —
 fallback: viewport/audio or manual panning (documented, references/spatial).
@@ -28,10 +28,10 @@ from pathlib import Path
 
 import audio_common as ac
 
-GD_DIRECTOR = '''# game-audio-sound-design — AudioDirector (Godot 4.7, verified API surface)
+GD_DIRECTOR = '''# game-audio-sound-design — AudioDirector (Godot 4.8, verified API surface)
 extends Node
 ## Attach as autoload. Buses expected: Master/Music/SFX/UI (create in
-## default_bus_layout.tres — AudioServer has no runtime bus creation in 4.x).
+## default_bus_layout.tres or use AudioServer.add_bus at runtime).
 
 @export var music_player: AudioStreamPlayer
 @export var sfx_pool: Array[AudioStreamPlayer] = []
@@ -48,7 +48,7 @@ func play_sfx(stream: AudioStream, volume_db := 0.0, pitch := 1.0) -> void:
     p.pitch_scale = pitch          # round-robin variation without regen
     p.play()
 
-func play_music(stream: AudioStream, crossfade_bus_gain := false) -> void:
+func play_music(stream: AudioStream) -> void:
     if music_player == null:
         return
     music_player.stream = stream
@@ -71,10 +71,9 @@ def _facts(project: Path) -> dict:
              "audio_files": 0, "buses_layout": None}
     txt = (project / "project.godot").read_text(encoding="utf-8",
                                                 errors="replace")
-    m = re.search(r'config_version=(\d+)|config/features=PackedStringArray\("([\d.]+)"',
-                  txt)
+    m = re.search(r'config/features\s*=\s*PackedStringArray\("([\d.]+)"', txt)
     if m:
-        facts["version"] = m.group(2) or f"config_version {m.group(1)}"
+        facts["version"] = m.group(1)
     facts["audio_files"] = sum(1 for p in ac.audio_files(project))
     bl = project / "default_bus_layout.tres"
     facts["buses_layout"] = str(bl) if bl.is_file() else "default (Master only)"
@@ -85,7 +84,7 @@ def _emit(project: Path, entry: dict) -> dict:
     f = Path(entry.get("file", ""))
     res_path = None
     try:
-        res_path = f"res://{f.resolve().relative_to(project)}"
+        res_path = f"res://{(project / f).resolve().relative_to(project)}"
     except (ValueError, OSError):
         pass
     return {"res_path": res_path, "entry": entry.get("asset_id"),

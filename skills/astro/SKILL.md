@@ -1,17 +1,9 @@
 ---
 name: astro
 description: >
-  Universal, project-type-agnostic web development with Astro (version-gated against npm at task time). Use for ANY task inside an Astro
-  project (astro.config.*, src/pages/, .astro files, content collection config) or any Astro
-  question: portfolio/blog/docs/marketing/product/SSR/dashboard sites, SSG vs on-demand vs
-  mixed rendering, route caching, server/client islands and hydration directives, Actions,
-  sessions, middleware, Content Layer, MDX, headless CMS intake, astro:assets, Fonts API,
-  SEO (meta/OG/schema.org/sitemap/RSS), Core Web Vitals and build performance, WCAG 2.2 AA,
-  CSP and security headers, adapters and hosting
-  (node/netlify/vercel/cloudflare/static/docker), upgrades and framework migrations. Detects
-  project type and loads only matching references. Claims are version-gated; unverified
-  items marked, never invented. Astro is not forced onto projects that fit another stack
-  better.
+  Develops Astro sites. Use for Astro projects and questions about .astro components, islands, content
+  collections, rendering, adapters, routing, performance, upgrades and migrations.
+  Check the installed version. Astro is not forced onto projects that fit another stack better.
 ---
 
 # Astro Development (universal)

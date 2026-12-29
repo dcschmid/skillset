@@ -22,7 +22,7 @@ Backend truth (verified 2026-11-14): game-audio-forge at
 1.5 SFT DiT 48 kHz stereo, SFX = sa3.cpp Stable Audio 3 44.1 kHz stereo,
 legacy dasheng 16 kHz mono internal-only). Host: ffmpeg/ffprobe on PATH,
 Python 3.14 (no audioop — all metering is ffmpeg-based). Engine baselines:
-Defold 1.14.1, Godot 4.7.2. Nothing here re-implements generation.
+Defold 1.14.2, Godot 4.8. Nothing here re-implements generation.
 
 ## Prime Directive
 

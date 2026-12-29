@@ -1,0 +1,9 @@
+[
+  {
+    "name": "headless",
+    "prompt": "Use the godot skill. Which script checks script parsing, import and runtime boot for an example project?",
+    "expect": [
+      "headless_check.sh"
+    ]
+  }
+]

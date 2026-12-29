@@ -1,0 +1,9 @@
+[
+  {
+    "name": "ownership",
+    "prompt": "Use the figma-source-of-truth skill. Design and code disagree and only the design owner can settle it. Return the prescribed verdict.",
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

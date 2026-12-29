@@ -73,3 +73,5 @@ existing paths. Set up required programs before running the commands.
 bash scripts/detect-project.sh /path/to/project
 bash scripts/check-tools.sh /path/to/project
 ```
+
+The secrets check scans current files with Gitleaks when available. Run `gitleaks git --redact .` separately for Git history.

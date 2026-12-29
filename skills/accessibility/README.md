@@ -71,3 +71,5 @@ bash scripts/setup-check.sh
 node tooling/a11y-audit/bin/a11y.mjs check
 node tooling/a11y-audit/bin/a11y.mjs audit --url http://localhost:4321 --level aa
 ```
+
+Audit and keyboard use Firefox by default. Install it with `npx playwright install firefox` in `tooling/a11y-audit` after `npm ci`. Set `browser` in the project config or override it with `--browser chromium` for Chromium projects.

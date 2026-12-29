@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Build an eight-direction pixel art walk cycle for a Defold sprite with a fixed foot anchor.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check frame names and alpha in my Defold pixel art asset manifest.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix the collision mask of my Defold physics object without changing art.",
+    "should_trigger": false
+  },
+  {
+    "query": "Model a low-poly racing kart in Blender.",
+    "should_trigger": false
+  }
+]

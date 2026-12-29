@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Audit whether each button variant maps to the approved Figma library via Code Connect.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the UI tokens against our Figma source of truth and list divergences.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create an original poster in a blank design file.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix an API timeout in a background job.",
+    "should_trigger": false
+  }
+]

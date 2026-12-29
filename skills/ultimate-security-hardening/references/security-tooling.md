@@ -6,29 +6,24 @@ tool error surfaces as a coverage gap, never as PASS (SKILL.md rule 4).
 All tools local-first; sources/secrets/results stay on the machine; cloud or
 licensed features are opt-in, never silent.
 
-## Installed-here truth (probe 2026-11-14)
+## Tool availability
 
-| Tool | Role | Status here | Run syntax (verify `--help` live) |
-|---|---|---|---|
-| semgrep | SAST | **1.183.0** | `semgrep scan --config auto <dir>` / `--config <rules.yaml> --json` |
-| node/npx | runners | v22 | `npx semgrep` etc. via project runner |
-| python3 | validators | 3.14 | `python3 scripts/validate-report.py …` |
-| jq | json glue | 1.8 | present |
-| gitleaks/betterleaks | secret scan | absent → fallback regex scanner | install doc below |
-| osv-scanner/trivy | SCA | absent → `npm/pnpm audit` + lockfile parse fallback | install doc below |
-| checkov | IaC | absent → manual IaC checks | — |
-| zap-baseline.py | DAST | absent → documented manual path | — |
-| pip-audit/govulncheck/cargo audit | per-ecosystem | probe per project | run only if ecosystem present |
+Run `bash scripts/check-tools.sh .` before selecting tools. Check the actual
+command and scope separately. An installed executable alone gives no coverage.
 
 ## SAST lane
 
+Follow repository rules, exclusions and CI settings. For a project with a
+local `.semgrep.yml`, run from the project root:
+
 ```bash
-semgrep scan --config auto --metrics=off --json --output semgrep.json <dir>   # CE, local rules
-semgrep scan --config p/owasp-top-10 --config p/security-audit --json <dir>   # focused packs
+semgrep scan --config .semgrep.yml --metrics=off --json .
 ```
-Pitfalls: first run fetches registry rules (network, allowed with purpose);
-offline ⇒ `--config <local.yaml>`; huge monorepo ⇒ scope to source dirs;
-`--metrics=off` keeps code local. Every hit = candidate → VALIDATE step.
+
+If no rules are set, ask which rules to use and mark the scan NOT RUN.
+[Registry configurations](https://semgrep.dev/docs/metrics) require network
+access. Do not silently substitute a registry pack for local rules.
+Treat findings as candidates for validation. A failed scan leaves a coverage gap.
 
 ## SCA / dependency lane
 
@@ -40,10 +35,9 @@ reachable-in-deploy judgment → `dependency-security.md`.
 
 ## Secret lane
 
-`gitleaks detect --source <dir> --report-format json --report-path out.json`
-(work tree; `--no-git` for flat); betterleaks equivalent where preferred.
-Fallback: `run-security-audit.sh secrets` (heuristic + entropy). Masked
-output always; history scan: `git log -p` piped through same matcher.
+`gitleaks dir --redact .` checks current files. For Git history use
+`gitleaks git --redact .`. Keep reports private and never paste secret values.
+The fallback scanner checks patterns in current files only.
 
 ## DAST lane (only authorized, ideally isolated targets)
 
@@ -66,7 +60,7 @@ existing suite, never a parallel private framework.
 ## Install appendix (only with apt/pipx; never silent)
 
 gitleaks: GitHub releases binary → `~/.local/bin`; osv-scanner: GitHub
-release binary or `go install github.com/google/osv-scanner/cmd/osv-scanner@latest`;
+release binary or `go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest`;
 trivy: release binary; zap-baseline: `pipx install zaproxy` or OWASP docker
 image; pip-audit `pipx install pip-audit`; govulncheck `go install
 golang.org/x/vuln/cmd/govulncheck@latest`; checkov `pipx install checkov`.

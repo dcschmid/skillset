@@ -7,8 +7,8 @@ shape, not law. Measure on the platform, not on the dev box.
 
 | Engine | voice cap | streaming | preload | priority |
 |---|---|---|---|---|
-| Defold 1.14.1 | `game.project [audio] max_sound_instances` (audit reads it) | `.sound stream: true` (ogg/wav long) | small wav components | none native — limit SFX count + cull distant |
-| Godot 4.7.2 | per-player pool; bus count | OggVorbis `stream: true` on import | `ResourceLoader` preload short wav | playback priority via pooling + `max_polyphony` |
+| Defold 1.14.2 | `game.project [sound] max_sound_instances` (audit reads it) | configure resource streaming in game.project | small wav components | none native — limit SFX count + cull distant |
+| Godot 4.8 | per-player pool; bus count | profile Ogg Vorbis decoding and memory | `ResourceLoader` preload short wav | playback priority via pooling + `max_polyphony` |
 
 ## Budget model (defaults illustrative)
 

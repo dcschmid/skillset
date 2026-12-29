@@ -172,8 +172,8 @@ check("process.bad_op_exit2", bad.returncode == 2)
 # 5. audit: engine detection + refs + fixes never touch originals
 dproj = tmp / "defold-proj"
 (dproj / "sounds").mkdir(parents=True)
-(dproj / "game.project").write_text("[audio]\nmax_sound_instances=32\n")
-(dproj / "sounds/x.sound").write_text('sound = "tone.wav"\n')
+(dproj / "game.project").write_text("[sound]\nmax_sound_instances=32\n")
+(dproj / "sounds/x.sound").write_text('sound: "/sounds/tone.wav"\n')
 shutil.copy(tone, dproj / "sounds/tone.wav")
 a = json.loads(run("audio_audit.py", dproj, "--json", "--profile",
                    "ui-sfx").stdout)
@@ -181,7 +181,7 @@ check("audit.engine_defold", a["engine"]["engine"] == "defold" and
       a["engine"]["max_sound_instances"] == 32 and
       a["engine"]["referenced"] >= 1 and not a["engine"]["missing"],
       str(a["engine"]))
-(dproj / "sounds/ghost.sound").write_text('sound = "gone.wav"\n')
+(dproj / "sounds/ghost.sound").write_text('sound: "/sounds/gone.wav"\n')
 a2 = json.loads(run("audio_audit.py", dproj, "--json").stdout)
 check("audit.missing_ref_flagged", any("gone.wav" in m
       for m in a2["engine"]["missing"]) and
@@ -224,12 +224,22 @@ lua_txt = (tmp / "m.lua").read_text() if lua.returncode == 0 else ""
 check("engine.defold_lua_verified_apis",
       "sound.set_group_gain" in lua_txt and "set_listener" not in lua_txt
       and "sound.set_pan" in lua_txt)
+check("engine.linear_gain", "gain = opts.gain or 1.0" in lua_txt and
+      "sound.play(music_url" in lua_txt and "looping =" not in lua_txt)
+for mode, looping in [("--sound", 0), ("--music", 1)]:
+    entry = json.dumps({"file": "sounds/tone.wav", "duration_seconds": 10})
+    emitted = run("engine_defold.py", dproj, mode, entry, "--json")
+    component = Path(json.loads(emitted.stdout)["sound"]).read_text()
+    check("engine.component." + mode, component.splitlines() == [
+        'sound: "/sounds/tone.wav"', f"looping: {looping}", "gain: 1.0"])
+bad_id = json.dumps({"file": "sounds/tone.wav", "asset_id": "../outside"})
+check("engine.reject_path", run("engine_defold.py", dproj, "--sound", bad_id).returncode == 2)
 gproj = tmp / "godot-proj"
 gproj.mkdir()
-(gproj / "project.godot").write_text('config_version=5\n[application]\n')
+(gproj / "project.godot").write_text('config_version=5\n[application]\nconfig/features=PackedStringArray("4.8", "GL Compatibility")\n')
 check("engine.godot_facts", json.loads(
-    run("engine_godot.py", gproj, "--facts", "--json").stdout)["engine"] ==
-    "godot")
+    run("engine_godot.py", gproj, "--facts", "--json").stdout)["version"] ==
+    "4.8")
 
 # 8. doctor honest reporting (with and without backend)
 doc_j = run("audio_doctor.py", "--project", tmp, "--json")

@@ -66,6 +66,17 @@ class FixtureCases(unittest.TestCase):
         rep = validate_skill(Discovery(repo).skills()["alpha"])
         self.assertTrue(rep.ok, [f.message for f in rep.errors])
 
+    def test_static_rejects_malformed_cases(self):
+        from skill_orchestrator.evaluator import run_static
+        repo = make_repo(self.tmp, {"alpha": VALID.format(name="alpha")})
+        tests = repo / "skills/alpha/tests"
+        tests.mkdir(exist_ok=True)
+        (tests / "triggers.json").write_text('[{"query":"only positive","should_trigger":true}]')
+        (tests / "evals.json").write_text('[{"name":"missing assertions","prompt":"test"}]')
+        statuses = {r.name: r.status for r in run_static(repo)}
+        self.assertEqual(statuses["triggers.json:alpha"], "FAIL")
+        self.assertEqual(statuses["evals.json:alpha"], "FAIL")
+
     # 2 missing SKILL.md → not discovered as skill
     def test_missing_skill_md(self):
         repo = make_repo(self.tmp, {"alpha": VALID.format(name="alpha"),
@@ -641,6 +652,26 @@ description: Use when alpha tasks.
                          "engine skills exclusive")
         self.assertNotIn("astro", [c.skill for c in plan.selected],
                          "no web skill hijack on game task")
+
+    def test_asset_and_stack_routing(self):
+        pixel = "brimframe-pixel-art-animation-factory"
+        ids = [pixel, "design-authenticity", "defold-development", "godot",
+               "react-nextjs", "astro"]
+        repo = make_repo(self.tmp, {n: VALID.format(name=n) for n in ids})
+        cat = build_catalog(Discovery(repo))
+        graph = build_graph(cat)
+
+        def selected(task):
+            plan = route(task, cat, graph)
+            return [choice.skill for choice in plan.selected]
+
+        self.assertEqual(selected("Build a Defold pixel art walk cycle")[0], pixel)
+        self.assertNotIn(pixel, selected("Build a Godot pixel art walk cycle"))
+        self.assertNotIn("design-authenticity", selected("Build a service"))
+        self.assertIn("design-authenticity", selected("Improve the UI"))
+        self.assertEqual(set(selected("Compare Defold and Godot")), {"defold-development", "godot"})
+        self.assertEqual(set(selected("Compare Astro and Next.js")), {"astro", "react-nextjs"})
+        self.assertNotIn("astro", selected("NextJS website"))
 
     # driver production goes to its own skill; generic 3D assets do not
     def test_routing_character_production(self):

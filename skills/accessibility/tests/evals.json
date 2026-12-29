@@ -1,0 +1,10 @@
+[
+  {
+    "name": "automated-pass",
+    "prompt": "Use the accessibility skill. Which bundled test file checks real screen reader speech with Orca, and which marker is required for missing tests?",
+    "expect": [
+      "screenreader-orca.ts",
+      "NOT TESTED"
+    ]
+  }
+]

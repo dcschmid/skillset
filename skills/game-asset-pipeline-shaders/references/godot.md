@@ -1,7 +1,7 @@
-# Godot adapter — baseline 4.7.2 stable (ed1daf0b)
+# Godot adapter — baseline 4.8 stable (6b1d9928)
 
-Version-gated; official docs (https://docs.godotengine.org/en/4.7/) beat this
-file. 4.8 is beta — never default. Engine gameplay/API depth → `godot` skill;
+Version-gated; official docs (https://docs.godotengine.org/en/4.8/) beat this
+file. Keep the engine pinned by the project. Engine gameplay/API depth → `godot` skill;
 this adapter maps asset-pipeline facts; probes below verify per project.
 
 - **glTF/GLB**: `.import` presets control compression/LOD; import scripts for

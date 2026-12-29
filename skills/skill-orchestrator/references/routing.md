@@ -13,13 +13,15 @@ they answer "which skills, why, in what order" and stop.
 4. **Skill id literally in task** — +25.
 5. **Graph dependencies** of selected skills — pulled in as `dependency`.
 
-Threshold: ≥10 to be considered; primary ≥25; support ≥15; cap 8
+Threshold: ≥10 to be considered; primary ≥25; support ≥10; cap 8
 (precision over coverage — selection is never "everything enabled").
 
 ## Exclusion rules (verified against repo conventions)
 
 - Engine exclusivity: godot ↔ defold-development — naming one suppresses
-  the other (AGENTS.md: skills stay independent; one engine per project).
+  the other. Explicit comparisons keep both engines.
+- Defold pixel art and walk cycles rank BrimFrame as a primary skill.
+  Godot pixel art stays with Godot unless BrimFrame is explicitly requested.
 - Framework respect: react/next project never triggers astro migration;
   naming one web framework suppresses the rival unless both are named.
 - Web-domain skills (seo-performance) do not hijack game tasks:
@@ -40,7 +42,7 @@ Threshold: ≥10 to be considered; primary ≥25; support ≥15; cap 8
 
 `selected` (skill, score, role, reason), `considered_rejected`
 (skill + why — near misses are part of the audit trail),
-`execution_order` (primary first, then layer order
+`execution_order` (layer order
 coordinate → implementation → asset → audit → verification → content),
 `quality_gates` (only gates relevant to the selection),
 `expected_results`.

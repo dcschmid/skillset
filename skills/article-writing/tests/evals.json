@@ -1,0 +1,9 @@
+[
+  {
+    "name": "evidence",
+    "prompt": "Use the article-writing skill. Which reference file should guide verification of disputed factual claims in an article?",
+    "expect": [
+      "fact-checking.md"
+    ]
+  }
+]

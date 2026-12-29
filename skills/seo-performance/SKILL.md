@@ -1,17 +1,9 @@
 ---
 name: seo-performance
 description: >
-  Universal SEO and web-performance expert for new and existing websites, any framework
-  (Astro, Next.js app/pages, React/Vite/CSR, static, CMS via URL). Use for auditing
-  technical SEO (crawling, indexability, canonicals, sitemaps, robots, hreflang), Core Web
-  Vitals (LCP/INP/CLS/TTFB/TBT, lab-vs-field discipline), delivered-HTML vs JS-rendered DOM
-  checks, schema.org/JSON-LD validation, content/metadata quality, AI-search readiness,
-  remediation with approval-gated safe auto-fixes, before/after verification, CI quality
-  gates, regression monitoring. Use when asked to audit/fix/optimize a site's SEO or speed,
-  'why is LCP bad', check indexation/schema/hreflang, prepare a release, or wire SEO into CI
-  - not for pure feature work. Ships a zero-dependency Node auditor (scripts/seo.mjs:
-  audit|fix|performance|technical|content|schema|monitor|ci|compare|serve) plus optional
-  Lighthouse/Unlighthouse/LHCI/Playwright; works offline, no API keys; never invents scores.
+  Audits website search visibility and performance. Use for improving SEO and website performance across frameworks. Covers
+  crawling, indexing, metadata, structured data, robots, hreflang, sitemaps, Core
+  Web Vitals and CI regression budgets. Includes a standalone Node auditor.
 ---
 
 # SEO & Web Performance (universal)
@@ -80,8 +72,8 @@ opt-in.
 
 ## Tool policy
 Stdlib auditor first (works offline, no keys). Optional local tools probed
-via `scripts/seo.mjs tools` / project deps: lighthouse 13.x, @lhci/cli 0.16.x,
-unlighthouse 0.19.x, playwright 1.6x. Prefer project deps → `npx --no-install`.
+via `scripts/seo.mjs tools` / project deps: Lighthouse, LHCI, Unlighthouse and
+Playwright. Check versions in `references/audit-methodology.md`. Prefer project deps → `npx --no-install`.
 No system installs, no paid APIs required, ever; PSI/CrUX/GSC enhance only
 when the user provides access. External URLs: read-only, robots-respecting,
 rate-limited, same-host, no forms/logins/writes.

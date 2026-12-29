@@ -14,8 +14,8 @@ description: >
 
 # Game Asset Pipeline & Shaders (universal)
 
-Engine baselines verified on this machine: **Defold 1.14.1 Stable**,
-**Godot 4.7.2 stable (`ed1daf0b`)**, **Blender 5.3.0 (`02f0899d`, bundled
+Adapter targets: **Defold 1.14.2 Stable**,
+**Godot 4.8 stable (`6b1d9928`)**, **Blender 5.3.0 (`02f0899d`, bundled
 Python 3.13)**. Adapter concept extends to Unity/Unreal/Bevy/custom renderers;
 claims about any engine are version-gated — read the docs or run the engine,
 never assume. This skill owns the *technical pipeline* between asset creation

@@ -13,7 +13,7 @@ row() { # lane tool
     ver="$("$tool" --version 2>/dev/null | head -1 | tr -d '\r' | cut -c1-40)"
     printf '%-6s %-14s found    %-40s\n' "$lane" "$tool" "${ver:-?}"
   else
-    printf '%-6s %-14s missing  (fallback scanner covers; install per references/security-tooling.md)\n' "$lane" "$tool"
+    printf '%-6s %-14s missing  (see references/security-tooling.md)\n' "$lane" "$tool"
   fi
 }
 
@@ -36,6 +36,5 @@ echo "runtime python3         $(command -v python3 >/dev/null 2>&1 && python3 --
 echo "glue    jq              $(command -v jq >/dev/null 2>&1 && jq --version || echo missing)"
 echo "glue    git             $(command -v git >/dev/null 2>&1 && git --version | head -1 || echo missing)"
 echo "---"
-echo "lanes covered natively here: sast(semgrep) fallback(secrets/deps/config heuristic)."
-echo "lanes needing install for depth: sca(osv/trivy), dast(zap), iac(checkov), gitleaks."
+echo "Availability only. Record missing or failed scans as coverage gaps."
 exit 0

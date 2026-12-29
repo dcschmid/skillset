@@ -73,7 +73,7 @@ standalone CLI entry points.
 - [audio_manifest.py](scripts/audio_manifest.py)
 - [audio_process.py](scripts/audio_process.py)
 - [audio_validate.py](scripts/audio_validate.py)
-- [engine_defold.py](scripts/engine_defold.py)
+- [engine_defold.py](scripts/engine_defold.py) accepts an existing project-relative WAV or OGG file in the JSON entry. `--sound` emits a one-shot and `--music` a looping component. Streaming is a separate project setting.
 - [engine_godot.py](scripts/engine_godot.py)
 - [gaf_adapter.py](scripts/gaf_adapter.py)
 

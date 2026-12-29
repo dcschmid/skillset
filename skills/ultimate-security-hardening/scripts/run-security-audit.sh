@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # run-security-audit.sh — zero-dependency fallback security scanner +
 # tool dispatcher. Lanes: secrets | deps | config | headers | all.
-# Works WITHOUT external scanners (regex/heuristic); where semgrep/gitleaks/
+# Works WITHOUT external scanners (regex/heuristic); where Gitleaks or dependency
 # auditors exist, delegates and merges. Findings = candidates: every hit
 # needs VALIDATE before "confirmed". Secret VALUES are masked in output.
-# Exit: 0 clean|hits, 1 lane/tool error (gap), 2 bad usage.
+# Exit: 0 completed (inspect findings and gaps), 1 forced failure, 2 bad usage.
 set -uo pipefail
 LANE="${1:-all}"; PROJ="${2:-.}"
 case "$LANE" in -h|--help) sed -n '2,9p' "$0"; exit 0;; esac
@@ -60,9 +60,14 @@ secrets_lane() {
   report_scan_masked secrets '(password|passwd|secret|api_?key|token)[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"']{8,}["'"'"']' "hardcoded credential-shaped assignment" '*.py' '*.js' '*.ts' '*.yml' '*.yaml'
   report_scan secrets '-----BEGIN (RSA |EC |OPENSSH |)PRIVATE KEY-----' "private key block" '*'
   if command -v gitleaks >/dev/null 2>&1; then
-    gitleaks detect --source "$PROJ" --no-banner --report-format json --report-path /tmp/.ush-gitleaks.json >/dev/null 2>&1 \
-      && echo "(gitleaks ran: $(jq -r 'length' /tmp/.ush-gitleaks.json 2>/dev/null || echo '?') findings — merge into secrets lane)" \
-      || gaps="$gaps gitleaks-error"
+    local rc=0
+    gitleaks dir --redact --no-banner --exit-code 42 "$PROJ" >/dev/null 2>&1 || rc=$?
+    case "$rc" in
+      0) echo "(gitleaks: no matches in working tree)" ;;
+      42) emit secrets "$PROJ" 0 "Gitleaks found candidates. Review locally with gitleaks dir --redact."
+          hits=$((hits+1)) ;;
+      *) gaps="$gaps gitleaks-error" ;;
+    esac
   else gaps="$gaps gitleaks-missing"; fi
   # shipped env files
   find "$PROJ" -maxdepth 3 -name '.env*' ! -name '*.example*' ! -name '*.sample*' \

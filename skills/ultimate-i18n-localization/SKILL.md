@@ -1,18 +1,9 @@
 ---
 name: ultimate-i18n-localization
 description: >
-  Universal i18n & localization engineering for web (Astro, Next.js/next-intl,
-  React/i18next, Vue/Nuxt, Svelte, vanilla) and games (Godot, Defold) plus
-  JSON/YAML/CSV/PO/FTL/XLIFF catalogs. Modes: CREATE, AUDIT, FIX (additive-only, re-audited
-  before reporting), TRANSLATE (plan + draft, human approves), VALIDATE, PSEUDO
-  (grapheme-based expansion stress), REPORT (md/json/html). Ships a zero-dep Node CLI
-  (scripts/i18n: audit|check|fix|validate|pseudo|extract|report|plan) that detects stack,
-  locales dir, and reference locale, diffs key/placeholder/plural parity across locales,
-  gates CI on confirmed BLOCKER/HIGH only, validates hreflang/canonical per Google rules,
-  and runs Godot/Lua engine probes where the runtime exists. Languages: de/en core, any CLDR
-  language addable (ar/he RTL incl.). Never overwrites existing translations, never ships
-  machine text as approved, never claims an untested path - absent engines report NOT
-  TESTED.
+  Localizes software. Use for internationalization and localization of websites, apps and games. Covers
+  locale routing, message extraction, plurals, formatting, RTL, translation
+  workflows, pseudolocalization and i18n testing.
 ---
 
 # Ultimate i18n & Localization

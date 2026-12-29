@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Diagnose a hydration error in my Next.js App Router project.",
+    "should_trigger": true
+  },
+  {
+    "query": "Refactor the React hooks in this Vite application.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add an RSS feed to my Astro blog with no UI framework.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain HTTP caching in a Python service.",
+    "should_trigger": false
+  }
+]

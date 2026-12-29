@@ -53,10 +53,12 @@ DOMAIN_TOKENS = {
              "mehrsprach"),
     "code-quality": ("refactor", "code smell", "tech debt", "technical debt",
                      "code qualität", "code-quality", "cleanup"),
-    "design": ("design", "ui", "brand", "identity", "look", "optik",
+    "design": ("design", "brand", "identity", "look", "optik",
                "landing page", "dashboard"),
     "writing": ("text", "prose", "blog", "copy", "documentation", "readme",
                 "schreib", "writing"),
+    "pixel-art": ("pixel art", "pixel-art", "pixelart", "brimframe", "sprite animation",
+                  "sprite sheet", "spritesheet", "walk cycle", "laufanimation"),
     "asset3d": ("3d asset", "modell", "model ", "character", "mesh",
                 "concept art", "reference image", "low-poly"),
     # runtime cost and import truth of exported assets (counts, draw calls, glTF)
@@ -138,6 +140,8 @@ def detect(task: str) -> tuple[list[str], list[str]]:
     if "design" in domains and not any(
             t in low.replace("design lock", "") for t in DOMAIN_TOKENS["design"]):
         domains.remove("design")
+    if re.search(r"\bui\b", low):
+        domains.append("design")
     if ARTICLE_TASK.search(task):
         domains.extend(("article", "writing"))
     elif FICTION_TASK.search(task):
@@ -191,6 +195,9 @@ def route(task: str, catalog: dict, graph: Graph,
         if d == "web":
             for sid in ("astro", "react-nextjs"):
                 add(sid, BASE_SCORE, "web domain (framework undecided)")
+        if d == "pixel-art" and ("defold" in tech or "brimframe" in low):
+            add("brimframe-pixel-art-animation-factory", BASE_SCORE + 40,
+                "Defold pixel art and animation production")
         if d == "asset3d":
             add("lowpoly-reference-to-blender", BASE_SCORE + 5,
                 "3D asset task")
@@ -210,32 +217,15 @@ def route(task: str, catalog: dict, graph: Graph,
     for x in explicit or []:
         add(x, 100, "explicitly selected")
 
-    # engine exclusion: named tech suppresses rival stack skills
-    named = {TECH_SKILL_MAP.get(t) for t in tech if TECH_SKILL_MAP.get(t)}
-    named_techs = {t for t in tech}
-    if "godot" in named_techs and "defold-development" in scores:
-        rejected.append(("defold-development",
-                         "godot named; engine skills are exclusive"))
-        scores.pop("defold-development", None)
-    if "defold" in named_techs and "godot" in scores:
-        rejected.append(("godot", "defold named; engine skills are exclusive"))
-        scores.pop("godot", None)
-    if ("react" in named_techs or "next.js" in named_techs) \
-            and "astro" in scores and "astro" not in named_techs:
-        rejected.append(("astro",
-                         "react/next project; no migration without request"))
-        scores.pop("astro", None)
-    if "astro" in named_techs and "react-nextjs" in scores \
-            and "react" not in named_techs:
-        rejected.append(("react-nextjs",
-                         "astro project; react only as island lib if needed"))
+    # Keep both stacks for explicit comparisons. An unrelated technology
+    # (e.g. Blender) must never break a tie between unnamed engines.
+    named = {TECH_SKILL_MAP[t] for t in tech} | set(explicit or [])
     for group in EXCLUSIVE_GROUPS:
-        present = [s for s in group if s in scores]
-        if len(present) > 1 and len(named) >= 1:
-            loser = min(present, key=lambda s: scores.get(s, 0))
-            rejected.append((loser,
-                             f"exclusivity with {named & set(group)}"))
-            scores.pop(loser, None)
+        chosen = named & group
+        if len(chosen) == 1:
+            for other in sorted((group - chosen) & scores.keys()):
+                rejected.append((other, f"project names {next(iter(chosen))}"))
+                scores.pop(other)
 
     # caps: never select more than needed; support skills only alongside core
     ordered = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))

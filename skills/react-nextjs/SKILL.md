@@ -1,16 +1,10 @@
 ---
 name: react-nextjs
 description: >
-  Universal, project-type-agnostic React and Next.js development (TypeScript, React Compiler; version-gated against the project lockfile at task time). Use for ANY task inside a React or Next.js project or any React/Next.js
-  question: SPA/Vite apps, App or Pages Router, landing pages, blogs, dashboards, SaaS,
-  e-commerce, docs portals, real-time apps, PWAs, component libraries, data-intensive and
-  i18n apps; Server vs Client Components, Suspense/streaming, Cache Components and `use
-  cache`, proxy.ts vs middleware, Server Functions/Actions, Compiler memoization, hooks
-  selection, TypeScript typing, state tooling, design systems, WCAG 2.2 AA, Core Web Vitals,
-  SEO/Metadata, testing (Vitest/RTL/Playwright/axe), route/action/cache security, deployment
-  adapters, upgrades and migrations. Detects project type, loads only matching references.
-  Claims are version-gated; unverified items marked, never invented. Next.js is never forced
-  onto projects that fit another stack better.
+  Develops React applications. Use for React and Next.js projects, TypeScript, hooks, React Compiler, Server
+  Components, Suspense, App or Pages Router, caching, Server Actions, upgrades and
+  deployment. Verify APIs against the installed version. Keep React-only projects
+  independent of Next.js.
 ---
 
 # React & Next.js Development (universal)

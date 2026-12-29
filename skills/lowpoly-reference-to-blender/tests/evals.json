@@ -1,0 +1,9 @@
+[
+  {
+    "name": "no-reference-comparison",
+    "prompt": "Use the lowpoly-reference-to-blender skill. Topology checks passed but visual comparison was impossible. Give the marker required instead of a score.",
+    "expect": [
+      "VISUAL_REVIEW_REQUIRED"
+    ]
+  }
+]

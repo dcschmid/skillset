@@ -1,0 +1,10 @@
+[
+  {
+    "name": "field-data",
+    "prompt": "Use the seo-performance skill. Which bundled CLI subcommand measures performance, and which public field dataset can substantiate INP?",
+    "expect": [
+      "seo.mjs performance",
+      "CrUX"
+    ]
+  }
+]
