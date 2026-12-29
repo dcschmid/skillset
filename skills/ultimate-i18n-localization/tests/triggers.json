@@ -9,13 +9,11 @@
   },
   {
     "query": "our Arabic layout is broken: icons and padding don't mirror. fix the RTL support",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "validate hreflang and canonical tags for our en, de and fr site",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "translate this one paragraph from German to English",
@@ -31,6 +29,14 @@
   },
   {
     "query": "write unit tests for a date helper",
+    "should_trigger": false
+  },
+  {
+    "query": "Kontrolliere bei der deutschen und französischen Sprachversion die gegenseitigen hreflang-Verweise und die kanonischen URLs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Prüfe die Ladezeit der Startseite und die Größe der Bilder.",
     "should_trigger": false
   }
 ]

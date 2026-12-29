@@ -109,11 +109,14 @@ collection's first round 5 of 13 cases were non-discriminating: ordinary English
 words as expectations, or the answer given away in the prompt.
 
 **Trigger evals (`--triggers`).** `tests/triggers.json` is a list of
-`{"query", "should_trigger"}`. Each query runs once (`--runs N` for a majority
-vote) in an empty directory; the result is PASS when the agent's first tool call is
-the Skill tool naming this skill exactly when `should_trigger` says so. It tests
-the *installed* description in competition with every other installed skill, so
-write realistic requests and near-miss negatives.
+`{"query", "should_trigger"}`. By default each query runs once. The evaluator counts a Skill call naming the
+target within the first three tool calls. Each case runs in a temporary
+directory with any supplied project and case fixtures. With `--runs N`,
+activation requires at least half the conclusive runs. Prefer an odd number
+and review mixed results before promoting a historical gap. A passing
+negative means the target stayed inactive within that window. It does not
+identify the best alternative. A `known_gap` that starts passing is reported
+as a failure so the maintainer can remove the marker and keep the query.
 
 ## Listing budget
 

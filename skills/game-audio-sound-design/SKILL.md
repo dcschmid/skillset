@@ -1,18 +1,12 @@
 ---
 name: game-audio-sound-design
 description: >
-  Universal, genre-, art-style- and engine-agnostic game audio production:
-  sound effects, music, adaptive/interactive music, spatial audio, mixing,
-  audio audits, safe repairs, performance budgets, and release validation
-  for any game project (Defold and Godot adapters shipped; Unity/Unreal
-  adapter-ready). REQUIRES the game-audio-forge backend (gaf CLI,
-  ~/dev/github/game-audio-forge) for generation — analysis, audit, and
-  repair run on ffmpeg alone. Use for: game audio/music/sound requests in any
-  project, audio asset audits ("find broken sounds", "audio QA"), SFX/music
-  generation via gaf, mixing/mastering checks, audio performance budgets,
-  engine audio integration, audio accessibility (separate volume sliders,
-  mono, captions), audio licensing review (ACE-Step MIT, Stable Audio
-  Community under $1M). Doctor: audio_doctor.py → READY/PARTIALLY_READY/NOT_READY.
+  Designs game audio and player audio settings. Use for mixer controls,
+  independent music, effects and dialogue levels, mute, mono, captions and sound
+  accessibility, including UI work in Godot or Defold. Also covers SFX, music
+  generation via game-audio-forge, spatial audio, adaptive mixing, FFmpeg audits,
+  repairs, licensing and release budgets. Use alongside the engine skill for
+  integration.
 ---
 
 # Game Audio & Sound Design (universal)

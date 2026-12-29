@@ -1,13 +1,11 @@
 [
   {
     "query": "our README is outdated since we moved from npm to pnpm. check that every command in it actually works and fix it",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+    "should_trigger": true
   },
   {
     "query": "write an ADR for choosing PostgreSQL over MongoDB for the billing service",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+    "should_trigger": true
   },
   {
     "query": "audit our docs folder for broken links, missing install steps and drift from the code after the last release",
@@ -15,8 +13,7 @@
   },
   {
     "query": "write developer docs for our REST API: getting started, authentication and error handling",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 with a project present (tests/trigger-project), 2 runs: the agent works the task directly and never loads the skill"
+    "should_trigger": true
   },
   {
     "query": "write a 900-word article about how housing cooperatives work, with sources",

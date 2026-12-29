@@ -13,8 +13,7 @@
   },
   {
     "query": "prepare this Blender asset for Godot: apply scale, check normals and export glTF with +Y up",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "validate this GLB's materials and texture compression for mobile",
@@ -30,6 +29,14 @@
   },
   {
     "query": "render a product photo of a mug using AI",
+    "should_trigger": false
+  },
+  {
+    "query": "Mach die vorhandene Blender-Szene für den Import in Defold fertig. Die Flächen sind teils nach innen gerichtet.",
+    "should_trigger": true
+  },
+  {
+    "query": "Miss den Speicherbedarf der Texturen einer fertigen GLB, ohne die Quelldatei zu ändern.",
     "should_trigger": false
   }
 ]

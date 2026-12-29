@@ -94,9 +94,11 @@ One line per clip: what this driver does differently. Clip names, playback and p
 |---|---|
 {{CLIP_ROWS}}
 
-## 7. Budgets
+## 7. Geometry and performance numbers
 
-| Asset | Budget | Measured |
+No hard limits (adaptive geometry budget); expected values are a plan, measured values are reported.
+
+| Asset | Expected | Measured |
 |---|---|---|
 | Driver triangles | | |
 | Driver materials | | |

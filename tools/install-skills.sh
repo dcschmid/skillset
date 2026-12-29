@@ -56,11 +56,18 @@ if [[ -f "$PROFILE_MAP" ]]; then
     [[ -n "${s-}" ]] && SCOPE["$n"]="$s"
   done < "$PROFILE_MAP"
 fi
+# Local opt-outs survive both durable installation and Claude launch sync.
+if [[ -f "$REPO/.disabled-skills" ]]; then
+  while IFS= read -r name; do
+    [[ -z "$name" ]] || SCOPE["$name"]=disabled
+  done < "$REPO/.disabled-skills"
+fi
 scope_of() { printf '%s' "${SCOPE[$1]:-both}"; }
 
 # Durable roots for a scope (excludes Claude's launch root for scoped skills).
 targets_for() {
   case "$(scope_of "$1")" in
+    disabled) return 0 ;;
     private) printf '%s\n' "${PRIVATE[@]}" ;;
     working) printf '%s\n' "${WORKING[@]}" ;;
     *)       printf '%s\n' "${SHARED[@]}" "${PRIVATE[0]}" "${WORKING[0]}" ;;
@@ -70,6 +77,7 @@ targets_for() {
 # skill — Claude's launch root (managed only by --claude, left alone here).
 in_targets() {
   local r
+  [[ "$(scope_of "$1")" != disabled ]] || return 1
   [[ "$2" == "$LAUNCH" && "$(scope_of "$1")" != both ]] && return 0
   for r in $(targets_for "$1"); do [[ "$r" == "$2" ]] && return 0; done
   return 1

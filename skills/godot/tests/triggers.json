@@ -1,8 +1,7 @@
 [
   {
     "query": "my CharacterBody2D slides on slopes and jitters when standing on moving platforms. fix the movement code in GDScript",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "set up headless GUT tests and a CI export for our Godot 4 project",

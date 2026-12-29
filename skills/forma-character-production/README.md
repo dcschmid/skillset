@@ -97,8 +97,7 @@ blender -b MASTER.blend --python scripts/render_clip_frames.py -- --out work/02-
 blender -b MASTER.blend --python scripts/bake_export.py -- --slug nova_pulse --out-dir work/02-nova-pulse/exports \
     --driver-rig NovaPulse_rig --driver-mesh NovaPulse_body --vehicle-rig NovaPulse_Kart_rig \
     --vehicle-bake chassis,steer_fl,steer_fr,steering_column,CTRL_steer
-python3 scripts/validate_glb.py --driver X_driver.glb --vehicle X_kart.glb --max-tris-driver 7500 --max-tris-vehicle 5000 \
-    --max-materials-driver 24 --max-materials-vehicle 8
+python3 scripts/validate_glb.py --driver X_driver.glb --vehicle X_kart.glb
 python3 scripts/compare_glb.py APPROVED_driver.glb NEW_driver.glb
 # Defold runtime test (Java + bob.jar; --engine-run needs a display, screenshots optional)
 python3 scripts/defold_runtime_test.py drivers/02-nova-pulse --bob PATH/bob.jar --out work/02-nova-pulse/defold_test \

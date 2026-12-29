@@ -13,8 +13,7 @@
   },
   {
     "query": "document our Button component for the component library: variants, states and usage rules",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "make the hero section of our landing page more distinctive, it looks like every other SaaS site",

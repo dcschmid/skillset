@@ -112,7 +112,11 @@
 
 A description routes broad requests, but for a concrete single-turn task ("fix the N+1 in /orders",
 "is this file over-engineered?") the agent often just does the work and never loads a skill. This is
-measured, and listed as `known_gap` in the affected `tests/triggers.json`. Wording does not fix it.
+worth measuring with realistic positive and negative queries. Put the task and its
+scope first in the description. Repeat missed queries and retest related skills.
+The [December retest](skill-live-2026-12-29.md) promoted 35 historical gaps to
+ordinary regression tests after three matches each. Use `known_gap` for measured
+limitations that persist and keep the original prompt when removing that marker.
 
 `tools/claude-skill-check-hook.json` is an opt-in `UserPromptSubmit` hook that adds one sentence to
 every prompt: decide whether an installed skill fits, load it first if so, load none if not. It is

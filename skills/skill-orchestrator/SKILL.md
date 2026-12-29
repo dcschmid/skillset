@@ -1,16 +1,12 @@
 ---
 name: skill-orchestrator
 description: >
-    Central quality and orchestration manager for this skillset repository.
-    Use when asked to discover, inventory, validate, audit, score, route,
-    overlap-check, test, repair, or report on the skills themselves, or to
-    plan which skills serve a task ("which skills for an accessible Astro
-    site?", "audit my skill collection", "is skill X valid?"). Runs a
-    deterministic Python 3 CLI over real files — discovery never invents,
-    scoring never credits unchecked areas, agent-evals report UNAVAILABLE
-    instead of fake passes. Read-only by default; repairs are proposals
-    until you approve. Coordinates other skills; it does not duplicate
-    their domain expertise.
+  Selects and sequences installed skills for a task. Use when asked which skills to
+  use or combine, including planning questions such as "Welche Skills brauche ich
+  für die Veröffentlichung eines Spiels?" Load before recommending a skill set.
+  Also audits skill collections, measures description length and per-session
+  context costs, checks listing budgets, routing and overlaps, and runs activation
+  and behavior tests. Read-only by default. Repairs require approval.
 ---
 
 # Skill Orchestrator & Validator

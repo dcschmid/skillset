@@ -23,19 +23,19 @@ Optional overlay for the Riff Racers project (loaded only when
 
 | Asset | Polygon budget (tris) | Draw materials |
 |---|---:|---|
-| Driver character | ≤ 7,500 | ≤ 24 |
-| Face region | — (inside character budget) | — |
-| Kart | ≤ 5,000 | ≤ 8 |
+| Driver character | adaptive, no cap (measure and report) | adaptive |
+| Face region | part of the character | — |
+| Kart | adaptive, no cap (measure and report) | adaptive |
 | Track module | ≤ 1500 | ≤ 4, shared atlas |
 | Small prop | ≤ 300 | shared |
 
-Driver and kart budgets were raised on 2026-12-04 to the approved Mika Blaze
-pilot (7,006 / 24 and 4,784 / 8). Drivers and karts are produced with the
-`forma-character-production` skill, which owns their budgets, facing (−Y in
-Blender) and folder layout; this profile keeps track modules and props.
-At the ceiling, 12 drivers + 12 karts alone reach 150k tris and 384 materials,
-so the old ~40 draw-call target on integrated graphics no longer holds;
-measure in Defold before promising performance.
+Since 2026-12-21 drivers and karts have an adaptive geometry budget without hard
+limits: reference accuracy and identity come first, geometry goes where the
+sheet shows form, blanket subdivision stays out. Drivers and karts are produced
+with the `forma-character-production` skill, which owns this rule, their facing
+(−Y in Blender) and folder layout; this profile keeps track modules and props.
+Report the measured counts and measure a full grid in Defold before promising
+performance.
 
 ## Quality gates (project override)
 

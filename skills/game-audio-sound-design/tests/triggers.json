@@ -13,8 +13,7 @@
   },
   {
     "query": "add separate music, SFX and voice volume sliders and captions for accessibility to our Godot game",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "convert our PNG sprites into a texture atlas",
@@ -30,6 +29,14 @@
   },
   {
     "query": "transcribe this meeting recording into notes",
+    "should_trigger": false
+  },
+  {
+    "query": "Im Optionsmenü meines Spiels sollen Dialoge, Geräusche und Musik getrennt regelbar sein. Wie verdrahte ich das in Godot?",
+    "should_trigger": true
+  },
+  {
+    "query": "Ergänze in Godot einen Regler für die Bildschirmhelligkeit.",
     "should_trigger": false
   }
 ]

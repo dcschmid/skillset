@@ -47,29 +47,28 @@ detail, rig and clip quality. Do not use its geometry, palette, silhouette or ke
 Tex's records use the V1 gate names (G2–G4 approved as "documented Forma limit", G4 open); at the next gate the
 mapping of `references/quality-gates.md` applies.
 
-## Budgets
+## Adaptive geometry budget
 
-Decided by the reviewer on 2026-12-04: the budget is raised to the level of the approved pilot. These ceilings
-replace the older 2,500–4,000 triangles / ≤ 4 materials of the `lowpoly-reference-to-blender` profile for drivers and
-karts. Copy them into section 7 of every brief and pass them to `validate_glb.py`.
+Decided by the reviewer on 2026-12-21: polygon and geometry budgets are **no hard limits** any more, for every driver
+and kart, existing or future. This replaces the ceilings of 2026-12-04 (7,500 / 5,000 triangles) and every raise per
+driver. No approval is needed only to raise a triangle count.
 
-| Asset | Ceiling | Mika Blaze |
-|---|---|---|
-| Driver triangles | 7,500 | 7,006 |
-| Driver materials | 24 | 24 |
-| Kart triangles | 5,000 | 4,784 |
-| Kart materials | 8 | 8 |
-| Driver + kart clips | 25 + 17 | 25 + 17 |
+- **Priority order:** individual identity, reference accuracy ≥ 90 / 100 (aim for 95), low-poly art direction,
+  animation and deformation quality, then efficiency.
+- **Spend geometry where the sheet shows form:** face, eyes, jaw, hair masses, joints, hands, folds, footwear,
+  accessories; on karts bodywork, tyre and rim roundness, cockpit, engine, exhaust, lights, emblems. Never drop a
+  recognisable design element to save triangles.
+- **Not a licence for inflation:** no blanket subdivision, no smoothing instead of a correct shape. Facets stay
+  intentional. A correct shape often needs fewer triangles than a wrong one (Sage Chen's hair: 7,144 → 6,692).
+- **Measure and report** the triangles, vertices, materials, primitives and file sizes before and after every change
+  (`validate_glb.py` without `--max-tris-*` reports the counts without a verdict on them). `--max-tris-*` remains
+  useful as a regression guard against accidental growth, set from the measured value.
+- **Whole grid:** 12 animated drivers and karts can be on screen at once. Give the sum for the roster. Recommend
+  optimisations only from evidence. Materials (draw calls) and per-frame clip data are the first levers, because they
+  change no geometry. Defold performance with a full grid is UNVERIFIED until it is measured.
 
-Exception (Tex Rivers, D14, 2026-12-05): the reviewer lifted the triangle and material limits for Tex ("keine limits
-mehr"). That decision applies to Tex only. Without limits the numbers are still measured and reported at every gate,
-because the full grid's cost adds up (Tex's bevel + subdivision round reached 72.7k driver triangles before it was
-abandoned).
-
-Consequence to measure, not assume: 12 drivers and 12 karts at the ceiling are up to 150,000 triangles and 384
-materials before the track, far above the old target of about 40 draw calls on integrated graphics. Defold
-performance with a full grid is UNVERIFIED; if it is too slow, merging materials into one palette texture per
-driver is the first lever (it changes no geometry), and that change needs its own review.
+Reference values: the pilot Mika Blaze was approved with 7,006 driver and 4,784 kart triangles, 24 and 8 materials,
+25 + 17 clips. Tex's bevel and subdivision round reached 72.7k driver triangles without looking closer to the sheet.
 
 ## Engine
 

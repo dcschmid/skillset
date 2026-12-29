@@ -1,9 +1,11 @@
 ---
 name: ultimate-i18n-localization
 description: >
-  Localizes software. Use for internationalization and localization of websites, apps and games. Covers
-  locale routing, message extraction, plurals, formatting, RTL, translation
-  workflows, pseudolocalization and i18n testing.
+  Localizes sites, applications and games. Use for multilingual URL checks,
+  hreflang, canonical URLs across languages, alternate links and locale routing,
+  even when the request is framed as SEO. Also covers internationalization,
+  translation catalogs, message extraction, plurals, formatting, RTL,
+  pseudolocalization and i18n testing.
 ---
 
 # Ultimate i18n & Localization
@@ -11,6 +13,13 @@ description: >
 Core loop: **discover → audit → fix(additive) → re-audit → report.**
 Evidence only: measured keys, versions, counts. Heuristics carry
 `confirmed:false` and never block CI.
+
+## Modes
+
+Use CREATE for initial setup, AUDIT for discovery and FIX for additive repairs.
+TRANSLATE produces drafts for human approval. VALIDATE checks catalog parity.
+PSEUDO stress-tests layouts with accented, expanded text while preserving
+placeholders. REPORT summarizes findings and verification status.
 
 ## Quick start
 ```bash

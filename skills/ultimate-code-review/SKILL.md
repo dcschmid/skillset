@@ -1,15 +1,12 @@
 ---
 name: ultimate-code-review
 description: >
-  Multi-axis code review and PR audit for any stack. Review branch, commit,
-  range, staged, uncommitted, untracked, file, full-repo, or PR scopes on six
-  separate axes: Standards, Spec, Bugs, Security, Testing, Performance.
-  Evidence-backed findings carry severity and confidence; deterministic scripts
-  validate schemas, deduplicate, render reports, and apply CI gates. Read-only
-  by default; fixes require explicit --fix. Missing specs and skipped checks
-  remain coverage gaps. Use for "review this PR", "review since main",
-  "code review", "/code-review", "audit this diff", or "gate this merge".
-  Supports isolated axis sub-agents or an honestly labeled sequential fallback.
+  Reviews code changes and checks implementation against tickets, acceptance
+  criteria or specs. Use for a read-only review of staged changes, a supplied
+  diff, a PR, a branch, a commit range, uncommitted files or a whole repository.
+  Reports evidence, severity and confidence across standards, spec compliance,
+  bugs, security, testing and performance. Supports /code-review and merge gates.
+  Fixes require an explicit request.
 ---
 
 # Ultimate Code Review & PR Audit

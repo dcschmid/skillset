@@ -44,6 +44,7 @@ listed direction, not just the hero angle.
 
 ## Budget guidance
 
-1200–4000 tris typical for a stylized kart (configurable). Wheels flat-shaded
+No fixed cap: 1200–4000 tris is typical for a simple stylized kart, detailed
+hero karts may need more (project profile decides). Wheels flat-shaded
 12–16 segments. When trimming, delete surface subdivision before silhouette
 edges.

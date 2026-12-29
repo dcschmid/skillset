@@ -43,7 +43,7 @@ gate continues at the matching V2 gate; write the mapping into its approval log 
 - [ ] Palette as hex per material role
 - [ ] Distinctness table against every existing driver; reviewer asked if anything reads as a recolour / re-hair
 - [ ] Component modelling plan (component → method → why → gate)
-- [ ] Budgets recorded (or the reviewer's decision to lift them; numbers are measured and reported anyway)
+- [ ] Adaptive geometry budget applied: expected and measured counts recorded, no form simplified to meet a number
 
 **D Vehicle**
 - [ ] Sources strict-clean where Forma is used (`forma eval --strict --scene`); direct-mesh parts inspected

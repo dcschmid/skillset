@@ -5,6 +5,9 @@ instructions, selected upstream claims, cross-skill boundaries, executable
 fixtures and client discovery. A passing fixture does not certify every
 example, project profile, platform or external service.
 
+The subsequent [Claude live evaluation](skill-live-2026-12-29.md) covers
+all activation queries, documented gaps and paired behavior controls.
+
 ## Evidence
 
 - `tools/verify.sh` passed 41 checks. Nested suites have separate coverage

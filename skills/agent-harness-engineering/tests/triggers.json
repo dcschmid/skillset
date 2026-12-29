@@ -1,8 +1,7 @@
 [
   {
     "query": "my agent keeps calling the same search tool five times in a row with identical arguments and never converges. how do I detect and stop that loop?",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "audit our MCP tool definitions: the descriptions are vague and the agent picks the wrong tool about half the time. what should change?",
@@ -10,13 +9,11 @@
   },
   {
     "query": "we want to benchmark our coding agent before and after a prompt change on 20 recorded tasks. how do we set that up without fooling ourselves?",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "check whether untrusted web page content can inject instructions into our agent through tool results",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "write a Python function that retries an HTTP request with exponential backoff",

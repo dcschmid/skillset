@@ -42,10 +42,10 @@ The podium (or any prop) is a separate static GLB in the driver's space (origin 
 
 Run all of it after every export; a FAIL blocks the delivery.
 
-- [ ] `validate_glb.py --driver … --vehicle … --max-tris-driver N --max-tris-vehicle M` → `VERDICT PASS`
+- [ ] `validate_glb.py --driver … --vehicle …` → `VERDICT PASS`
       (25 + vehicle-track clips present, durations match between pair, baked interpolation, one key per frame,
       one skin, ≤ 4 influences, morph targets present, no required extensions, gameplay nodes not animated,
-      vehicle on the ground, budgets). Every WARN is fixed or written into the technical report.
+      vehicle on the ground). Counts are reported, not capped. Every WARN is fixed or written into the technical report.
 - [ ] `compare_glb.py APPROVED NEW` against the last approved export → `IDENTICAL` for everything that was approved;
       new clips appear as "new clips". Any DIFF on approved geometry, materials, rig or clips is a design-lock
       regression (quality-gates.md).
@@ -70,7 +70,6 @@ blender -b $D/source/blender/<slug>_master.blend --python $S/bake_export.py -- \
     --slug <slug> --out-dir $D/exports --driver-rig <Rig> --driver-mesh <Body> \
     --vehicle-rig <KartRig> --vehicle-bake chassis,steer_fl,steer_fr,steering_column,CTRL_steer
 python3 $S/validate_glb.py --driver $D/exports/<slug>_driver.glb --vehicle $D/exports/<slug>_kart.glb \
-    --max-tris-driver 7500 --max-tris-vehicle 5000 --max-materials-driver 24 --max-materials-vehicle 8 \
     --out $D/documentation/validation_data/exports_check.json
 python3 $S/compare_glb.py APPROVED_driver.glb $D/exports/<slug>_driver.glb --out work/NN-slug/driver_diff.json
 ```

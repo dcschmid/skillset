@@ -5,13 +5,11 @@
   },
   {
     "query": "LCP is 4.6 s on mobile on our homepage. find out why and what to fix",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "validate the JSON-LD on our recipe pages and check hreflang for the de and en versions",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "prepare a pre-release SEO check that we can wire into CI",

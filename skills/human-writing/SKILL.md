@@ -1,17 +1,12 @@
 ---
 name: human-writing
 description: >
-    Human writing and anti-AI-slop skill for generating, rewriting, auditing
-    and calibrating prose in German and English: blog posts, docs, READMEs,
-    marketing copy, UX texts, creative writing, dialogue, emails, reports.
-    Use when asked to write/humanize/de-slop/audit text, audit or rewrite
-    website content (single URL, sitemap, crawl, local Astro/React/Markdown
-    project), or preserve a personal voice. Ships offline Python linter
-    (scripts/lint_text.py), website auditor with SSRF-guarded crawler
-    (scripts/website_audit.py), and safe project rewrite tool with dry-run
-    default (scripts/project_audit.py). Detection and rules only: reports
-    never assert authorship; rewriting is authored by the agent, applied
-    only after approval.
+  Writes and edits German and English prose. Use for even a single email, message
+  or paragraph when asked to shorten, soften, humanize, change tone or preserve a
+  personal voice. Keeps facts, prices, dates and commitments intact. Also covers
+  anti-AI-slop reviews, website copy, blog posts, docs, READMEs, UX text, dialogue
+  and reports. Includes offline linting and site audits. Never infers authorship
+  from style.
 license: MIT
 metadata:
     author: danielschmid

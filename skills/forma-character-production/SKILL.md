@@ -39,7 +39,7 @@ production; engine integration. Use the neighbouring skills for those and for de
 | Personality and biography | text or file | yes |
 | Approved master reference sheet | image file | yes, the only visual source of truth |
 | Vehicle name | `kart` | default `kart` |
-| Project | Riff Racers | load `profiles/riff-racers.md` (art direction, budgets, benchmark, conventions) |
+| Project | Riff Racers | load `profiles/riff-racers.md` (art direction, adaptive geometry budget, benchmark, conventions) |
 
 Missing input → ask; never invent a design or a personality.
 
@@ -123,6 +123,8 @@ Every modelling round in steps 4–8: change one named deviation → render at t
 - **Animation standard.** The 25 names, playback modes, vehicle tracks and pose contracts in
   `assets/animation_standard.json` are fixed. The motion, timing, gestures and faces are this driver's own; copying
   another driver's key poses, even re-timed, does not count as adapted.
+- **Adaptive geometry budget.** Triangle counts are measured and reported, not capped: use the geometry that identity,
+  reference accuracy and clean deformation need, selectively and without inflation (`profiles/riff-racers.md`).
 - **Performance by evidence.** Report measured triangles, vertices, materials, meshes, bones / skins, clip data and
   export sizes at Gate E and G9, with the draw-call consequence; optimise only with evidence and never at the cost of
   the approved look. Defold runtime behaviour stays UNVERIFIED until `scripts/defold_runtime_test.py` (or the game itself) ran it.
@@ -178,4 +180,4 @@ Every script prints usage with `--help` (Blender scripts: header comment) and is
 - `references/known-problems.md`: problems of Mika, Daniel and Tex and the fixes that held
 - `references/directory-standard.md`: final folder layout, work area, cleanup and preservation
 - `assets/animation_standard.json`: the 25 clips (machine-readable); `assets/driver_brief_template.md`: the brief
-- `profiles/riff-racers.md`: art direction, budgets, roster and benchmark, conventions
+- `profiles/riff-racers.md`: art direction, adaptive geometry budget, roster and benchmark, conventions

@@ -1,13 +1,11 @@
 [
   {
     "query": "review my branch against main on bugs, security, tests and performance and give me findings with severity",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "code review the staged changes only, report findings but don't fix anything",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "gate this merge: review the PR and tell me whether it should block",
@@ -15,8 +13,7 @@
   },
   {
     "query": "audit this diff for compliance with the ticket description I will paste",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "refactor this module to reduce its complexity",
@@ -32,6 +29,18 @@
   },
   {
     "query": "address the review comments on my pull request",
+    "should_trigger": false
+  },
+  {
+    "query": "Prüfe nur die Änderungen im Git-Index. Bitte keine Korrekturen vornehmen.",
+    "should_trigger": true
+  },
+  {
+    "query": "Setzt der Patch die Abnahmekriterien aus dem Ticket vollständig um? Liste Abweichungen mit Fundstellen.",
+    "should_trigger": true
+  },
+  {
+    "query": "Setze die bereits besprochenen Review-Kommentare im PR um.",
     "should_trigger": false
   }
 ]

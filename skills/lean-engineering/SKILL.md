@@ -1,9 +1,11 @@
 ---
 name: lean-engineering
 description: >
-  Simplifies code without sacrificing requirements. Use for pragmatic code simplification, YAGNI, over-engineering reviews and /lean
-  commands. Choose the simplest complete implementation that preserves behavior,
-  security, accessibility, performance, validation and tests.
+  Evaluates whether code or a proposed abstraction is worth its complexity. Use
+  before adding an interface, registry, plugin system, factory, dependency or
+  configuration flag for a single use case. Also use for YAGNI, over-engineering
+  reviews, simplification and /lean commands. Preserves behavior, validation,
+  security, accessibility, performance and tests.
 license: MIT
 ---
 

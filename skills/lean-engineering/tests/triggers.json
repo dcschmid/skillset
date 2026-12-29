@@ -12,8 +12,7 @@
     "should_trigger": true,
     "files": {
       "src/billing/proration.ts": "export function prorate(amount: number, opts: Record<string, unknown> = {}): number {\n  const { mode = 'daily', round = 'half-up', floor = false, ceil = false, tz = 'UTC', legacy = false,\n          precision = 2, clampMin = 0, clampMax = Infinity } = opts as any;\n  // callers only ever pass mode 'daily', round 'half-up', precision 2\n  const days = mode === 'daily' ? 30 : 365;\n  let v = (amount / days) * 12;\n  if (floor) v = Math.floor(v); else if (ceil) v = Math.ceil(v);\n  return Math.min(Math.max(Number(v.toFixed(precision)), clampMin), clampMax);\n}\n"
-    },
-    "known_gap": "measured 2026-11-28: with a concrete small file in hand the agent does the work directly and never loads the skill"
+    }
   },
   {
     "query": "before I build an ExporterPlugin interface with a registry for the orders export (we only export CSV today): is that more machinery than we need? check src/pages/orders.tsx and tell me.",
@@ -22,8 +21,7 @@
       "src/pages/orders.tsx": "import { useOrders } from '../hooks/useOrders';\n\nexport default function OrdersPage() {\n  const { orders } = useOrders();\n  return (<table><tbody>{orders.map(o => <tr key={o.id}><td>{o.id}</td><td>{o.total}</td></tr>)}</tbody></table>);\n}\n",
       "src/hooks/useOrders.ts": "export function useOrders() { return { orders: [] as { id: string; total: number }[] }; }\n",
       "package.json": "{\"name\":\"shop\",\"private\":true,\"dependencies\":{\"react\":\"^19.0.0\"}}\n"
-    },
-    "known_gap": "measured 2026-11-28: with a concrete small file in hand the agent does the work directly and never loads the skill"
+    }
   },
   {
     "query": "set up a Terraform module for an S3 bucket with versioning and a lifecycle rule that expires old versions after 90 days",
@@ -39,6 +37,14 @@
   },
   {
     "query": "why does `git rebase origin/main` keep re-applying the same conflict three times? explain what is happening",
+    "should_trigger": false
+  },
+  {
+    "query": "Wir haben einen einzigen Zahlungsanbieter. Lohnt sich dafür jetzt schon eine eigene Adapterhierarchie?",
+    "should_trigger": true
+  },
+  {
+    "query": "Welche Bezahlverfahren unterstützt dieser Shop?",
     "should_trigger": false
   }
 ]

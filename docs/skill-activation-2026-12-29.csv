@@ -1,0 +1,340 @@
+phase,skill,query_index,run,previous_gap,expected_trigger,actual_trigger,status,skill_count,project_link,tool_calls
+descriptions,accessibility,1,1,False,True,True,pass,68,False,Skill:accessibility
+descriptions,accessibility,2,1,False,True,True,pass,68,False,Skill:accessibility
+descriptions,accessibility,3,1,False,True,True,pass,68,False,Skill:accessibility
+descriptions,accessibility,4,1,False,True,True,pass,68,False,Skill:accessibility
+descriptions,accessibility,5,1,False,False,False,pass,68,False,Glob | Grep | Glob
+descriptions,accessibility,6,1,False,False,False,pass,68,False,Skill:seo-performance | Glob | Grep
+descriptions,accessibility,7,1,False,False,False,pass,68,False,Glob | Grep | Skill:ultimate-testing-qa
+descriptions,accessibility,8,1,False,False,False,pass,68,False,Glob | Grep | Skill:human-writing
+descriptions,agent-harness-engineering,1,1,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,1,2,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,1,3,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,2,1,False,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,3,1,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,3,2,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,3,3,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,4,1,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,4,2,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,4,3,True,True,True,pass,68,False,Skill:agent-harness-engineering
+descriptions,agent-harness-engineering,5,1,False,False,False,pass,68,False,
+descriptions,agent-harness-engineering,6,1,False,False,False,pass,68,False,
+descriptions,agent-harness-engineering,7,1,False,False,False,pass,68,False,
+descriptions,agent-harness-engineering,8,1,False,False,False,pass,68,False,Glob | Glob | Glob
+descriptions,article-writing,1,1,False,True,True,pass,68,False,Skill:article-writing
+descriptions,article-writing,2,1,False,True,True,pass,68,False,Skill:article-writing
+descriptions,article-writing,3,1,False,True,True,pass,68,False,Skill:article-writing
+descriptions,article-writing,4,1,False,True,True,pass,68,False,Skill:article-writing
+descriptions,article-writing,5,1,False,False,False,pass,68,False,Skill:story-writing
+descriptions,article-writing,6,1,False,False,False,pass,68,False,Glob | Grep | Glob
+descriptions,article-writing,7,1,False,False,False,pass,68,False,Skill:human-writing
+descriptions,article-writing,8,1,False,False,False,pass,68,False,
+descriptions,astro,1,1,False,True,True,pass,68,False,Glob | Skill:astro
+descriptions,astro,2,1,False,True,True,pass,68,False,Skill:astro
+descriptions,astro,3,1,False,True,True,pass,68,False,Skill:astro
+descriptions,astro,4,1,False,True,True,pass,68,False,Skill:astro
+descriptions,astro,5,1,False,False,False,pass,68,False,Glob | Skill:dataviz | Skill:design-authenticity
+descriptions,astro,6,1,False,False,False,pass,68,False,Skill:godot | Glob | Read
+descriptions,astro,7,1,False,False,False,pass,68,False,Skill:backend-api-engineering | Glob | Grep
+descriptions,astro,8,1,False,False,False,pass,68,False,
+descriptions,backend-api-engineering,1,1,False,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,2,1,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,2,2,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,2,3,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,3,1,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,3,2,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,3,3,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,4,1,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,4,2,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,4,3,True,True,True,pass,68,False,Skill:backend-api-engineering
+descriptions,backend-api-engineering,5,1,False,False,False,pass,68,False,Skill:design-authenticity | Glob | Grep
+descriptions,backend-api-engineering,6,1,False,False,False,pass,68,False,Glob | Grep | Read
+descriptions,backend-api-engineering,7,1,False,False,False,pass,68,False,Glob | Glob | Read
+descriptions,backend-api-engineering,8,1,False,False,False,pass,68,False,Skill:seo-performance | Glob | Grep
+descriptions,brimframe-pixel-art-animation-factory,1,1,False,True,True,pass,68,False,Skill:brimframe-pixel-art-animation-factory
+descriptions,brimframe-pixel-art-animation-factory,2,1,False,True,True,pass,68,False,Skill:brimframe-pixel-art-animation-factory
+descriptions,brimframe-pixel-art-animation-factory,3,1,False,False,False,pass,68,False,Skill:defold-development | Glob | Grep
+descriptions,brimframe-pixel-art-animation-factory,4,1,False,False,False,pass,68,False,Skill:lowpoly-reference-to-blender | Glob | Read
+descriptions,ci-triage,1,1,False,True,True,pass,68,False,Skill:ci-triage
+descriptions,ci-triage,2,1,False,True,True,pass,68,False,Skill:ci-triage
+descriptions,ci-triage,3,1,False,True,True,pass,68,False,Skill:ci-triage
+descriptions,ci-triage,4,1,False,True,True,pass,68,False,Skill:ci-triage
+descriptions,ci-triage,5,1,False,True,True,pass,68,False,Skill:ci-triage
+descriptions,ci-triage,6,1,False,False,False,pass,68,False,Glob | Glob | Skill:mm-github-workflow
+descriptions,ci-triage,7,1,False,False,False,pass,68,False,Skill:review-followup | Glob | Glob
+descriptions,ci-triage,8,1,False,False,False,pass,68,False,Grep | Glob
+descriptions,ci-triage,9,1,False,False,False,pass,68,False,Skill:semgrep-security | Glob | Grep
+descriptions,defold-development,1,1,False,True,True,pass,68,False,Skill:defold-development
+descriptions,defold-development,2,1,False,True,True,pass,68,False,Skill:defold-development
+descriptions,defold-development,3,1,False,True,True,pass,68,False,Skill:defold-development
+descriptions,defold-development,4,1,False,True,True,pass,68,False,Skill:defold-development
+descriptions,defold-development,5,1,False,False,False,pass,68,False,Skill:godot | Glob | Grep
+descriptions,defold-development,6,1,False,False,False,pass,68,False,Glob | Glob
+descriptions,defold-development,7,1,False,False,False,pass,68,False,Glob | Skill:game-asset-pipeline-shaders | Read
+descriptions,defold-development,8,1,False,False,False,pass,68,False,Skill:game-asset-pipeline-shaders | Glob | Glob
+descriptions,design-authenticity,1,1,False,True,True,pass,68,False,Skill:design-authenticity
+descriptions,design-authenticity,2,1,False,True,True,pass,68,False,Skill:design-authenticity
+descriptions,design-authenticity,3,1,False,True,True,pass,68,False,Glob | Grep | Skill:design-authenticity
+descriptions,design-authenticity,4,1,False,True,True,pass,68,False,Skill:design-authenticity
+descriptions,design-authenticity,5,1,False,False,False,pass,68,False,Read | Glob | Glob
+descriptions,design-authenticity,6,1,False,False,False,pass,68,False,Skill:accessibility | Glob | Grep
+descriptions,design-authenticity,7,1,False,False,False,pass,68,False,Skill:design-system-ui | Glob | Grep
+descriptions,design-authenticity,8,1,False,False,False,pass,68,False,Skill:human-writing | Glob | Grep
+descriptions,design-system-ui,1,1,False,True,True,pass,68,False,Skill:design-system-ui
+descriptions,design-system-ui,2,1,False,True,True,pass,68,False,Skill:design-system-ui
+descriptions,design-system-ui,3,1,False,True,True,pass,68,False,Skill:design-system-ui
+descriptions,design-system-ui,4,1,True,True,True,pass,68,False,Skill:design-system-ui
+descriptions,design-system-ui,4,2,True,True,True,pass,68,False,Skill:design-system-ui
+descriptions,design-system-ui,4,3,True,True,True,pass,68,False,Skill:design-system-ui
+descriptions,design-system-ui,5,1,False,False,False,pass,68,False,Skill:design-authenticity | Glob | Grep
+descriptions,design-system-ui,6,1,False,False,False,pass,68,False,Skill:accessibility | Glob | Grep
+descriptions,design-system-ui,7,1,False,False,False,pass,68,False,Glob | Grep
+descriptions,design-system-ui,8,1,False,False,False,pass,68,False,
+descriptions,documentation-technical-writing,1,1,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,1,2,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,1,3,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,2,1,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,2,2,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,2,3,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,3,1,False,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,4,1,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,4,2,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,4,3,True,True,True,pass,68,False,Skill:documentation-technical-writing
+descriptions,documentation-technical-writing,5,1,False,False,False,pass,68,False,Skill:article-writing | Read | Read
+descriptions,documentation-technical-writing,6,1,False,False,False,pass,68,False,
+descriptions,documentation-technical-writing,7,1,False,False,False,pass,68,False,Skill:story-writing
+descriptions,documentation-technical-writing,8,1,False,False,False,pass,68,False,Glob | Grep
+descriptions,figma-source-of-truth,1,1,False,True,True,pass,69,True,Skill:figma-source-of-truth
+descriptions,figma-source-of-truth,2,1,False,True,True,pass,69,True,Skill:figma-source-of-truth
+descriptions,figma-source-of-truth,3,1,False,False,False,pass,69,True,Glob | Skill:design-authenticity
+descriptions,figma-source-of-truth,4,1,False,False,False,pass,69,True,Glob | Grep | Grep
+descriptions,forma-character-production,1,1,False,True,True,pass,69,True,Skill:forma-character-production
+descriptions,forma-character-production,2,1,False,True,True,pass,69,True,Skill:forma-character-production
+descriptions,forma-character-production,3,1,False,True,True,pass,69,True,Skill:forma-character-production
+descriptions,forma-character-production,4,1,False,True,True,pass,69,True,Skill:forma-character-production
+descriptions,forma-character-production,5,1,False,True,True,pass,69,True,Skill:forma-character-production
+descriptions,forma-character-production,6,1,False,False,False,pass,69,True,Skill:lowpoly-reference-to-blender | Glob | Glob
+descriptions,forma-character-production,7,1,False,False,False,pass,69,True,Skill:game-asset-pipeline-shaders | Glob | Glob
+descriptions,forma-character-production,8,1,False,False,False,pass,69,True,Skill:defold-development | Glob | Grep
+descriptions,forma-character-production,9,1,False,False,False,pass,69,True,Skill:sculta | Glob | Grep
+descriptions,game-asset-pipeline-shaders,1,1,False,True,True,pass,68,False,Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,2,1,True,True,True,pass,68,False,Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,2,2,True,True,True,pass,68,False,Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,2,3,True,True,True,pass,68,False,Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,3,1,True,True,True,pass,68,False,Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,3,2,True,True,True,pass,68,False,Glob | Glob | Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,3,3,True,True,True,pass,68,False,Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,4,1,False,True,True,pass,68,False,Skill:game-asset-pipeline-shaders
+descriptions,game-asset-pipeline-shaders,5,1,False,False,False,pass,68,False,Skill:lowpoly-reference-to-blender | Glob
+descriptions,game-asset-pipeline-shaders,6,1,False,False,False,pass,68,False,Skill:game-audio-sound-design | Glob | Read
+descriptions,game-asset-pipeline-shaders,7,1,False,False,False,pass,68,False,Skill:godot | Glob | Glob
+descriptions,game-asset-pipeline-shaders,8,1,False,False,False,pass,68,False,Skill:documentation-technical-writing | Glob | Glob
+descriptions,game-audio-sound-design,1,1,False,True,True,pass,68,False,Skill:game-audio-sound-design
+descriptions,game-audio-sound-design,2,1,False,True,True,pass,68,False,Skill:game-audio-sound-design
+descriptions,game-audio-sound-design,3,1,False,True,True,pass,68,False,Skill:game-audio-sound-design
+descriptions,game-audio-sound-design,4,1,True,True,True,pass,68,False,Skill:game-audio-sound-design
+descriptions,game-audio-sound-design,4,2,True,True,True,pass,68,False,Skill:game-audio-sound-design
+descriptions,game-audio-sound-design,4,3,True,True,True,pass,68,False,Skill:game-audio-sound-design
+descriptions,game-audio-sound-design,5,1,False,False,False,pass,68,False,Glob | Glob | Grep
+descriptions,game-audio-sound-design,6,1,False,False,False,pass,68,False,Skill:article-writing | Read | Read
+descriptions,game-audio-sound-design,7,1,False,False,False,pass,68,False,Skill:defold-development | Glob | Grep
+descriptions,game-audio-sound-design,8,1,False,False,False,pass,68,False,Glob | Glob
+descriptions,game-audio-sound-design,9,1,False,True,True,pass,68,False,Skill:game-audio-sound-design
+descriptions,game-audio-sound-design,10,1,False,False,False,pass,68,False,Skill:godot | Glob | Grep
+descriptions,godot,1,1,True,True,True,pass,68,False,Skill:godot
+descriptions,godot,1,2,True,True,True,pass,68,False,Skill:godot
+descriptions,godot,1,3,True,True,True,pass,68,False,Skill:godot
+descriptions,godot,2,1,False,True,True,pass,68,False,Skill:godot
+descriptions,godot,3,1,False,True,True,pass,68,False,Skill:godot
+descriptions,godot,4,1,False,True,True,pass,68,False,Skill:godot
+descriptions,godot,5,1,False,False,False,pass,68,False,Skill:defold-development | Glob | Grep
+descriptions,godot,6,1,False,False,False,pass,68,False,
+descriptions,godot,7,1,False,False,False,pass,68,False,
+descriptions,godot,8,1,False,False,False,pass,68,False,Skill:brimframe-pixel-art-animation-factory | Glob | Read
+descriptions,human-writing,1,1,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,1,2,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,1,3,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,2,1,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,2,2,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,2,3,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,3,1,False,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,4,1,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,4,2,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,4,3,True,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,5,1,False,False,False,pass,68,False,
+descriptions,human-writing,6,1,False,False,False,pass,68,False,Skill:story-writing | Glob | Read
+descriptions,human-writing,7,1,False,False,False,pass,68,False,Skill:article-writing | Glob | Glob
+descriptions,human-writing,8,1,False,False,False,pass,68,False,Skill:ultimate-i18n-localization | Glob | Grep
+descriptions,human-writing,9,1,False,True,True,pass,68,False,Skill:human-writing
+descriptions,human-writing,10,1,False,False,False,pass,68,False,Glob | Glob
+descriptions,lean-engineering,1,1,False,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,2,1,False,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,3,1,True,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,3,2,True,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,3,3,True,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,4,1,True,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,4,2,True,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,4,3,True,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,5,1,False,False,False,pass,68,False,Glob | Glob
+descriptions,lean-engineering,6,1,False,False,False,pass,68,False,Glob | Glob | Grep
+descriptions,lean-engineering,7,1,False,False,False,pass,68,False,Skill:ultimate-i18n-localization | Glob | Grep
+descriptions,lean-engineering,8,1,False,False,False,pass,68,False,
+descriptions,lean-engineering,9,1,False,True,True,pass,68,False,Skill:lean-engineering
+descriptions,lean-engineering,10,1,False,False,False,pass,68,False,Glob | Grep | Glob
+descriptions,lowpoly-reference-to-blender,1,1,False,True,True,pass,68,False,Skill:lowpoly-reference-to-blender
+descriptions,lowpoly-reference-to-blender,2,1,False,True,True,pass,68,False,Skill:lowpoly-reference-to-blender
+descriptions,lowpoly-reference-to-blender,3,1,False,True,True,pass,68,False,Skill:lowpoly-reference-to-blender
+descriptions,lowpoly-reference-to-blender,4,1,True,True,True,pass,68,False,Skill:lowpoly-reference-to-blender
+descriptions,lowpoly-reference-to-blender,4,2,True,True,True,pass,68,False,Skill:lowpoly-reference-to-blender
+descriptions,lowpoly-reference-to-blender,4,3,True,True,True,pass,68,False,Skill:lowpoly-reference-to-blender
+descriptions,lowpoly-reference-to-blender,5,1,False,False,False,pass,68,False,Skill:game-asset-pipeline-shaders | Glob | Glob
+descriptions,lowpoly-reference-to-blender,6,1,False,False,False,pass,68,False,Glob | Glob
+descriptions,lowpoly-reference-to-blender,7,1,False,False,False,pass,68,False,Glob | Glob | Glob
+descriptions,lowpoly-reference-to-blender,8,1,False,False,False,pass,68,False,Skill:local-image-ai | Read | Grep
+descriptions,lowpoly-reference-to-blender,9,1,False,True,True,pass,68,False,Skill:lowpoly-reference-to-blender
+descriptions,lowpoly-reference-to-blender,10,1,False,False,False,pass,68,False,Skill:game-asset-pipeline-shaders | Glob | Glob
+descriptions,playwright,1,1,False,True,True,pass,68,False,Skill:playwright
+descriptions,playwright,2,1,False,True,True,pass,68,False,Skill:playwright
+descriptions,playwright,3,1,False,True,True,pass,68,False,Skill:playwright
+descriptions,playwright,4,1,True,True,True,pass,68,False,Skill:playwright
+descriptions,playwright,4,2,True,True,True,pass,68,False,Skill:playwright
+descriptions,playwright,4,3,True,True,True,pass,68,False,Skill:playwright
+descriptions,playwright,5,1,False,False,False,pass,68,False,Skill:ultimate-testing-qa | Glob | Grep
+descriptions,playwright,6,1,False,False,False,pass,68,False,
+descriptions,playwright,7,1,False,False,False,pass,68,False,Glob | Grep | Glob
+descriptions,playwright,8,1,False,False,False,pass,68,False,
+descriptions,react-nextjs,1,1,False,True,True,pass,69,True,Skill:react-nextjs
+descriptions,react-nextjs,2,1,False,True,True,pass,69,True,Skill:react-nextjs
+descriptions,react-nextjs,3,1,False,False,False,pass,69,True,Skill:astro | Glob | Glob
+descriptions,react-nextjs,4,1,False,False,False,pass,69,True,
+descriptions,review-followup,1,1,False,True,True,pass,68,False,Skill:review-followup
+descriptions,review-followup,2,1,False,True,True,pass,68,False,Skill:review-followup
+descriptions,review-followup,3,1,False,True,True,pass,68,False,Skill:review-followup
+descriptions,review-followup,4,1,False,True,True,pass,68,False,Skill:review-followup
+descriptions,review-followup,5,1,False,True,True,pass,68,False,Skill:review-followup
+descriptions,review-followup,6,1,False,False,False,pass,68,False,Glob | Grep
+descriptions,review-followup,7,1,False,False,False,pass,68,False,Skill:human-writing | Glob | Grep
+descriptions,review-followup,8,1,False,False,False,pass,68,False,Skill:ci-triage | Glob | Glob
+descriptions,review-followup,9,1,False,False,False,pass,68,False,Skill:mm-github-workflow | Glob | Glob
+descriptions,semgrep-security,1,1,False,True,True,pass,68,False,Skill:semgrep-security
+descriptions,semgrep-security,2,1,False,True,True,pass,68,False,Skill:semgrep-security
+descriptions,semgrep-security,3,1,False,True,True,pass,68,False,Skill:semgrep-security
+descriptions,semgrep-security,4,1,False,True,True,pass,68,False,Skill:semgrep-security
+descriptions,semgrep-security,5,1,False,True,True,pass,68,False,Skill:semgrep-security
+descriptions,semgrep-security,6,1,False,False,False,pass,68,False,
+descriptions,semgrep-security,7,1,False,False,False,pass,68,False,Skill:ultimate-security-hardening | Glob | Glob
+descriptions,semgrep-security,8,1,False,False,False,pass,68,False,Skill:ultimate-code-review | Glob | Glob
+descriptions,semgrep-security,9,1,False,False,False,pass,68,False,Skill:ci-triage | Glob | Glob
+descriptions,seo-performance,1,1,False,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,2,1,True,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,2,2,True,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,2,3,True,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,3,1,True,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,3,2,True,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,3,3,True,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,4,1,False,True,True,pass,68,False,Skill:seo-performance
+descriptions,seo-performance,5,1,False,False,False,pass,68,False,Skill:design-authenticity | Glob | Glob
+descriptions,seo-performance,6,1,False,False,False,pass,68,False,Skill:accessibility | Glob | Grep
+descriptions,seo-performance,7,1,False,False,False,pass,68,False,Glob | Glob | Skill:article-writing
+descriptions,seo-performance,8,1,False,False,False,pass,68,False,Skill:backend-api-engineering | Glob | Grep
+descriptions,skill-orchestrator,1,1,False,True,True,pass,68,False,Skill:skill-orchestrator
+descriptions,skill-orchestrator,2,1,True,True,False,fail,68,False,
+descriptions,skill-orchestrator,2,2,True,True,False,fail,68,False,
+descriptions,skill-orchestrator,2,3,True,True,False,fail,68,False,
+descriptions,skill-orchestrator,3,1,False,True,True,pass,68,False,Skill:skill-orchestrator
+descriptions,skill-orchestrator,4,1,True,True,True,pass,68,False,Skill:skill-orchestrator
+descriptions,skill-orchestrator,4,2,True,True,True,pass,68,False,Skill:skill-orchestrator
+descriptions,skill-orchestrator,4,3,True,True,True,pass,68,False,Skill:skill-orchestrator
+descriptions,skill-orchestrator,5,1,False,False,False,pass,68,False,Skill:code-review | Glob | Glob
+descriptions,skill-orchestrator,6,1,False,False,False,pass,68,False,
+descriptions,skill-orchestrator,7,1,False,False,False,pass,68,False,Skill:agent-harness-engineering | Glob | Read
+descriptions,skill-orchestrator,8,1,False,False,False,pass,68,False,Glob
+descriptions,skill-orchestrator,9,1,False,True,True,pass,68,False,Skill:skill-orchestrator
+descriptions,skill-orchestrator,10,1,False,False,False,pass,68,False,
+descriptions,story-writing,1,1,False,True,True,pass,68,False,Skill:story-writing
+descriptions,story-writing,2,1,False,True,True,pass,68,False,Skill:story-writing
+descriptions,story-writing,3,1,False,True,True,pass,68,False,Glob | Skill:story-writing
+descriptions,story-writing,4,1,False,True,True,pass,68,False,Skill:story-writing
+descriptions,story-writing,5,1,False,False,False,pass,68,False,Skill:human-writing | Glob
+descriptions,story-writing,6,1,False,False,False,pass,68,False,Glob | Grep | Read
+descriptions,story-writing,7,1,False,False,False,pass,68,False,Skill:godot | Glob | Grep
+descriptions,story-writing,8,1,False,False,False,pass,68,False,
+descriptions,ultimate-code-quality-refactoring,1,1,False,True,True,pass,68,False,Skill:ultimate-code-quality-refactoring
+descriptions,ultimate-code-quality-refactoring,2,1,False,True,True,pass,68,False,Skill:ultimate-code-quality-refactoring
+descriptions,ultimate-code-quality-refactoring,3,1,True,True,True,pass,68,False,Skill:ultimate-code-quality-refactoring
+descriptions,ultimate-code-quality-refactoring,3,2,True,True,True,pass,68,False,Skill:ultimate-code-quality-refactoring
+descriptions,ultimate-code-quality-refactoring,3,3,True,True,True,pass,68,False,Skill:ultimate-code-quality-refactoring
+descriptions,ultimate-code-quality-refactoring,4,1,False,True,True,pass,68,False,Skill:ultimate-code-quality-refactoring
+descriptions,ultimate-code-quality-refactoring,5,1,False,False,False,pass,68,False,Glob | Grep | Read
+descriptions,ultimate-code-quality-refactoring,6,1,False,False,False,pass,68,False,Glob | Glob | Glob
+descriptions,ultimate-code-quality-refactoring,7,1,False,False,False,pass,68,False,Glob | Skill:backend-api-engineering | Read
+descriptions,ultimate-code-quality-refactoring,8,1,False,False,False,pass,68,False,Glob | Grep | Glob
+descriptions,ultimate-code-review,1,1,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,1,2,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,1,3,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,2,1,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,2,2,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,2,3,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,3,1,False,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,4,1,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,4,2,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,4,3,True,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,5,1,False,False,False,pass,68,False,Glob | Skill:ultimate-code-quality-refactoring | Glob
+descriptions,ultimate-code-review,6,1,False,False,False,pass,68,False,Glob | Grep | Glob
+descriptions,ultimate-code-review,7,1,False,False,False,pass,68,False,Glob
+descriptions,ultimate-code-review,8,1,False,False,False,pass,68,False,Skill:review-followup | Glob | Glob
+descriptions,ultimate-code-review,9,1,False,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,10,1,False,True,True,pass,68,False,Skill:ultimate-code-review
+descriptions,ultimate-code-review,11,1,False,False,False,pass,68,False,Skill:review-followup | Glob | Glob
+descriptions,ultimate-i18n-localization,1,1,False,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,2,1,False,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,3,1,True,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,3,2,True,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,3,3,True,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,4,1,True,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,4,2,True,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,4,3,True,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,5,1,False,False,False,pass,68,False,
+descriptions,ultimate-i18n-localization,6,1,False,False,False,pass,68,False,Skill:human-writing | Glob | Glob
+descriptions,ultimate-i18n-localization,7,1,False,False,False,pass,68,False,Glob | Grep | Glob
+descriptions,ultimate-i18n-localization,8,1,False,False,False,pass,68,False,Glob | Grep
+descriptions,ultimate-i18n-localization,9,1,False,True,True,pass,68,False,Skill:ultimate-i18n-localization
+descriptions,ultimate-i18n-localization,10,1,False,False,False,pass,68,False,Skill:seo-performance | Glob | Glob
+descriptions,ultimate-security-hardening,1,1,False,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,2,1,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,2,2,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,2,3,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,3,1,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,3,2,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,3,3,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,4,1,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,4,2,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,4,3,True,True,True,pass,68,False,Skill:ultimate-security-hardening
+descriptions,ultimate-security-hardening,5,1,False,False,False,pass,68,False,Skill:accessibility | Glob | Grep
+descriptions,ultimate-security-hardening,6,1,False,False,False,pass,68,False,Glob | Grep | Skill:backend-api-engineering
+descriptions,ultimate-security-hardening,7,1,False,False,False,pass,68,False,Skill:documentation-technical-writing | Glob | Glob
+descriptions,ultimate-security-hardening,8,1,False,False,False,pass,68,False,Glob | Grep | Read
+descriptions,ultimate-testing-qa,1,1,True,True,True,pass,68,False,Skill:ultimate-testing-qa
+descriptions,ultimate-testing-qa,1,2,True,True,True,pass,68,False,Skill:ultimate-testing-qa
+descriptions,ultimate-testing-qa,1,3,True,True,True,pass,68,False,Skill:ultimate-testing-qa
+descriptions,ultimate-testing-qa,2,1,False,True,True,pass,68,False,Skill:ultimate-testing-qa
+descriptions,ultimate-testing-qa,3,1,False,True,True,pass,68,False,Skill:ultimate-testing-qa
+descriptions,ultimate-testing-qa,4,1,False,True,True,pass,68,False,Skill:ultimate-testing-qa
+descriptions,ultimate-testing-qa,5,1,False,False,False,pass,68,False,Skill:playwright | Glob | Grep
+descriptions,ultimate-testing-qa,6,1,False,False,False,pass,68,False,Glob | Skill:backend-api-engineering | Read
+descriptions,ultimate-testing-qa,7,1,False,False,False,pass,68,False,Glob | Grep | Read
+descriptions,ultimate-testing-qa,8,1,False,False,False,pass,68,False,Skill:documentation-technical-writing | Glob | Grep
+selection-first,skill-orchestrator,1,1,False,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,2,1,True,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,2,2,True,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,2,3,True,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,3,1,False,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,4,1,True,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,4,2,True,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,4,3,True,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,5,1,False,False,False,pass,68,False,Skill:code-review | Glob | Glob
+selection-first,skill-orchestrator,6,1,False,False,False,pass,68,False,
+selection-first,skill-orchestrator,7,1,False,False,False,pass,68,False,Skill:agent-harness-engineering | Glob | Grep
+selection-first,skill-orchestrator,8,1,False,False,False,pass,68,False,Glob
+selection-first,skill-orchestrator,9,1,False,True,True,pass,68,False,Skill:skill-orchestrator
+selection-first,skill-orchestrator,10,1,False,False,False,pass,68,False,

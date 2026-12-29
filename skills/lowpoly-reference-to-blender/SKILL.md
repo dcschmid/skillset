@@ -1,12 +1,12 @@
 ---
 name: lowpoly-reference-to-blender
 description: >
-  Builds stylized low-poly 3D assets in Blender from 2D concept art or reference
-  images. Characters, faces, vehicles, karts, environments, props. Multi-view
-  blueprint gates, quality scoring, GLB export for Defold and other real-time
-  engines. Use when modeling any 3D asset from a reference image, refining an
-  existing Blender scene toward a reference, or preparing a Blender asset for a
-  game engine. Requires live Blender MCP or background Blender Python access.
+  Models and prepares assets inside Blender. Use for existing scenes and game
+  export, including applying transforms, fixing normals, checking axes and
+  exporting glTF or GLB to Godot or Defold. Also builds stylized low-poly
+  characters, vehicles, environments and props from reference art with multi-view
+  gates and visual review. Requires Blender MCP or background Blender Python for
+  scene work.
 ---
 
 # Low-Poly Reference to Blender Asset

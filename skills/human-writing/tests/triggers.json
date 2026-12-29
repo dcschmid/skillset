@@ -1,13 +1,11 @@
 [
   {
     "query": "this paragraph reads like ChatGPT wrote it. make it sound like a person while keeping every fact: 'In today's fast-paced digital landscape, seamless collaboration is key to unlocking your team's potential.'",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "Bitte überarbeite diesen Text für unsere Website, er klingt nach Werbesprech: 'Wir bieten innovative Lösungen für Ihren nachhaltigen Erfolg.'",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "audit the copy of our homepage for filler and generic phrases and tell me what to cut",
@@ -15,8 +13,7 @@
   },
   {
     "query": "rewrite this email so it is shorter and warmer but keeps the deadline and the price: 'Dear customer, we hereby inform you that the offer of 499 EUR expires on Friday.'",
-    "should_trigger": true,
-    "known_gap": "measured 2026-11-28 in an empty directory, 2 runs: the agent either answers from its own knowledge or explores, finds no project and answers; not yet measured with a project"
+    "should_trigger": true
   },
   {
     "query": "write a Python script that counts the words in a text file",
@@ -32,6 +29,14 @@
   },
   {
     "query": "translate the app's UI strings into French and Spanish with plural forms",
+    "should_trigger": false
+  },
+  {
+    "query": "Mach meine Mail freundlicher und kürzer, ohne die Zusage zu ändern: Wir liefern Ihnen die Ersatzteile am Dienstag kostenfrei.",
+    "should_trigger": true
+  },
+  {
+    "query": "Erstelle einen Python-Parser für die Kopfzeilen von E-Mails.",
     "should_trigger": false
   }
 ]
