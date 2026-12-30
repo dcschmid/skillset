@@ -76,6 +76,8 @@ if [[ ${#SKILLS[@]} -eq 0 ]]; then
     'python3 -m py_compile skills/*/scripts/*.py skills/*/tests/*.py && echo compiled'
   run "tools/test_installer.sh" bash -c 'TEST_HOME=$(mktemp -d) bash tools/test_installer.sh'
   run "skill-orchestrator test --all" skills/skill-orchestrator/scripts/skill-orchestrator test --all
+  run "freshness tests" python3 tools/test_freshness.py
+  run "offline skill baselines" python3 tools/check_freshness.py
   if have godot; then
     run "godot headless_check (examples/base-project)" \
       bash skills/godot/scripts/headless_check.sh skills/godot/examples/base-project

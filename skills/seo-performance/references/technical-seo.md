@@ -44,7 +44,8 @@ across the group; language must agree with html lang and canonical.
 i18n sites: run the group check (`analyzePages` i18n section) on every locale.
 
 ## JS SEO / rendering parity
-Compare delivered HTML vs post-render DOM (playwrightRender when available):
+[Google can index rendered HTML](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+A text delta alone cannot establish indexing. Compare delivered HTML vs post-render DOM (playwrightRender when available):
 content delta >2× with meaningful absolute size → content-js-only (high).
 Without a browser: flag UNVERIFIED_RENDERING, recommend `serve` + audit,
 or `--render` path when playwright exists in the project.

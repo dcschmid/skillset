@@ -6,7 +6,7 @@ Profile: Private and Working. Preparation: Specify routes, components, relevant 
 
 Expected result: Findings and fixes with separate results for automation, manual review, and screen reader testing.
 
-Requirements and limits: A/AA form the binding baseline; AAA is a separate quality tier. Automated PASS does not establish full conformance. Screen reader automation requires a suitable environment; report missing prerequisites.
+Requirements and limits: A/AA form the binding baseline; AAA is a separate quality tier. Failed navigation, analysis or scenario steps fail the audit gate and return exit code 2. Automated PASS does not establish full conformance. Screen reader automation requires a suitable environment; report missing prerequisites.
 
 ## accessibility: Installation and examples
 

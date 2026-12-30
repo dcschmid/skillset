@@ -70,6 +70,7 @@ export interface RouteResult {
   incomplete: Finding[];    // axe "needs review" → manual review, never PASS
   violations: Finding[];
   inapplicableCount: number;
+  error?: string;
   notes: string[];
 }
 

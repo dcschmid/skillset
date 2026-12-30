@@ -10,7 +10,7 @@ creating fresh configs or upgrading.
 |---|---|---|---|
 | playwright / @playwright/test | 1.66.1 | E2E, browser automation | `expect` ships from `@playwright/test`, NOT from `playwright` (that package is the library; exports `devices`, not `expect`) |
 | vitest | 5.1.2 | unit/integration | peer `vite ^6.4.0 \|\| ^7.0.0 \|\| ^8.0.0` — follow the PROJECT's vite major |
-| @vitest/coverage-v8 | 5.1.2 | coverage | exact-match vitest minor |
+| @vitest/coverage-v8 | 5.1.2 | coverage | requires vitest 5.1.2 |
 | axe-core / @axe-core/playwright | 4.14.1 | inline a11y checks | same engine as the `accessibility` skill's tool; counts differ from 4.14.0, re-baseline (see accessibility `standards.md`) |
 | msw | 3.0.13 | network-level mocking | works in Vitest (node env) and Playwright-adjacent setups; 3.0.8: `resetHandlers()` also resets generator handlers; 3.0.6: optional path params and pipes in handler paths are preserved |
 | @testing-library/dom | 10.4.2 | user-centric queries | base for framework wrappers |
@@ -21,7 +21,7 @@ creating fresh configs or upgrading.
 | lighthouse / @lhci/cli | 13.9.1 / 0.18.0 | perf/a11y lab audits | optional lane, defer deep CWV to `seo-performance` skill |
 | jsdom / happy-dom | 31.3.0 / 21.0.4 | DOM env | happy-dom faster; jsdom broader |
 
-Framework context (for detection, not install): astro 7.5.4, next 16.5.3,
+Framework context (for detection, not install): astro 7.5.5, next 16.5.3,
 nuxt 4.7.1, svelte 5.63.0, vite 8.4.6 (npm `latest` 2026-12-29; vitest 5.1.2's `vite` peer
 range is unchanged at `^6.4.0 || ^7.0.0 || ^8.0.0`).
 
@@ -29,9 +29,9 @@ range is unchanged at `^6.4.0 || ^7.0.0 || ^8.0.0`).
 
 1. `npm view <pkg> version` at task start for anything you install; record
    the date next to the number in generated configs.
-2. Vitest major MUST match the project's Vite major (peer range above).
-   Never drop Vitest 5 onto a Vite 5 project — install Vitest 1/2/3 per the
-   old peer ranges instead.
+2. Verify `npm view vitest@<version> peerDependencies.vite` and the coverage
+   provider’s `peerDependencies.vitest` before changing versions. Vitest 5.1.2
+   accepts Vite ^6.4.0, ^7 or ^8. Its coverage-v8 package requires Vitest 5.1.2.
 3. Playwright: `@playwright/test` for test runner + assertions; `playwright`
    only as a library. Browsers installed once: `npx playwright install
    --with-deps` (needs network; report NOT TESTED per-browser when offline).

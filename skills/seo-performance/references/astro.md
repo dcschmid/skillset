@@ -1,6 +1,6 @@
 # Astro — SEO/perf layer (skill: `astro` owns framework depth)
 
-Detection: `astro` dep. Baseline verified: Astro 7.5.4 (2026-12-29).
+Detection: `astro` dep. Baseline verified: Astro 7.5.5 (2026-12-30).
 If an `astro` skill is installed, delegate internals; this is the audit seam.
 
 ## Layout-level SEO (the SEO component pattern)

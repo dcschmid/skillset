@@ -15,7 +15,7 @@ Backend truth (verified 2026-11-14): game-audio-forge at
 `~/dev/github/game-audio-forge` (config `config/gaf.json`, music = ACE-Step
 1.5 SFT DiT 48 kHz stereo, SFX = sa3.cpp Stable Audio 3 44.1 kHz stereo,
 legacy dasheng 16 kHz mono internal-only). Host: ffmpeg/ffprobe on PATH,
-Python 3.14 (no audioop — all metering is ffmpeg-based). Engine baselines:
+Python 3.15.2 (local, 2026-12-30). Since Python 3.13, audioop is absent. Metering uses ffmpeg. Engine baselines:
 Defold 1.14.2, Godot 4.8. Nothing here re-implements generation.
 
 ## Prime Directive

@@ -34,7 +34,7 @@ commands:
   serve <dir> [--port N] local static server (offline integration testing)
   tools                  installed measurement-tool versions
 flags: --profile default|strict --level 1|2|3 --max-pages N --apply
-       --out DIR --source-dist DIR (audit built output) --port N --init`;
+       --out DIR --source-dist DIR (audit built output) --port N --init --render (URL audit with Firefox)`;
 
 function parseArgs(argv) {
   const cmds = ['audit', 'fix', 'performance', 'technical', 'content', 'schema', 'monitor', 'ci', 'compare', 'serve', 'tools', 'help'];
@@ -56,6 +56,9 @@ const flag = (n, d) => (n in flags ? flags[n] : d);
 const bool = (n) => flags[n] === true || flags[n] === 'true';
 
 async function main() {
+  if (bool('render') && !['audit', 'technical'].includes(cmd)) {
+    throw new Error('--render requires audit or technical with a URL');
+  }
   if (cmd === 'help') { console.log(HELP); return 0; }
   if (cmd === 'tools') { const { toolVersions } = await import('./lib/perf.mjs');
     console.log(JSON.stringify(toolVersions(process.cwd()), null, 2)); return 0; }
@@ -72,11 +75,13 @@ async function main() {
   const outDir = resolve(projectDir ?? process.cwd(), String(flag('out', '.seo-report')));
   const project = projectDir ? detectProject(projectDir) : null;
 
+  if (bool('render') && !isUrl) throw new Error('Serve the directory and audit its URL with --render');
+  const render = bool('render') ? (await import('./lib/perf.mjs')).playwrightRender : null;
   // ---- evidence ----
   let pages = [], robots = new Robots(''), sitemap = { sitemaps: [], indexes: [] }, sitemapUrls = [];
   if (isUrl) {
     pages = await crawl({ startUrl: target, maxPages: config.crawl.maxPages, delayMs: config.crawl.delayMs,
-      timeoutMs: config.crawl.timeoutMs, respectRobotsTxt: config.crawl.respectRobotsTxt, render: null });
+      timeoutMs: config.crawl.timeoutMs, respectRobotsTxt: config.crawl.respectRobotsTxt, render });
     if (pages.__robots) robots = pages.__robots;
     const sm = await tryFetch(new URL('sitemap.xml', new URL(target).origin).toString());
     if (sm) ({ sitemap, sitemapUrls } = parseSitemap(sm, new URL('sitemap.xml', new URL(target).origin).toString()));
@@ -138,10 +143,12 @@ const sevRank = (s) => ({ critical: 0, high: 1, medium: 2, low: 3 })[s] ?? 4;
 
 function finish({ cmd, pages, findings, project, projectDir, isUrl, target, config, outDir, measurements }) {
   const metrics = measurements.map((m) => ({ url: m.url, metric: 'ttfb-ms', value: m['ttfb-ms'], lowerIsBetter: true }));
+  const incomplete = bool('render') && (!pages.length || pages.some(p => !p.visibleAfterRender));
   const dataGaps = [
-    'INP: field metric — needs CrUX/RUM source (UNAVAILABLE offline, not zero)',
+    ...(incomplete ? ['UNVERIFIED_RENDERING — check HTTP responses and Playwright Firefox availability'] : []),
+    'Field INP — needs CrUX/RUM source (UNAVAILABLE offline, not zero)',
     'Google indexation status: needs Search Console (UNAVAILABLE)',
-    'rich-result award: needs Rich Results Test (UNDETERMINED offline)',
+    'Rich Results Test checks eligibility only. Display is undetermined.',
     ...(isUrl ? [] : ['served metrics: run `serve` + audit URL for TTFB/waterfalls of live output']),
   ];
   const snap = snapshot({ root: outDir, name: isUrl ? new URL(target).origin : (project?.framework ?? 'site') + ':' + (projectDir ?? ''),
@@ -158,7 +165,8 @@ function finish({ cmd, pages, findings, project, projectDir, isUrl, target, conf
   for (const f of sortBySeverity(findings).slice(0, 25)) console.log(`  [${f.severity}] ${f.id} ${(f.urls ?? [])[0] ?? ''} — ${String(f.evidence).slice(0, 110)}`);
   if (findings.length > 25) console.log(`  … ${findings.length - 25} more in report.md`);
   console.log(`report: ${join(outDir, 'report.md')} · snapshot: ${snapFile}`);
-  return fail ? 1 : 0;
+  if (incomplete) console.error(dataGaps[0]);
+  return incomplete ? 2 : fail ? 1 : 0;
 }
 
 function doFix({ findings, config, projectDir, outDir }) {

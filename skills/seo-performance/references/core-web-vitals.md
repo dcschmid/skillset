@@ -9,19 +9,19 @@ Supporting lab metrics: TTFB ≤ 800ms, FCP ≤ 1800ms, TBT ≤ 200ms, SI ≤ 34
 | source | answers | has INP? | reproducible in CI? | tool |
 |---|---|---|---|---|
 | RUM (own field) | what users feel | yes | no | own pipeline |
-| CrUX | population p75 field | **yes (only here + RUM)** | API yes, volatile | PSI API |
+| CrUX | population p75 field | yes | API yes, volatile | PSI API |
 | Lighthouse lab | one-load diagnosis | no (TBT proxy only) | yes (2 runs + tolerance) | lighthouse 13.x |
-| Playwright interaction | scripted interaction latency | estimate | yes | playwright 1.6x |
+| Playwright interaction | scripted interaction latency | with instrumentation | yes | playwright 1.6x |
 
 Report rule: `metric @ source @ device @ timestamp` or it doesn't ship.
 Lab score ≠ ranking report; CrUX p75 ≠ lab value; missing = UNAVAILABLE.
 
 ## INP specifics
-INP = worst plausible interaction delay (of all interactions, page load
-→ idle). Lab substitute: TBT (load-phase blocking) + long-task counts.
-For interaction truth: playwright script a representative click/typing and
-measure response (templates show the seam; `perf.playwrightRender` captures
-jsErrors). Do NOT report TBT as "INP (lab)" — label the metric by its name.
+[INP](https://web.dev/articles/inp) covers eligible clicks, taps and keyboard
+interactions throughout a visit, through the next paint. Use the worst latency,
+excluding one worst interaction per 50. Aggregate visit values at p75 for field data.
+Instrument representative interactions in a supported browser for lab INP.
+Report TBT separately. A DOM snapshot or page-error log supplies no timing.
 
 ## LCP pipeline & typical causes
 request → TTFB → resource → render. Bottleneck attribution from waterfall:

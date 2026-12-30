@@ -14,7 +14,7 @@ description: >
 
 Baselines (probe live; never trust these over the project's lockfile):
 **Playwright 1.66.1** · **Vitest 5.1.2** · **axe-core 4.14.1** ·
-**MSW 3.0.13** · **Lighthouse 13.9.1 / @lhci/cli 0.18.0** · Node 22 LTS ·
+**MSW 3.0.13** · **Lighthouse 13.9.1 / @lhci/cli 0.18.0** · local Node 22.x ·
 probed 2026-12-29
 (`references/standards.md`).
 
@@ -116,8 +116,8 @@ NEVER merged into one number.
 2. Every claim cites evidence; no invented scores, no PASS without a run.
 3. Fixes are minimal, in source, root-caused; test-only fixes that hide
    source bugs are banned (except flaky-test quarantine, documented).
-4. Vitest major follows the project's Vite major (`node_modules/vitest`
-   peerDependencies), never a global latest onto an old project.
+4. Check Vitest’s declared Vite peer range against the project version.
+   Check the coverage provider’s Vitest peer separately.
 5. One skill never rewrites another's domain: a11y depth = `accessibility`
    skill, SEO/CV = `seo-performance` skill; this skill owns test
    architecture, E2E, unit/integration, fix-retest, QA reporting.

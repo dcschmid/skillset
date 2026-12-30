@@ -3,7 +3,7 @@
 ```
 game-audio-sound-design (control layer)
  ├─ SKILL.md            router: workflow spine + gates
- ├─ scripts/            executable tools (host Python 3.14 + ffmpeg)
+ ├─ scripts/            executable tools (host Python 3 + ffmpeg)
  │   audio_common.py      shared: gaf resolve, ffprobe/astats facts,
  │                        unique_path (never-overwrite), verdicts
  │   audio_doctor.py      READY|PARTIALLY_READY|NOT_READY report

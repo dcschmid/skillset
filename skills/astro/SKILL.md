@@ -8,7 +8,7 @@ description: >
 
 # Astro Development (universal)
 
-Target baseline: **Astro 7.5.4 stable** (npm `latest`, verified 2026-12-29;
+Target baseline: **Astro 7.5.5 stable** (npm `latest`, verified 2026-12-30;
 7.0 shipped 2026-06-22: Rust compiler, Sätteri Markdown pipeline, Vite 8 +
 Rolldown, route caching stabilized). Baselines rot — the version gate, update
 routine, and per-feature version floors live in `references/versions.md`.

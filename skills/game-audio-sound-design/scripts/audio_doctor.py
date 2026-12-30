@@ -5,7 +5,7 @@ Checks (never installs, never downloads, never mutates the backend):
   1. game-audio-forge install present + config parseable
   2. gaf CLI executable; generator binaries + model dirs (via gaf status)
   3. ffmpeg / ffprobe on PATH
-  4. Python host (3.14: no audioop — analysis is ffmpeg-based by design)
+  4. Python host (3.13+: no audioop — analysis is ffmpeg-based by design)
   5. output dir writable where the skill would write
   6. engine detection (defold game.project / godot project.godot) in cwd
 
@@ -94,7 +94,7 @@ def _checks(project: Path | None, forge_root_arg: str | None) -> list[dict]:
     return checks
 
 
-# audioop is gone in 3.14; record it as host truth, not a failure.
+# audioop is gone since 3.13; record it as host truth, not a failure.
 def _python_host(checks: list[dict]) -> None:
     import sys as _s
     checks.append({"check": "python-host", "status": "OK",

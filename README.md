@@ -961,6 +961,8 @@ python3 skills/accessibility/tests/test_skill.py
 
 ### `seo-performance`
 
+For trusted sites, `node skills/seo-performance/scripts/seo.mjs audit URL --render` compares HTML with a Firefox snapshot at load.
+
 Audit technical SEO, metadata, structured data, and web performance. Distinguish delivered HTML from rendered DOM and lab results from field data.
 
 Profile: Private and Working. Preparation: Provide the URL or project path and affected pages. Use comparable conditions for performance measurements.
@@ -1667,6 +1669,13 @@ collection uses.
 Run these commands from the repository root. They exercise different parts of
 the collection. Passing self-tests does not mean every target application or
 external integration has been tested.
+
+`python3 tools/check_freshness.py` checks selected active baseline declarations
+and known conflicting guidance offline. Add `--online` to compare with npm,
+Node releases, Godot and Defold releases, and MITRE CWE Top 25. Exit 0 means
+the selected checks passed, 1 flags review items, 2 signals incomplete probes.
+It leaves local installations and project pins unchanged. New API semantics
+and advice outside these patterns still need review.
 
 `tools/verify.sh` runs all of the checks below and every skill's own tests. A
 missing tool is reported as SKIP, and a Python test that runs nothing counts as

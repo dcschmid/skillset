@@ -11,8 +11,8 @@ description: >
 
 Baselines (probe at task start, never trust these numbers over live data):
 **React 19.3.1**, **Next.js 16.5.3**, **TypeScript strict**, **React Compiler
-(babel-plugin-react-compiler 1.0.0)**, **Node LTS 22.x** — probed 2026-12-29
-via npm `latest` dist-tags. Next.js ships version-matched docs inside the
+(babel-plugin-react-compiler 1.0.0)**, **Node LTS 26.x** (local 22.x). Check npm
+`latest` for packages and the Node release schedule for LTS. Next.js ships version-matched docs inside the
 install: `node_modules/next/dist/docs/` (~475 files) — they beat the web for
 whatever version the project actually runs, and they beat this skill: its
 references are workflow and decision aids that can lag behind a release.

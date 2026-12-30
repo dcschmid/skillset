@@ -54,7 +54,8 @@ export async function runKeyboard(o: KbOpts): Promise<number> {
   const notes: string[] = [];
 
   try {
-    await page.goto(url, { waitUntil: 'networkidle' });
+    const response = await page.goto(url, { waitUntil: 'load' });
+    if (response && !response.ok()) throw new Error('HTTP ' + response.status());
 
     // 1. forward traversal: hidden-but-focusable + off-viewport + trap heuristic
     const seen = new Map<string, number>();

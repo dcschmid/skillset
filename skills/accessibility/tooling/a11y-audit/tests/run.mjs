@@ -96,6 +96,21 @@ try {
     manual['2.4.11'] === 'AA' && manual['3.3.8'] === 'AA' && manual['3.2.6'] === 'A' && manual['1.2.1'] === 'A', JSON.stringify(manual));
 } catch (e) { ok('report level checks', false, String(e).slice(0, 200)); }
 
+const incompleteOut = join(out, 'incomplete');
+const failed = spawnSync('node', [cli, 'audit', '--url', 'file:///missing-a11y-fixture.html',
+  '--viewport', 'desktop', '--out', incompleteOut], { cwd: root, timeout: 60000 });
+ok('failed navigation blocks the gate', failed.status === 2 &&
+  JSON.parse(readFileSync(join(incompleteOut, 'latest.json'), 'utf8')).gate === 'FAIL');
+
+const badScenario = join(out, 'failed-step.json');
+writeFileSync(badScenario, JSON.stringify({ routes: [{ name: 'fixture', url: 'file://' + fx + '/clean.html',
+  scenarios: [{ name: 'invalid', steps: [{ press: 'NotARealKey' }] }] }] }));
+const stepRun = spawnSync('node', [cli, 'audit', '--config', badScenario,
+  '--viewport', 'desktop', '--out', incompleteOut], { cwd: root, timeout: 60000 });
+const stepReport = JSON.parse(readFileSync(join(incompleteOut, 'latest.json'), 'utf8'));
+ok('failed step blocks the gate', stepRun.status === 2 && stepReport.gate === 'FAIL' &&
+  stepReport.routes.some(route => route.scenario === 'invalid' && route.error?.includes('Scenario step')));
+
 // 7. SR verdict artifact (environment-declared, never fabricated)
 const sr = join(root, 'out', 'sr-verdict.txt');
 const recorded = existsSync(sr) ? readFileSync(sr, 'utf8').split('\n')[0] : 'absent';

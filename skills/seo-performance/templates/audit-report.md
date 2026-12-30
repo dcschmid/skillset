@@ -31,4 +31,4 @@ _captured {{capturedAt}} · framework: {{framework}} ({{rendering}}) · pages: {
 ## Before / After (only when both snapshots exist)
 {{compareTable}}
 
-_Management summaries and scores are lab measurements, not ranking guarantees. INP is a field metric; only CrUX/RUM values are reported._
+_Management summaries and scores are lab measurements, not ranking guarantees. Use CrUX/RUM for field INP. Label instrumented lab interactions separately._

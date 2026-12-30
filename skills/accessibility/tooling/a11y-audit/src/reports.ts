@@ -80,12 +80,12 @@ finding here is NOT a pass.</p>
 
 export function writeJunit(r: AuditResult, path: string): void {
   const cases = r.routes.map((s) => {
-    const fails = s.violations.map((f) =>
+    const fails = s.error !== undefined ? `      <error message="${esc(s.error)}"/>` : s.violations.map((f) =>
       `      <failure message="${esc(f.ruleId)} (${f.level})" type="${esc(f.impact)}">${esc(f.message)} @ ${esc(f.selector)}</failure>`).join('\n');
     return `    <testcase classname="${esc(s.route)}.${esc(s.viewport)}.${esc(s.scenario)}" name="axe" time="0">\n${fails || '      <passed/>'}\n    </testcase>`;
   }).join('\n');
   writeFileSync(path, `<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="a11y-audit (${r.level.toUpperCase()})" tests="${r.routes.length}" failures="${r.summary.violationsAa}">
+<testsuite name="a11y-audit (${r.level.toUpperCase()})" tests="${r.routes.length}" errors="${r.routes.filter(s => s.error !== undefined).length}" failures="${r.summary.violationsAa}">
 ${cases}
 </testsuite>\n`);
 }

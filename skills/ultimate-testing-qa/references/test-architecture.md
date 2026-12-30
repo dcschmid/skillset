@@ -25,7 +25,7 @@ run in milliseconds. E2E count: journeys × happy+error path, not pages.
   mode only when CSS/animation matters.
 - React/Next: TL/react; App-Router server components = integration/unit
   tests of the data functions + Playwright for the rendered page.
-- Coverage: `@vitest/coverage-v8` matching vitest minor; thresholds only as
+- Coverage: `@vitest/coverage-v8` satisfying its Vitest peer range; thresholds only as
   high as current reality, ratchet upward.
 
 ### Playwright
@@ -37,7 +37,7 @@ run in milliseconds. E2E count: journeys × happy+error path, not pages.
 
 ## Greenfield minimal set (only when analyzer says no runner exists)
 
-1. `vitest` (vite-major-matched) + `vitest.config` + `npm run test`.
+1. `vitest` (Vite peer compatible) + `vitest.config` + `npm run test`.
 2. `@playwright/test` + config + `npm run test:e2e` + first journey spec.
 3. `.github/workflows/qa.yml` from `assets/github-actions-qa.yml`.
 4. README lines with the two commands + how to add a test.

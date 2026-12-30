@@ -13,10 +13,18 @@ Working modes: **audit** (evidence), **fix** (safe edits, approval-gated),
 probed at task time, never assumed. Baselines verified 2026-11-14
 (see `references/audit-methodology.md`).
 
+## Audit verdict
+Use FAIL for confirmed breaches of the configured gate. Mark incomplete
+required evidence REVIEW_REQUIRED, including failed browser comparisons.
+Use PASS only for measured checks that meet the gate. No verdict guarantees indexing.
+For trusted URLs use `audit <url> --render` to compare delivered HTML with
+Firefox at load. Verify late content with application-specific assertions.
+
 ## Prime directives
-1. Delivered bytes are truth: check what crawlers receive *before* JS runs;
-   a CSR app "passes" nothing its HTML never contained.
-2. Lab ≠ field: Lighthouse scores are lab data; INP is field-only (CrUX/RUM).
+1. Compare delivered HTML with the rendered DOM. Google can index rendered
+   content. Record rendering gaps and verify actual indexing separately.
+2. Scripted interactions can measure lab INP with suitable instrumentation.
+   Use CrUX/RUM for field p75. Lighthouse page loads alone cannot measure INP.
    Missing data is reported UNAVAILABLE — never estimated, never zeroed.
 3. Fixes target root causes in the project's own stack; no dependency
    sprawl, no framework migrations without approval, no content removal,

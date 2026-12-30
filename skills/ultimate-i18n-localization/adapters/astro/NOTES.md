@@ -1,4 +1,4 @@
-# Astro adapter — native i18n routing (astro 7.5.4 probed 2026-12-29)
+# Astro adapter — native i18n routing (astro 7.5.5 probed 2026-12-30)
 
 Prefer Astro built-ins; no library unless the project needs translation
 tooling beyond routing. Details: references/web-frameworks.md.

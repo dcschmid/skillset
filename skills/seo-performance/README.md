@@ -2,6 +2,11 @@
 
 Audit technical SEO, metadata, structured data, and web performance. Distinguish delivered HTML from rendered DOM and lab results from field data.
 
+Run `node scripts/seo.mjs audit http://localhost:3000 --render` from a project
+with Playwright and Firefox installed. This executes site scripts and samples
+the DOM at load. Verify delayed content separately. Serve directories first.
+An incomplete requested comparison exits 2.
+
 Profile: Private and Working. Preparation: Provide the URL or project path and affected pages. Use comparable conditions for performance measurements.
 
 Expected result: Prioritized findings with evidence, authorized fixes where applicable, and before-and-after checks.

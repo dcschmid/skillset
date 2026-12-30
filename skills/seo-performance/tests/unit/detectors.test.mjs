@@ -18,6 +18,13 @@ ${o.canonical ? `<link rel="canonical" href="${o.canonical}">` : ''}${o.hreflang
 const cfg = { config: { cwv: { ttfbMs: 800 } } };
 
 export default function (t) {
+  t('JS content requires a measured DOM delta', () => {
+    const p = page('https://x.test/', html({}));
+    const gap = () => analyzePages([p], cfg).some(f => f.slug === 'content-js-only');
+    assert.equal(gap(), false);
+    p.visibleAfterRender = { textLength: 1000 };
+    assert.equal(gap(), true);
+  });
   t('clean page yields no metadata/canonical findings', () => {
     const fs = analyzePages([page('https://x.test/', html({ canonical: 'https://x.test/' }))], cfg);
     const bad = fs.filter((f) => ['metadata', 'canonical', 'mobile', 'content'].includes(f.category) && f.category !== 'canonical');

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """audio_common.py — shared plumbing for the game-audio-sound-design skill.
 
-Host baseline (verified on this machine): Python 3.14.8 (audioop REMOVED —
-stdlib-only, no audioop), ffmpeg/ffprobe on PATH, game-audio-forge at
+Check the host with python3 --version. Requires Python 3, ffmpeg/ffprobe on PATH, game-audio-forge at
 ~/dev/github/game-audio-forge. All analysis goes through ffmpeg/ffprobe
 subprocess calls; no third-party Python packages.
 

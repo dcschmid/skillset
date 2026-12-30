@@ -102,12 +102,11 @@ export async function crawl(opts) {
       ttfbMs: res.ttfbMs ?? null, path: (() => { try { return new URL(finalUrl).pathname; } catch { return '/'; } })(),
       internalLinks: [], files: [],
     };
-    page.head.__pre = page.head;
-    page.body = page.body;
-
-    if (render) { try { page.rendered = await render(finalUrl, html); } catch { page.rendered = null; } }
-    const post = page.rendered?.html ? inspectBody(page.rendered.html) : page.body;
-    page.visibleAfterRender = post?.visibleText;
+    if (render) {
+      try { page.rendered = await render(finalUrl); }
+      catch { page.rendered = null; }
+    }
+    page.visibleAfterRender = page.rendered?.html ? inspectBody(page.rendered.html).visibleText : null;
 
     // internal links for BFS + link checks
     const internal = [];

@@ -50,16 +50,15 @@ test('route health: console, exceptions, network', async ({ page }) => {
   page.on('requestfailed', r => defects.push(`net-fail: ${r.url()} ${r.failure()?.errorText}`));
   page.on('response', r => { if (r.status() >= 400) defects.push(`http ${r.status()}: ${r.url()}`); });
 
-  await page.goto('/route-under-test', { waitUntil: 'networkidle' });
+  const response = await page.goto('/route-under-test');
+  await expect(page.locator('main h1')).toBeVisible();
+  expect(response?.ok()).toBe(true);
   expect(defects, defects.join('\n')).toEqual([]);
-  await expect(page.locator('main h1')).toBeVisible(); // content truth
 });
 ```
 
-Hydration note: CSR shells pass HTTP but fail `pageerror`; networkidle +
-element assertions catch that class. SSG: additionally assert the server
-HTML contains content (`page.content()` before JS settles) — delivered-HTML
-truth shared with the seo-performance skill.
+Assert an interactive outcome after hydration. For SSG, inspect `await response.text()`
+after checking for a non-null navigation response. `page.content()` serializes the live DOM.
 
 ## Forms & validation
 

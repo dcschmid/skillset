@@ -14,8 +14,8 @@
 ## Central version config
 
 ```
-BASELINE          = astro 7.5.4 (stable, npm dist-tag "latest")
-BASELINE_PROBE    = 2026-12-29 via `npm view astro version`
+BASELINE          = astro 7.5.5 (stable, npm dist-tag "latest")
+BASELINE_PROBE    = 2026-12-30 via `npm view astro version`
 ASTRO_7_0         = 2026-06-22 (Rust compiler, Sätteri, Vite 8 + Rolldown)
 DOCS              = https://docs.astro.build/ (versioned per release)
 RELEASES          = https://github.com/withastro/astro/releases
@@ -24,6 +24,11 @@ UPGRADE_GUIDES    = https://docs.astro.build/en/upgrade-astro/
 
 Baselines rot. Re-probe at task start; never trust a stored number over
 `npm view astro version` (stable) and the release notes.
+
+[Astro 7.5.5](https://github.com/withastro/astro/releases/tag/astro%407.5.5)
+escapes `<` in dynamic attributes inside iframe/noscript. Test the emitted HTML.
+With `experimental.incrementalBuild`, test a pruned cache against a clean build
+to verify the fallback to the full content bundle.
 
 [Astro 7.5.4](https://github.com/withastro/astro/releases/tag/astro%407.5.4)
 fixes HTML escaping of hydrated island attributes. When upgrading, check server
@@ -108,7 +113,7 @@ Astro's Node.js policy lets the core team raise the minimum Maintenance LTS in a
 **patch** release when a Node security flaw affects Astro. It has happened on
 7.x: 7.4.0 raised the minimum to 22.22.0; 7.4.2 raised it to **22.23.4**. The
 installed package is authoritative: `npm view astro@<version> engines.node`
-(7.5.4 declares `>=22.23.4`) or `node_modules/astro/package.json`. A project
+(7.5.5 declares `>=22.23.4`) or `node_modules/astro/package.json`. A project
 that pins an older Node 22 patch fails the engines check after a routine
 `npm update`; fix the Node install, not the check.
 

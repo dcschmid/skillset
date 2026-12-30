@@ -44,7 +44,7 @@ export function lighthouseRun(url, { cwd = process.cwd(), formFactor = 'mobile',
       metrics: { lcp: a('largest-contentful-paint'), fcp: a('first-contentful-paint'), cls: a('cumulative-layout-shift'),
         tbt: a('total-blocking-time'), speedIndex: a('speed-index'), ttfb: j.audits?.['server-response-time']?.details?.items?.[0]?.responseEnd },
       failedAudits: Object.values(j.audits ?? {}).filter((x) => x.score !== null && x.score < 0.9).map((x) => ({ id: x.id, title: x.title, delta: x.displayValue })).slice(0, 25),
-      note: 'lab metrics; INP not lab-reproducible (field metric) — reported separately' };
+      note: 'lab metrics; page-load audit excludes INP — reported separately' };
   } catch (e) { return { available: false, reason: 'parse: ' + e.message }; }
 }
 
@@ -54,11 +54,12 @@ export async function playwrightRender(url, { cwd = process.cwd() } = {}) {
   catch { try { pw = await import('playwright'); } catch { return { available: false, reason: 'playwright not resolvable' }; } }
   let browser;
   try {
-    browser = await pw.chromium.launch({ args: ['--no-sandbox'] });
+    browser = await pw.firefox.launch();
     const page = await (await browser.newContext({ javaScriptEnabled: true })).newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
-    const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+    const resp = await page.goto(url, { waitUntil: 'load', timeout: 30000 });
+    if (!resp?.ok()) return { available: false, reason: "navigation failed" };
     const html = await page.content();
     return { available: true, html, status: resp?.status() ?? 200, jsErrors: errors };
   } catch (e) { return { available: false, reason: String(e.message) }; }

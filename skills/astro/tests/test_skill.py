@@ -78,7 +78,9 @@ for proj in ("riff-racers", "portfolio-2024", "acme-corp"):
 check("universal:frameworks-optin", "correlation" not in corpus.lower()
       and re.search(r"(only|opt-?in|when|unless)", corpus, re.I) is not None)
 check("universal:no-fixed-hosting", not re.search(r"deploy (only|always) to (netlify|vercel)", corpus, re.I))
-check("baseline:version-gated", "7.5.4" in corpus and "npm view astro version" in corpus)
+baseline = re.search(r"^BASELINE += astro ([\d.]+)", (ROOT / "references/versions.md").read_text(), re.M)
+check("baseline:version-gated", bool(baseline and f"Target baseline: **Astro {baseline[1]} stable" in skill
+                                     and "npm view astro version" in corpus))
 check("baseline:not-frozen-only", "re-probe" in corpus.lower() or "Re-probe" in corpus)
 
 # --- 6. version floors present, truth ladder present ---

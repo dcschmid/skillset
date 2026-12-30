@@ -2,6 +2,16 @@
 
 Central version config. Baselines rot; re-probe at task start.
 
+## Table of contents
+
+- [Central version config](#central-version-config)
+- [Probing (run at task start, per project)](#probing-run-at-task-start-per-project)
+- [Documentation priority (binding)](#documentation-priority-binding)
+- [Feature floors (verify before use on older projects)](#feature-floors-verify-before-use-on-older-projects)
+- [New projects](#new-projects)
+- [Existing projects](#existing-projects)
+- [Update routine for this skill](#update-routine-for-this-skill)
+
 ## Central version config
 
 ```
@@ -9,7 +19,8 @@ REACT             = 19.3.1        (npm dist-tag "latest", probe 2026-12-29)
 NEXT              = 16.5.3        (npm dist-tag "latest", probe 2026-12-29)
 TYPESCRIPT        = 7.1.2         (probe 2026-12-29; native-compiler line)
 REACT_COMPILER    = babel-plugin-react-compiler 1.0.0 (stable)
-NODE_LTS          = 22.x ("Jod"), probe `node -v`
+NODE_LTS          = 26.x ("Lithium"), https://nodejs.org/en/about/previous-releases
+LOCAL_NODE        = 22.x ("Jod"), probe `node -v` and respect project pins
 DOCS_LOCAL        = node_modules/next/dist/docs/   (ships inside the installed next; version-matched)
 DOCS_REACT        = https://react.dev/reference/react  · versions: https://react.dev/versions
 DOCS_NEXT         = https://nextjs.org/docs/app      · guides: /docs/app/guides

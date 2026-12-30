@@ -14,7 +14,7 @@ mix into findings. Re-verify on every skill update; link + version per row.
 | OWASP WSTG | 4.2 | Stable | https://owasp.org/www-project-web-security-testing-guide/ |
 | OWASP Cheat Sheet Series | rolling | Stable (rolling) | https://cheatsheetseries.owasp.org/ |
 | MITRE CWE | rolling | Stable | https://cwe.mitre.org/ |
-| CWE Top 25 | 2025 list | Stable | https://cwe.mitre.org/top25/ |
+| CWE Top 25 | 2026 list | Stable (checked 2026-12-30) | https://cwe.mitre.org/top25/ |
 | NIST SSDF (SP 800-218) | 1.1 | Stable | https://csrc.nist.gov/pubs/sp/800/218/final |
 | CISA KEV Catalog | rolling | Stable (rolling) | https://www.cisa.gov/known-exploited-vulnerabilities-catalog |
 | FIRST EPSS | rolling | Stable (rolling) | https://www.first.org/epss/ |

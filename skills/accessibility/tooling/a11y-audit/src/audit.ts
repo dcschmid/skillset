@@ -68,8 +68,8 @@ async function runSteps(page: Page, steps: StepDef[], repro: string[]): Promise<
       else if (s.waitMs) await page.waitForTimeout(s.waitMs);
       if (s.expect) await page.waitForSelector(envExpand(s.expect), { state: 'visible', timeout: 4000 });
       repro.push(`${i}. ${maskStep(s)}`);
-    } catch (err) {
-      repro.push(`${i}. ${maskStep(s)}  [FAILED: ${errText(err)}]`);
+    } catch {
+      throw new Error(`Scenario step ${i} failed`);
     }
   }
 }
@@ -157,7 +157,8 @@ export async function runAudit(o: AuditOpts): Promise<number> {
       for (const scene of scenes) {
         const repro: string[] = [`open ${route.url}`];
         try {
-          await page.goto(route.url, { waitUntil: 'networkidle', timeout: cfg.timeoutMs ?? 20000 });
+          const response = await page.goto(route.url, { waitUntil: 'load', timeout: cfg.timeoutMs ?? 20000 });
+          if (response && !response.ok()) throw new Error(`HTTP ${response.status()}`);
           if (route.auth && cfg.auth) await runSteps(page, cfg.auth.steps, repro);
           await runSteps(page, scene.steps, repro);
           const r = await axeRun(page, level, route.name, vp, scene.name, repro);
@@ -173,7 +174,7 @@ export async function runAudit(o: AuditOpts): Promise<number> {
           results.push({
             route: route.name, url: route.url, viewport: vp, scenario: scene.name, pass: 0,
             incomplete: [], violations: [], inapplicableCount: 0,
-            notes: ['navigation/analysis failed: ' + errText(err)],
+            error: errText(err), notes: ['navigation/analysis failed: ' + errText(err)],
           });
         }
       }
@@ -200,7 +201,8 @@ export async function runAudit(o: AuditOpts): Promise<number> {
     how: 'Not decidable from DOM alone — verify per WCAG-EM sample with AT/user. See references/audit-methodology.md',
   }));
 
-  const gateFail = autoBlocking.length > 0 || (o.strictAaa && aaaFindings.length > 0);
+  const incomplete = results.filter(r => r.error !== undefined).length;
+  const gateFail = !results.length || incomplete > 0 || autoBlocking.length > 0 || (o.strictAaa && aaaFindings.length > 0);
   const result: AuditResult = {
     tool: 'a11y-audit', toolVersion: '1.0.0', axeVersion: axe.version,
     generatedAt: new Date().toISOString(),
@@ -213,7 +215,7 @@ export async function runAudit(o: AuditOpts): Promise<number> {
     },
     findings, manual: manualList, routes: results,
     gate: gateFail ? 'FAIL' : 'PASS',
-    gateNote: `Automated gate ${gateFail ? 'FAILED' : 'PASSED'} — this is a gate, not a conformance claim. ` +
+    gateNote: `Incomplete scenarios = ${incomplete}/${results.length}. Automated gate ${gateFail ? 'FAILED' : 'PASSED'} — this is a gate, not a conformance claim. ` +
       `${manual} automated "needs review" node(s) + ${manualList.length} criteria need manual verification before any WCAG claim.`,
   };
   const outDir = resolve(o.out);
@@ -231,5 +233,5 @@ export async function runAudit(o: AuditOpts): Promise<number> {
     `a11y audit ${result.gate} · level=${level} · blocking=${autoBlocking.length} ` +
     `· advisory(AAA)=${aaaFindings.length} · manual=${result.summary.needsManualReview} ` +
     `· passes=${passes} · scenarios=${result.summary.scenariosRun}\nreport: ${jsonPath}\n`);
-  return gateFail ? 1 : 0;
+  return incomplete || !results.length ? 2 : gateFail ? 1 : 0;
 }

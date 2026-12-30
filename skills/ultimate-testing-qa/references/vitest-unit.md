@@ -1,7 +1,7 @@
 # Vitest unit & integration (framework-agnostic)
 
 Vitest 5.1.2 baseline; peer `vite ^6.4.0 || ^7 || ^8` — a project on older
-Vite installs the matching Vitest major instead. Config in `vitest.config.*`
+Vite installs a compatible Vitest release instead. Config in `vitest.config.*`
 or the `test` block of `vite.config.*` (existing wins).
 
 ## Zero tests is not a pass

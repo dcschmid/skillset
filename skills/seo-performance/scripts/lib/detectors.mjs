@@ -176,12 +176,12 @@ export function analyzePages(pages, ctx) {
         evidence: `${Math.round((p.transferBytes ?? 0) / 1024)}KB delivered HTML`, cause: 'inline payloads/bloat', fix: 'externalize+compress', effort: 'M', risk: 'low', verify: 'budget pass' }));
 
     // JS-only content suspicion (CSR gap): meaningful text appears only after render
-    if (p.rendered && p.rendered.rendered) {
-      const pre = p.head.__pre?.visibleText, post = p.rendered.visibleText;
+    if (p.visibleAfterRender) {
+      const pre = p.body?.visibleText, post = p.visibleAfterRender;
       if (pre && post && post.textLength > pre.textLength * 2 && post.textLength > 800)
         push(F({ category: 'rendering', slug: 'content-js-only', severity: 'high', urls: [p.url],
           evidence: `pre-render ${pre.textLength}ch vs post-render ${post.textLength}ch`,
-          cause: 'main content generated client-side', fix: 'SSR/SSG the route or pre-render', effort: 'M', risk: 'medium',
+          cause: 'possible client-side content dependency', fix: 'SSR/SSG the route or pre-render', effort: 'M', risk: 'medium',
           verify: 'pre/post text parity for SEO content' }));
     }
   }
