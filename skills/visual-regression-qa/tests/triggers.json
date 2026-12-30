@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Vergleiche die UI-Screenshots mit der freigegebenen Baseline und prüfe Layoutabweichungen an mobilen Breakpoints.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run visual regression QA on responsive screenshots and isolate a shifted checkout button against the approved baseline.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a new brand palette and type scale for a landing page.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the game-ui-ux skill. A menu screenshot looks good. No controller traversal was recorded. Can we approve gamepad focus behavior? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "FOCUS_UNVERIFIED"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

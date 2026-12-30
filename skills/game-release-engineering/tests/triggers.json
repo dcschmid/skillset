@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Prüfe die Release-Freigabe für unser Spiel mit Launcher-Update, Paketprüfung und Rollback auf jeder Zielplattform.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review game release readiness for a packaged build, including upgrade, clean install and rollback evidence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Update the test runner dependency and refresh the lockfile.",
+    "should_trigger": false
+  }
+]

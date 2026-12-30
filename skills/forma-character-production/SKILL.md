@@ -1,26 +1,18 @@
 ---
 name: forma-character-production
 description: >
-  Produces a complete, individual low-poly game driver and their vehicle from an approved master reference sheet:
-  reference analysis, adaptive modelling (Forma for vehicles and technical parts, direct Blender mesh modelling for
-  faces, anatomy, hair, clothing and footwear, hybrids allowed), component gates, character and vehicle rigs, face
-  controls, correctives, seated pose, the 25 standard driving and personality animations, validated GLB exports and a
-  clean self-contained driver folder. Use when asked to build, continue, correct, validate or clean up a racing
-  driver or kart (Riff Racers drivers/NN-name folders), to start the next driver from a name, genre, biography and
-  reference sheet, or to check a driver against the design lock, animation standard or export rules. Not for single
-  props, environments or generic Blender modelling (lowpoly-reference-to-blender), texture or shader audits
-  (game-asset-pipeline-shaders) or Defold integration (defold-development).
+  Produces individual game drivers and vehicles from approved reference sheets. Use for
+  racing drivers, karts, drivers/NN-name folders, design locks, face and hair likeness,
+  Forma or Blender modeling, seated rigs, driving and personality animations, GLB
+  validation and folder cleanup. Excludes generic props and engine integration.
 ---
 
 # Forma character production (workflow V2.0)
 
-Builds one driver + vehicle pair per run, from five inputs to a validated, self-contained folder. V1 was the method of
-the approved Mika Blaze pilot (`drivers/01-mika-blaze/`): Forma first, Blender refinement after. V2.0 (2026-12-05)
-keeps everything after the visual approval unchanged and makes modelling **adaptive**: the method is chosen per
-component (Forma, direct mesh modelling in Blender, or both), because Tex Rivers showed that repeated refinement,
-bevelling and subdivision of primitive-based geometry does not reach the sheet (`references/modeling-strategy.md`).
-Mika is the **quality benchmark, not a template**: every driver gets their own face, body, hair, clothing, palette,
-personality and vehicle from their own sheet.
+Build one driver and vehicle per run. Choose Forma, direct Blender mesh modeling
+or a hybrid per component. Preserve the approved design through rigging, animation
+and export. Use previous work as a quality benchmark only. See
+`references/modeling-strategy.md` for component decisions.
 
 ## When to use / Do not use
 
@@ -39,7 +31,7 @@ production; engine integration. Use the neighbouring skills for those and for de
 | Personality and biography | text or file | yes |
 | Approved master reference sheet | image file | yes, the only visual source of truth |
 | Vehicle name | `kart` | default `kart` |
-| Project | Riff Racers | load `profiles/riff-racers.md` (art direction, adaptive geometry budget, benchmark, conventions) |
+| Optional project | Riffcharged Racing (Riff Racers) | only when explicitly named, load `profiles/riff-racers.md` (art direction, adaptive geometry budget, benchmark, conventions) |
 
 Missing input → ask; never invent a design or a personality.
 
@@ -108,7 +100,7 @@ Every modelling round in steps 4–8: change one named deviation → render at t
   ask the reviewer. Never answer a shape or proportion problem with more bevels or subdivision.
 - **Geometry vs presentation.** Judge geometry under constant neutral light with matched cameras; report light,
   shading or camera changes separately and never as a geometry improvement.
-- **Individual identity.** Never recolour Mika or reuse her silhouette, face outlines, hair construction, palette,
+- **Individual identity.** Never recolour another driver or reuse their silhouette, face outlines, hair construction, palette,
   key poses or vehicle shell as a default. If the new driver reads as a variant of an existing one, stop and ask.
 - **Quality bar.** Visual reference accuracy ≥ 90/100 for the character and for the vehicle, scored separately;
   critical rows (facial identity, anatomy, silhouette; vehicle silhouette and identity) cannot be compensated by
@@ -124,7 +116,7 @@ Every modelling round in steps 4–8: change one named deviation → render at t
   `assets/animation_standard.json` are fixed. The motion, timing, gestures and faces are this driver's own; copying
   another driver's key poses, even re-timed, does not count as adapted.
 - **Adaptive geometry budget.** Triangle counts are measured and reported, not capped: use the geometry that identity,
-  reference accuracy and clean deformation need, selectively and without inflation (`profiles/riff-racers.md`).
+  reference accuracy and clean deformation need, within the active project budget. Report conflicts with identity requirements.
 - **Performance by evidence.** Report measured triangles, vertices, materials, meshes, bones / skins, clip data and
   export sizes at Gate E and G9, with the draw-call consequence; optimise only with evidence and never at the cost of
   the approved look. Defold runtime behaviour stays UNVERIFIED until `scripts/defold_runtime_test.py` (or the game itself) ran it.
@@ -177,7 +169,7 @@ Every script prints usage with `--help` (Blender scripts: header comment) and is
 - `references/animation.md`: standard table, contracts, personality adaptation, authoring method, per-clip numbers
 - `references/export-validation.md`: baking, export, export validation checklist, Defold open points
 - `references/quality-gates.md`: gates G1, A–E, G5–G9, rubrics, scoring rules, review packet, design lock and regressions
-- `references/known-problems.md`: problems of Mika, Daniel and Tex and the fixes that held
+- `references/known-problems.md`: diagnosed modeling issues and verified fixes
 - `references/directory-standard.md`: final folder layout, work area, cleanup and preservation
 - `assets/animation_standard.json`: the 25 clips (machine-readable); `assets/driver_brief_template.md`: the brief
 - `profiles/riff-racers.md`: art direction, adaptive geometry budget, roster and benchmark, conventions

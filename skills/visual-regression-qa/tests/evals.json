@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the visual-regression-qa skill. The baseline uses DPR 1 and the new capture DPR 2. Can we approve the visual change? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "CAPTURE_MISMATCH"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

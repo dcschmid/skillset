@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the architecture-review skill. Only an intended architecture diagram exists. Can we certify that runtime dependencies obey it? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "RUNTIME_EDGES_UNKNOWN"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Prüfe die Plattformkompatibilität zwischen Linux und Windows auf Dateinamenkonflikte und Probleme beim nativen Start.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit OS portability for case collisions, Windows filenames and native launch coverage.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare responsive screenshots in Firefox at two viewport widths.",
+    "should_trigger": false
+  }
+]

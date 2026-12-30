@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Prüfe HUD-Lesbarkeit und Controller-Navigation im Pausenmenü, besonders Fokusfallen nach dem Schließen eines Dialogs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit gamepad focus traps in the pause menu and HUD readability during combat.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit an HTML checkout form for keyboard accessibility.",
+    "should_trigger": false
+  }
+]

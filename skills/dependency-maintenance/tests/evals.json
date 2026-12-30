@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the dependency-maintenance skill. The workspace pins Node 22. The only candidate requires Node 24 or newer. Can we approve the update now? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "RUNTIME_BLOCKED"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

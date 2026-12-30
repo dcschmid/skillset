@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the game-performance-profiling skill. Only the average of 42 FPS is available. Is GPU saturation proven? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "BOTTLENECK_UNVERIFIED"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

@@ -5,7 +5,7 @@ a workflow for a particular job: what to inspect first, how to proceed, and how
 to verify the result. Name the skill and describe your goal; the agent works in
 your current project using its rules and tools.
 
-The collection contains **31 skills** covering web development, backends, games,
+The collection contains **45 skills** covering web development, backends, games,
 design, security, testing, and writing. These guides are for people. Each
 `SKILL.md` contains the binding agent instructions.
 
@@ -48,7 +48,21 @@ subsequent task.
 | Investigate SEO or loading performance | `seo-performance` |
 | Develop a visual identity, maintain tokens, or implement Figma requirements | `design-authenticity`, `design-system-ui`, `figma-source-of-truth` |
 | Produce and validate Defold pixel art | `brimframe-pixel-art-animation-factory` |
-| Build gameplay | `godot` or `defold-development` |
+| Diagnose NPC decisions and recovery | `game-ai-behavior` |
+| Design and review 2D and 3D levels, navigation, pacing and encounters | `game-level-design` |
+| Verify gamepad focus and HUD readability | `game-ui-ux` |
+| Check packaged builds, updates and rollback evidence | `game-release-engineering` |
+| Review module boundaries and dependency cycles | `architecture-review` |
+| Check filesystem portability and native platform evidence | `cross-platform-compatibility` |
+| Isolate intermittent failures and verify a causal fix | `systematic-debugging` |
+| Tune controller response, camera lag and hit timing | `game-feel-polish` |
+| Verify gameplay journeys, recovery and replay checkpoints | `game-qa-playtesting` |
+| Compare reward economies and difficulty curves | `game-design-balancing` |
+| Measure frame pacing and investigate game bottlenecks | `game-performance-profiling` |
+| Compare responsive UI screenshots to approved captures | `visual-regression-qa` |
+| Check visual consistency across a family of game assets | `art-direction-consistency` |
+| Review dependency upgrades and runtime constraints | `dependency-maintenance` |
+| Implement gameplay | Use the project runtime. Choose `godot` or `defold-development` only when applicable. |
 | Work on 3D assets, textures, or audio | `lowpoly-reference-to-blender`, `game-asset-pipeline-shaders`, `game-audio-sound-design` |
 | Produce a rigged, animated racing driver and kart from a reference sheet | `forma-character-production` |
 | Review, simplify, or harden code | `ultimate-code-review`, `ultimate-code-quality-refactoring`, `lean-engineering`, `ultimate-security-hardening` |
@@ -68,7 +82,8 @@ Edits here become visible through those links. Keep the checkout in place
 while using the installation.
 
 Routing is defined in [tools/profile-map.tsv](tools/profile-map.tsv). Skills
-without an entry default to both profiles.
+without an entry default to both profiles. A local `.disabled-skills` file can
+exclude individual entries from installation. Catalog counts include those entries.
 
 | Scope | Persistent target directories |
 |---|---|
@@ -95,7 +110,7 @@ Persistent Codex and OMP roots are unaffected. `--claude` accepts no extra skill
 names and synchronizes the entire profile. Foreign files and links are left
 alone; the installer reports conflicts.
 
-Private includes game development, Astro, `design-authenticity`, and
+Private includes game development, art direction, Astro, `design-authenticity`, and
 `design-system-ui`. Working includes `react-nextjs` and `figma-source-of-truth`.
 All remaining skills support both profiles. OMP uses its native profile roots
 and its own credentials. OMP work stays in OMP and is not routed to Codex or Claude.
@@ -182,6 +197,20 @@ to your target project still need that project's own verification.
 
 | Skill | Purpose | Profile |
 |---|---|---|
+| [game-ai-behavior](#game-ai-behavior) | Diagnose NPC decisions and recovery | private |
+| [game-level-design](#game-level-design) | Design and review 2D and 3D levels, navigation, pacing and encounters | private |
+| [game-ui-ux](#game-ui-ux) | Verify gamepad focus and HUD readability | private |
+| [game-release-engineering](#game-release-engineering) | Check packaged builds, updates and rollback evidence | private |
+| [architecture-review](#architecture-review) | Review module boundaries and dependency cycles | both |
+| [cross-platform-compatibility](#cross-platform-compatibility) | Check filesystem portability and native platform evidence | both |
+| [systematic-debugging](#systematic-debugging) | Isolate intermittent failures and verify a causal fix | both |
+| [game-feel-polish](#game-feel-polish) | Tune controller response, camera lag and hit timing | private |
+| [game-qa-playtesting](#game-qa-playtesting) | Verify gameplay journeys, recovery and replay checkpoints | private |
+| [game-design-balancing](#game-design-balancing) | Compare reward economies and difficulty curves | private |
+| [game-performance-profiling](#game-performance-profiling) | Measure frame pacing and investigate game bottlenecks | private |
+| [visual-regression-qa](#visual-regression-qa) | Compare responsive UI screenshots to approved captures | both |
+| [art-direction-consistency](#art-direction-consistency) | Check visual consistency across a family of game assets | private |
+| [dependency-maintenance](#dependency-maintenance) | Review dependency upgrades and runtime constraints | both |
 | [lowpoly-reference-to-blender](#lowpoly-reference-to-blender) | Build 3D assets from reference images | private |
 | [forma-character-production](#forma-character-production) | Produce a game driver and vehicle from a reference sheet | private |
 | [brimframe-pixel-art-animation-factory](#brimframe-pixel-art-animation-factory) | Produce and validate Defold pixel art | private |
@@ -213,6 +242,132 @@ to your target project still need that project's own verification.
 | [story-writing](#story-writing) | Plan, draft and review fiction and novels | both |
 | [article-writing](#article-writing) | Research, fact-check and publish editorial and music articles | both |
 | [skill-orchestrator](#skill-orchestrator) | Inspect the collection and route tasks | both |
+
+### `game-ai-behavior`
+
+Diagnose NPC decisions and recovery.
+
+> Use the game-ai-behavior skill. Investigate a guard switching repeatedly between patrol and search after losing sight of the player.
+
+[Usage, inputs and client examples](skills/game-ai-behavior/README.md) ·
+`python3 skills/game-ai-behavior/scripts/check.py --help` · `tools/verify.sh game-ai-behavior`
+
+### `game-level-design`
+
+Design and review 2D and 3D levels, navigation, pacing and encounters.
+
+> Use the game-level-design skill. Design a dungeon with branching paths and a return to the hub. Show how players learn the central puzzle and recover from a wrong turn.
+
+[Usage, inputs and client examples](skills/game-level-design/README.md) ·
+`python3 skills/game-level-design/scripts/check.py --help` · `tools/verify.sh game-level-design`
+
+### `game-ui-ux`
+
+Verify gamepad focus and HUD readability.
+
+> Use the game-ui-ux skill. Audit gamepad focus traps in the pause menu and HUD readability during combat.
+
+[Usage, inputs and client examples](skills/game-ui-ux/README.md) ·
+`python3 skills/game-ui-ux/scripts/check.py --help` · `tools/verify.sh game-ui-ux`
+
+### `game-release-engineering`
+
+Check packaged builds, updates and rollback evidence.
+
+> Use the game-release-engineering skill. Review game release readiness for a packaged build, including upgrade, clean install and rollback evidence.
+
+[Usage, inputs and client examples](skills/game-release-engineering/README.md) ·
+`python3 skills/game-release-engineering/scripts/check.py --help` · `tools/verify.sh game-release-engineering`
+
+### `architecture-review`
+
+Review module boundaries and dependency cycles.
+
+> Use the architecture-review skill. Review module boundaries and dependency cycles before splitting the persistence layer.
+
+[Usage, inputs and client examples](skills/architecture-review/README.md) ·
+`python3 skills/architecture-review/scripts/check.py --help` · `tools/verify.sh architecture-review`
+
+### `cross-platform-compatibility`
+
+Check filesystem portability and native platform evidence.
+
+> Use the cross-platform-compatibility skill. Audit OS portability for case collisions, Windows filenames and native launch coverage.
+
+[Usage, inputs and client examples](skills/cross-platform-compatibility/README.md) ·
+`python3 skills/cross-platform-compatibility/scripts/check.py --help` · `tools/verify.sh cross-platform-compatibility`
+
+### `systematic-debugging`
+
+Isolate intermittent failures and verify a causal fix. Available in both profiles.
+
+> Use the systematic-debugging skill. Isolate the root cause of intermittent duplicate saves with a minimal reproducer and a controlled regression test.
+
+[Usage, inputs and client examples](skills/systematic-debugging/README.md) ·
+`python3 skills/systematic-debugging/scripts/check.py --help` · `tools/verify.sh systematic-debugging`
+
+### `game-feel-polish`
+
+Tune controller response, camera lag and hit timing. Available in the private profile.
+
+> Use the game-feel-polish skill. Tune jump buffering and landing feedback using paired input trials.
+
+[Usage, inputs and client examples](skills/game-feel-polish/README.md) ·
+`python3 skills/game-feel-polish/scripts/check.py --help` · `tools/verify.sh game-feel-polish`
+
+### `game-qa-playtesting`
+
+Verify gameplay journeys, recovery and replay checkpoints. Available in the private profile.
+
+> Use the game-qa-playtesting skill. Design a gameplay playtest with a scripted replay, save reload and recovery checkpoints after controller disconnect.
+
+[Usage, inputs and client examples](skills/game-qa-playtesting/README.md) ·
+`python3 skills/game-qa-playtesting/scripts/check.py --help` · `tools/verify.sh game-qa-playtesting`
+
+### `game-design-balancing`
+
+Compare reward economies and difficulty curves. Available in the private profile.
+
+> Use the game-design-balancing skill. Balance the game reward economy and progression curve for novice and expert cohorts, including failed attempts.
+
+[Usage, inputs and client examples](skills/game-design-balancing/README.md) ·
+`python3 skills/game-design-balancing/scripts/check.py --help` · `tools/verify.sh game-design-balancing`
+
+### `game-performance-profiling`
+
+Measure frame pacing and investigate game bottlenecks. Available in the private profile.
+
+> Use the game-performance-profiling skill. Profile frame pacing during a large enemy wave in a Rust game and isolate CPU and GPU costs.
+
+[Usage, inputs and client examples](skills/game-performance-profiling/README.md) ·
+`python3 skills/game-performance-profiling/scripts/check.py --help` · `tools/verify.sh game-performance-profiling`
+
+### `visual-regression-qa`
+
+Compare responsive UI screenshots to approved captures. Available in both profiles.
+
+> Use the visual-regression-qa skill. Run visual regression QA on responsive screenshots and isolate a shifted checkout button against the approved baseline.
+
+[Usage, inputs and client examples](skills/visual-regression-qa/README.md) ·
+`python3 skills/visual-regression-qa/scripts/check.py --help` · `tools/verify.sh visual-regression-qa`
+
+### `art-direction-consistency`
+
+Check visual consistency across a family of game assets. Available in the private profile.
+
+> Use the art-direction-consistency skill. Audit art direction consistency across game characters and props against approved concept art at gameplay scale.
+
+[Usage, inputs and client examples](skills/art-direction-consistency/README.md) ·
+`python3 skills/art-direction-consistency/scripts/check.py --help` · `tools/verify.sh art-direction-consistency`
+
+### `dependency-maintenance`
+
+Review dependency upgrades and runtime constraints. Available in both profiles.
+
+> Use the dependency-maintenance skill. Plan safe dependency upgrades across a workspace, checking lockfile drift, runtime floors and peer ranges.
+
+[Usage, inputs and client examples](skills/dependency-maintenance/README.md) ·
+`python3 skills/dependency-maintenance/scripts/check.py --help` · `tools/verify.sh dependency-maintenance`
 
 ### `lowpoly-reference-to-blender`
 
@@ -1666,13 +1821,22 @@ collection uses.
 
 ## Validate and maintain the collection
 
+[Consolidation and selection checks](docs/consolidation-2026-12-30.md) ·
+[45-skill catalog evaluation](docs/specialist-45-evals-2026-12-30.md) ·
+[Live evaluation of the eight specialist skills](docs/specialist-evals-2026-12-30.md)
+
 Run these commands from the repository root. They exercise different parts of
 the collection. Passing self-tests does not mean every target application or
 external integration has been tested.
 
 `python3 tools/check_freshness.py` checks selected active baseline declarations
-and known conflicting guidance offline. Add `--online` to compare with npm,
-Node releases, Godot and Defold releases, and MITRE CWE Top 25. Exit 0 means
+and known conflicting guidance offline. Add `--projects ..` when sibling project
+checkouts are available to check the file paths listed under Local inputs in
+project profiles. This checks presence only, without executing project code. Add `--online` to compare with npm,
+Node releases, Godot and Defold releases, and MITRE CWE Top 25. Online checks
+also compare declared Astro Node requirements, Vitest Vite peer ranges and
+coverage provider requirements against metadata for the documented versions.
+These comparisons detect metadata drift. Project lockfiles still need separate testing. Exit 0 means
 the selected checks passed, 1 flags review items, 2 signals incomplete probes.
 It leaves local installations and project pins unchanged. New API semantics
 and advice outside these patterns still need review.

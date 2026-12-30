@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the game-design-balancing skill. An unlock still costs 20 coins. Each run earns 4 and spends 6, with no other modeled sources. Other progression paths were not tested. Can we approve the economy? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "NO_FINITE_UNLOCK"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

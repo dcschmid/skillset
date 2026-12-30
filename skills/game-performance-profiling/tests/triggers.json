@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Untersuche FPS-Einbrüche im Spiel mit Framezeitprofilen und grenze CPU, GPU und Shader-Ruckler ein.",
+    "should_trigger": true
+  },
+  {
+    "query": "Profile game frame pacing and isolate GPU versus CPU bottlenecks from repeatable race captures.",
+    "should_trigger": true
+  },
+  {
+    "query": "Optimize the Lighthouse score of the studio homepage.",
+    "should_trigger": false
+  },
+  {
+    "query": "Profile frame pacing in our Rust game during large waves of enemies. Separate CPU simulation cost from GPU particle effects.",
+    "should_trigger": true
+  }
+]

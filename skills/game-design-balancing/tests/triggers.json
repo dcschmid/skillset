@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Prüfe das Balancing der Belohnungen, die Schwierigkeitskurve und die Zeit bis zur ersten Freischaltung für Anfänger.",
+    "should_trigger": true
+  },
+  {
+    "query": "Balance the game reward economy and progression curve for novice and expert cohorts, including failed attempts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fix a currency label wrapping in a narrow mobile layout.",
+    "should_trigger": false
+  },
+  {
+    "query": "Vergleiche die Schwierigkeitskurve unserer Dungeon-Begegnungen anhand von Überlebenszeit und Fehlversuchen. Es gibt keine Währung.",
+    "should_trigger": true
+  }
+]

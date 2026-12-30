@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_freshness import check
+from check_freshness import check, check_profiles, check_compatibility
 
 
 class FreshnessTests(unittest.TestCase):
@@ -31,6 +31,33 @@ class FreshnessTests(unittest.TestCase):
         for text in ("Active 7.5.4", "", "Active 7.5.5\nActive 7.5.5"):
             self.adapter.write_text(text)
             self.assertEqual(self.result(), 1)
+
+    def test_compatibility_metadata(self):
+        rules = [("package", "engines", "node", "adapter.md", r"^Active ([\d.]+) (.+)$")]
+        def probe(url):
+            self.assertEqual(url, "https://registry.npmjs.org/package/7.5.5")
+            return '{"engines":{"node":"^22 || ^24"}}'
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(check_compatibility(self.root, False, probe, rules), 1)
+            self.adapter.write_text(r"Active 7.5.5 ^22 \|\| ^24")
+            self.assertEqual(check_compatibility(self.root, True, probe, rules), 0)
+            self.assertEqual(check_compatibility(self.root, True, lambda _: "{}", rules), 2)
+            self.adapter.write_text("Active 7.5.5 ^22")
+            self.assertEqual(check_compatibility(self.root, True, probe, rules), 1)
+
+    def test_project_inputs(self):
+        profile = self.root / "example/profiles/app.md"
+        profile.parent.mkdir(parents=True)
+        profile.write_text("# Example\nLocal inputs\n\n- `manifest`\n")
+        project = self.root / "app"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(check_profiles(self.root, self.root), 2)
+            project.mkdir()
+            self.assertEqual(check_profiles(self.root, self.root), 1)
+            (project / "manifest").touch()
+            self.assertEqual(check_profiles(self.root, self.root), 0)
+            profile.write_text("X\nLocal inputs\n- `../adapter.md`\n")
+            self.assertEqual(check_profiles(self.root, self.root), 1)
 
     def test_advice(self):
         self.skill.write_text("Active 7.5.5\nINP is field-only")

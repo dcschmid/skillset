@@ -18,8 +18,8 @@ from .dependencies import Graph
 TECH_SKILL_MAP = {
     "astro": "astro",
     "react": "react-nextjs", "next.js": "react-nextjs", "nextjs": "react-nextjs",
-    "godot": "godot",
-    "defold": "defold-development", "lua": "defold-development",
+    "godot": "godot", ".tscn": "godot", ".tres": "godot",
+    "defold": "defold-development", "game.project": "defold-development",
     "blender": "lowpoly-reference-to-blender", "glb": "lowpoly-reference-to-blender",
     "low-poly": "lowpoly-reference-to-blender", "lowpoly": "lowpoly-reference-to-blender",
     "voxel": None,  # engine decides; both game skills own voxel
@@ -68,10 +68,32 @@ DOMAIN_TOKENS = {
                        "texture compression", "colour space", "color space"),
     # one driver + vehicle pair from a reference sheet (Riff Racers pipeline);
     # a plain "kart" or "character" stays with the generic 3D asset skill
-    "character-production": ("riff racers", "racing driver", "driver and kart",
+    "character-production": ("racing driver", "driver and kart",
                              "driver and their kart", "driver + kart",
                              "design lock", "seated pose", "driving animation",
-                             "personality animation", "drivers/", "fahrer"),
+                             "personality animation", "drivers/", "fahrer und kart"),
+}
+SPECIALIST_TERMS = {
+    "game-audio-sound-design": ("game audio mixer", "adaptive music system", "game's audio files",
+                                "sfx and voice volume", "geräusche und musik getrennt",
+                                "game audio settings", "spielaudio", "soundeffekte im spiel"),
+    "game-ai-behavior": ('npc decision', 'npc behavior', 'npc behaviour', 'npc-verhalten', 'gegner-ki', 'überholverhalten', 'enemy behavior', 'enemy behaviour', 'opponent ai'),
+    "game-level-design": ('level design', 'leveldesign', 'level layout', 'levelaufbau',
+                          'dungeon layout', 'dungeon-layout', 'puzzle room', 'rätselraum',
+                          'combat arena', 'kampfarena', 'platformer level', 'plattformer-level',
+                          'spielerführung', 'raumaufbau im spiel', 'streckenführung', 'rennstrecke', 'racing line', 'flight corridor'),
+    "game-ui-ux": ('hud readability', 'hud-lesbarkeit', 'controller-navigation', 'gamepad focus', 'spielmenü', 'game hud'),
+    "game-release-engineering": ('game release', 'game packaging', 'spielveröffentlichung', 'release-freigabe für unser spiel', 'spiel-release'),
+    "architecture-review": ('architecture review', 'architecture decisions', 'architekturreview', 'modulgrenzen', 'module boundaries', 'dependency cycles', 'abhängigkeitszyklen'),
+    "cross-platform-compatibility": ('plattformkompatibilität', 'os portability', 'windows-pfade', 'native launch coverage', 'cross-platform compatibility'),
+    "systematic-debugging": ('root cause', 'minimal repro', 'ursache eingrenzen', 'fehlersuche', 'ursachenanalyse', 'sporadisch ab'),
+    "game-feel-polish": ('game feel', 'jump timing', 'spielgefühl', 'schwammige steuerung', 'camera lag', 'floaty steering'),
+    "game-qa-playtesting": ('spieltest', 'gameplay playtest', 'scripted replay', 'gameplay regression'),
+    "game-design-balancing": ('game balance', 'encounter balance', 'balancing der belohnungen', 'schwierigkeitskurve', 'reward economy', 'progression curve', 'game balancing'),
+    "game-performance-profiling": ('frame pacing', 'frame times', 'framezeit', 'fps-einbr', 'game performance', 'gpu frame time', 'game frame time'),
+    "visual-regression-qa": ('visual regression', 'layoutabweichung', 'screenshot-vergleich', 'pixel diff'),
+    "art-direction-consistency": ('art direction', 'stiltreue', 'stilbrüche', 'stilbruch', 'cross-asset consistency'),
+    "dependency-maintenance": ('dependency upgrades', 'dependency updates', 'paketupdates', 'abhängigkeiten aktualisieren', 'lockfile drift'),
 }
 GAME_DOMAIN = ("game", "spiel", "level", "gameplay", "player", "npc",
                "tilemap", "genre", "platformer", "rpg", "shooter")
@@ -84,6 +106,27 @@ EXCLUSIVE_GROUPS = [
     {"godot", "defold-development"},
     {"astro", "react-nextjs"},
 ]
+
+# These order tasks already selected. They never add an unrelated skill.
+HANDOFFS = (
+    ("game-audio-sound-design", "game-qa-playtesting"),
+    ("architecture-review", "dependency-maintenance"),
+    ("game-level-design", "game-ai-behavior"),
+    ("systematic-debugging", "game-performance-profiling"),
+    ("game-performance-profiling", "game-feel-polish"),
+    ("game-asset-pipeline-shaders", "art-direction-consistency"),
+    ("game-design-balancing", "game-qa-playtesting"),
+    ("game-level-design", "game-qa-playtesting"),
+    ("game-ai-behavior", "game-qa-playtesting"),
+    ("game-ui-ux", "game-qa-playtesting"),
+    ("game-feel-polish", "game-qa-playtesting"),
+    ("game-qa-playtesting", "game-release-engineering"),
+    ("cross-platform-compatibility", "game-release-engineering"),
+    ("game-performance-profiling", "game-release-engineering"),
+    ("astro", "visual-regression-qa"),
+    ("react-nextjs", "visual-regression-qa"),
+)
+
 
 BASE_SCORE = 10
 
@@ -133,9 +176,14 @@ NARRATIVE_CHECK = re.compile(r"\b(?:kontinuität|continuity)\b", re.I)
 
 def detect(task: str) -> tuple[list[str], list[str]]:
     low = task.lower()
-    tech = sorted({t for t in TECH_SKILL_MAP if t in low and TECH_SKILL_MAP[t]})
+    tech = sorted(t for t, sid in TECH_SKILL_MAP.items()
+                  if sid and (re.search(r"\b" + t + r"\b", low)
+                              if t == "react" else t in low))
     domains = sorted({d for d, toks in DOMAIN_TOKENS.items()
                       if any(t in low for t in toks)})
+    if (re.search(r"\b(driver|fahrer)\b", low)
+            and re.search(r"reference sheet|referenzblatt|rigging|kart model|fahrermodell", low)):
+        domains.append("character-production")
     # "design lock" is a production gate, not a request for visual design
     if "design" in domains and not any(
             t in low.replace("design lock", "") for t in DOMAIN_TOKENS["design"]):
@@ -152,7 +200,7 @@ def detect(task: str) -> tuple[list[str], list[str]]:
             domains.append("writing")
     if any(t in low for t in GAME_DOMAIN):
         domains.append("game")
-    if any(t in low for t in WEB_DOMAIN):
+    if any(t in low for t in WEB_DOMAIN if t != "spa") or re.search(r"\bspa\b", low):
         domains.append("web")
     return tech, sorted(set(domains))
 
@@ -172,6 +220,12 @@ def route(task: str, catalog: dict, graph: Graph,
         scores[sid] = scores.get(sid, 0) + pts
         reasons.setdefault(sid, []).append(why)
 
+    for sid, terms in SPECIALIST_TERMS.items():
+        match = next((term for term in terms if term in low), None)
+        if match:
+            add(sid, BASE_SCORE + 25, f"specialist task '{match}'")
+
+    game_specialist = any(s.startswith("game-") for s in scores)
     for t in tech:
         sid = TECH_SKILL_MAP.get(t)
         if sid:
@@ -182,16 +236,16 @@ def route(task: str, catalog: dict, graph: Graph,
     asset_context = bool({"asset3d", "character-production", "game"} & set(domains))
     for d in domains:
         for sid in DOMAIN_SKILLS.get(d, []):
+            if d == "testing" and game_specialist and not web_context and not re.search(
+                    r"\b(playwright|vitest|web test)\b", low):
+                continue
             if d in ("seo", "performance-web") and not web_context:
                 continue  # web perf/seo skills must not hijack game tasks
-            if d in ("design", "ui") and asset_context and not web_context:
-                rejected.append((sid, "visual words in a 3D asset task; "
+            if d in ("design", "ui") and (asset_context or game_specialist) and not web_context:
+                rejected.append((sid, "visual words in a game or asset task; "
                                       "web/UI design skill does not apply"))
                 continue
             add(sid, BASE_SCORE + 5, f"domain '{d}' detected")
-        if d == "game":
-            for sid in ("godot", "defold-development"):
-                add(sid, BASE_SCORE, f"game domain (engine undecided)")
         if d == "web":
             for sid in ("astro", "react-nextjs"):
                 add(sid, BASE_SCORE, "web domain (framework undecided)")
@@ -256,7 +310,7 @@ def route(task: str, catalog: dict, graph: Graph,
     role_rank = {"primary": 0, "support": 1, "gate": 2, "dependency": 1}
     order_names = [c.skill for c in sorted(
         selected, key=lambda c: (role_rank.get(c.role, 3), -c.score))]
-    plan.order = graph.topo_order(order_names)
+    plan.order = graph.topo_order(order_names, HANDOFFS)
     gates = []
     if "ultimate-testing-qa" in need or any("testing" in d for d in domains):
         gates.append("functional test gate (testing skill or project runner)")
@@ -266,6 +320,8 @@ def route(task: str, catalog: dict, graph: Graph,
         gates.append("security gate: findings confirmed before fix, re-scan after")
     if "seo-performance" in need:
         gates.append("perf gate: lab vs field separated, before/after measured")
+    if not selected and re.search(r"\b(gameplay|runtime|engine|rust|bevy|unity|unreal)\b", low):
+        gates.append("Inspect the project runtime and use its own build and test commands")
     plan.quality_gates = gates
     plan.expected_results = [
         f"{c.skill}: {c.role} contribution ({'implements' if c.role == 'primary' else 'supports' if c.role == 'support' else 'gates'} the task)"

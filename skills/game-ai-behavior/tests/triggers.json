@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Die Gegner-KI wechselt ständig zwischen Verfolgen und Ausweichen. Analysiere die Zustandswechsel und plane einen Gegenversuch.",
+    "should_trigger": true
+  },
+  {
+    "query": "Diagnose NPC decision oscillation and recovery when an overtaking maneuver gets blocked.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tune steering dead zones for the human player without changing opponents.",
+    "should_trigger": false
+  },
+  {
+    "query": "A stealth guard keeps switching between patrol and search after losing sight of the player. Diagnose NPC decisions and propose recovery tests.",
+    "should_trigger": true
+  }
+]

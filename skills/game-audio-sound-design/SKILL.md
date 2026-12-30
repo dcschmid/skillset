@@ -46,7 +46,7 @@ stays `NOT_TESTED`; creative quality → `AUDIO_REVIEW_REQUIRED` always.
    measured facts in references/game-audio-forge.md). Processing = ffmpeg
    ops (`scripts/audio_process.py`). Engine integration = verified APIs of
    the installed version only (`scripts/engine_defold.py`,
-   `scripts/engine_godot.py`) — never invent an API.
+   `scripts/engine_godot.py`). For other runtimes inspect the actual mixer, event mapping and dependency versions. Validate playback and device recovery in that runtime.
 5. **Gate** — `audio_audit.py` (asset+engine findings), `audio_validate.py`
    (profile QA: PASS|WARNING|FAIL|NOT_TESTED — untested never PASS),
    measurements before/after every change. Manual listening is a separate,

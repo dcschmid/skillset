@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Prüfe die Streckenführung der Rennstrecke auf Sackgassen, übersprungene Pflichtpunkte und zu spät sichtbare Abzweigungen.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the racing line and level layout for shortcut bypasses, trapped branches and readable junctions.",
+    "should_trigger": true
+  },
+  {
+    "query": "Reduce draw calls on the track without changing geometry or routes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Entwirf ein 2D-Plattformer-Level mit einer sicheren Lernzone für Wandsprünge, optionalen Wegen und einem Rückweg zum Hub.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a dungeon layout with two exits, a key puzzle and a shortcut back to the hub. Show how to avoid softlocks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Prüfe die Spielerführung einer offenen Spielwelt mit Landmarken und mehreren Einstiegen.",
+    "should_trigger": true
+  },
+  {
+    "query": "Block out a combat arena with cover, flanking routes and safe spawns for both teams.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the history of the ruined temple and its former rulers. Leave gameplay and map layout alone.",
+    "should_trigger": false
+  }
+]

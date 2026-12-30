@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Plane einen Gameplay-Spieltest vom Rennstart über Boxenstopp bis Neustart und prüfe die Zustandsübergänge per Replay.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a gameplay playtest with a scripted replay, save reload and recovery checkpoints after controller disconnect.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a unit test for parsing a duration string in a web API.",
+    "should_trigger": false
+  }
+]

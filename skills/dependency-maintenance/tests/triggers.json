@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Welche Abhängigkeiten können wir aktualisieren? Prüfe Paketupdates, Peer-Konflikte und Lockfile vor der Migration.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan safe dependency upgrades across a workspace, checking lockfile drift, runtime floors and peer ranges.",
+    "should_trigger": true
+  },
+  {
+    "query": "Simplify a deeply nested function without changing packages.",
+    "should_trigger": false
+  }
+]

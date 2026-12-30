@@ -1,13 +1,10 @@
 ---
 name: defold-development
 description: >
-  Develops games with the Defold engine in any genre and art style. Use for any task in a
-  Defold project or any Defold question: Lua scripts and lifecycle, game objects,
-  collections, factories and proxies, sprites, tilemaps, cameras, GUI and fonts, physics,
-  shaders and materials, glTF import, local multiplayer and split-screen, audio,
-  profiling, bob.jar builds for desktop, HTML5 and mobile, debugging and automated tests.
-  Engine claims are version-gated against the current stable release; unverified items are
-  marked, never invented.
+  Develops and debugs Defold games in any genre. Use for game.project, Lua lifecycle,
+  collections, factories, proxies, sprites, GUI, physics, materials, audio, glTF,
+  multiplayer, profiling, bob.jar builds and tests. Verify engine APIs against the project
+  version.
 ---
 
 # Defold Game Development (universal)
@@ -113,8 +110,7 @@ Never collapse levels. Never report invented results.
 ## Project Profiles (opt-in overlays, never defaults)
 
 Load `project-profiles/<name>.md` **only** when the invocation names that
-project. `riff-racers.md` is one optional profile (racing, karts, rewind,
-split-screen); `*.example.md` files are templates. Racing/voxel/inventory
+project. Riffcharged Racing and Riff Racers both select `riff-racers.md`; `*.example.md` files are templates. Racing/voxel/inventory
 systems NEVER leak from profiles into unrelated projects.
 
 ## Binding Rules

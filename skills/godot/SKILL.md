@@ -1,13 +1,9 @@
 ---
 name: godot
 description: >
-  Develops games with the Godot Engine in any genre and art style. Use for any task in a
-  Godot project (.tscn, .tres, .gd, project.godot) or any Godot question: scenes and
-  nodes, GDScript and C#, gameplay systems such as movement, state machines, AI, save
-  games and input, physics (Jolt), navigation, animation, shaders, UI, audio, multiplayer,
-  tilemaps, headless CI and testing, export to desktop, web and mobile, glTF and Blender
-  intake. Engine claims are version-gated against the current stable release; unverified
-  items are marked, never invented.
+  Develops and debugs Godot projects in any genre. Use for project.godot, .tscn, .tres,
+  .gd, GDScript, C#, scenes, nodes, input, physics, navigation, shaders, audio,
+  multiplayer, glTF import, headless tests and exports. Engine guidance is version-gated.
 ---
 
 # Godot Game Development (universal)

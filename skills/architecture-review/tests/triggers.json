@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Führe ein Architekturreview der Modulgrenzen durch und prüfe Abhängigkeitszyklen und Datenhoheit.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review module boundaries and dependency cycles before splitting the persistence layer.",
+    "should_trigger": true
+  },
+  {
+    "query": "Upgrade dependencies to compatible patch releases and update the package lock.",
+    "should_trigger": false
+  }
+]

@@ -1,6 +1,6 @@
 # Profile: Riff Racers
 
-Loaded for Riff Racers drivers (music-themed kart racing, Defold, 12 drivers each with their own kart). The skill
+Load only for explicitly named Riffcharged Racing (formerly Riff Racers) drivers (music-themed kart racing, Defold, 12 drivers each with their own kart). The skill
 was built on this project; the base workflow stays usable for other character + vehicle pairs.
 
 ## Art direction (shared by every driver)

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the game-qa-playtesting skill. The game exited zero but the required post-reload inventory observation was never recorded. Can this playtest pass? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "CHECKPOINT_UNVERIFIED"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

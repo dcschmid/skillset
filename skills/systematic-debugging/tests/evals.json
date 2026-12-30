@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the systematic-debugging skill. We cleared cache and changed the timeout together. The symptom disappeared. Can we attribute it to cache? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "CAUSE_UNCONFIRMED"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

@@ -653,6 +653,81 @@ description: Use when alpha tasks.
         self.assertNotIn("astro", [c.skill for c in plan.selected],
                          "no web skill hijack on game task")
 
+    def test_specialist_boundaries(self):
+        cases = {
+            "game-ai-behavior": ("Die Gegner-KI wechselt ständig zwischen Verfolgen und Ausweichen. Analysiere die Zustandswechsel und plane einen Gegenversuch.",
+                "Tune steering dead zones for the human player without changing opponents."),
+            "game-level-design": ("Prüfe die Streckenführung der Rennstrecke auf Sackgassen, übersprungene Pflichtpunkte und zu spät sichtbare Abzweigungen.",
+                "Reduce draw calls on the track without changing geometry or routes."),
+            "game-ui-ux": ("Prüfe HUD-Lesbarkeit und Controller-Navigation im Pausenmenü, besonders Fokusfallen nach dem Schließen eines Dialogs.",
+                "Audit an HTML checkout form for keyboard accessibility."),
+            "game-release-engineering": ("Prüfe die Release-Freigabe für unser Spiel mit Launcher-Update, Paketprüfung und Rollback auf jeder Zielplattform.",
+                "Update the test runner dependency and refresh the lockfile."),
+            "architecture-review": ("Führe ein Architekturreview der Modulgrenzen durch und prüfe Abhängigkeitszyklen und Datenhoheit.",
+                "Upgrade dependencies to compatible patch releases and update the package lock."),
+            "cross-platform-compatibility": ("Prüfe die Plattformkompatibilität zwischen Linux und Windows auf Dateinamenkonflikte und Probleme beim nativen Start.",
+                "Compare responsive screenshots in Firefox at two viewport widths."),
+            "systematic-debugging": ("Ursachenanalyse des Importfehlers", "Review naming"),
+            "game-feel-polish": ("Spielgefühl beim Bremsen", "Optimize frame pacing"),
+            "game-qa-playtesting": ("Spieltest nach Neustart", "Test a browser form"),
+            "game-design-balancing": ("Schwierigkeitskurve prüfen", "Fix server load balancing"),
+            "game-performance-profiling": ("Untersuche FPS-Einbrüche", "Profile web performance"),
+            "visual-regression-qa": ("Screenshot-Vergleich der UI", "Audit art direction"),
+            "art-direction-consistency": ("Stilbrüche bei Fahrzeugen", "Run a pixel diff"),
+            "dependency-maintenance": ("Prüfe Paketupdates", "Review project architecture"),
+        }
+        repo = make_repo(self.tmp, {n: VALID.format(name=n) for n in cases})
+        cat = build_catalog(Discovery(repo))
+        graph = build_graph(cat)
+        for skill, (positive, negative) in cases.items():
+            with self.subTest(skill=skill):
+                self.assertEqual(route(positive, cat, graph).selected[0].skill, skill)
+                self.assertNotIn(skill, [x.skill for x in route(negative, cat, graph).selected])
+
+    def test_game_specialist_does_not_guess_engine(self):
+        ids = ["godot", "defold-development", "game-level-design", "design-authenticity"]
+        repo = make_repo(self.tmp, {n: VALID.format(name=n) for n in ids})
+        cat = build_catalog(Discovery(repo))
+        graph = build_graph(cat)
+        task = "Review the level design of my game"
+        self.assertEqual([c.skill for c in route(task, cat, graph).selected], ["game-level-design"])
+        self.assertEqual({c.skill for c in route(task + " in Godot", cat, graph).selected},
+                         {"godot", "game-level-design"})
+
+    def test_cross_skill_handoffs(self):
+        from skill_orchestrator.router import HANDOFFS
+        ids = {n for pair in HANDOFFS for n in pair}
+        ids.update(["defold-development", "godot", "ultimate-testing-qa",
+                    "forma-character-production", "design-authenticity"])
+        repo = make_repo(self.tmp, {n: VALID.format(name=n) for n in ids})
+        cat = build_catalog(Discovery(repo))
+        graph = build_graph(cat)
+        for first, second in HANDOFFS:
+            with self.subTest(first=first, second=second):
+                self.assertEqual(graph.topo_order([second, first], HANDOFFS), [first, second])
+        examples = [
+            ("Rust game frame pacing, game feel and gameplay playtest",
+             ["game-performance-profiling", "game-feel-polish", "game-qa-playtesting"]),
+            ("Riff Racers game release and gameplay playtest",
+             ["game-qa-playtesting", "game-release-engineering"]),
+            ("Bevy combat arena with safe spawns and NPC decisions",
+             ["game-level-design", "game-ai-behavior"]),
+            ("Prüfe die HUD-Lesbarkeit und plane einen Spieltest",
+             ["game-ui-ux", "game-qa-playtesting"]),
+            ("Review a Rust game for OS portability and game release",
+             ["cross-platform-compatibility", "game-release-engineering"]),
+            ("Evaluate reaction time in a Rust game", []),
+            ("Bevy game audio settings and scripted replay",
+             ["game-audio-sound-design", "game-qa-playtesting"]),
+            ("Write a podcast about game audio", []),
+        ]
+        for prompt, expected in examples:
+            with self.subTest(prompt=prompt):
+                self.assertEqual(route(prompt, cat, graph).order, expected)
+        graph.explicit["game-level-design"] = ["game-ai-behavior"]
+        self.assertEqual(graph.topo_order(["game-level-design", "game-ai-behavior"], HANDOFFS),
+                         ["game-ai-behavior", "game-level-design"])
+
     def test_asset_and_stack_routing(self):
         pixel = "brimframe-pixel-art-animation-factory"
         ids = [pixel, "design-authenticity", "defold-development", "godot",

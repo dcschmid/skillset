@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the cross-platform-compatibility skill. Only a Linux cross-build exists. Can we confirm native Windows launch? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "NATIVE_RUN_MISSING"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

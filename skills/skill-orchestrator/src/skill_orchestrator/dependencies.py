@@ -70,12 +70,26 @@ class Graph:
             lines.append(f"  {a} --- {b}")
         return "\n".join(lines)
 
-    def topo_order(self, names: list[str]) -> list[str]:
-        """Layer-ordered execution sequence for a selected set; ties keep
-        catalog order. Cycles are reported separately."""
-        rank = {l: i for i, l in enumerate(LAYER_ORDER)}
-        return sorted(names, key=lambda n: (rank.get(self.layers.get(n, ""),
-                                                     len(LAYER_ORDER)), n))
+    def topo_order(self, names: list[str], handoffs=()) -> list[str]:
+        """Honor declared dependencies before optional ordering preferences."""
+        rank = {layer: i for i, layer in enumerate(LAYER_ORDER)}
+        pending = sorted(names, key=lambda n: rank.get(self.layers.get(n), len(rank)))
+        deps = {n: set(self.explicit.get(n, ())) for n in pending}
+        preferred = {n: set() for n in pending}
+        for first, second in handoffs:
+            if second in preferred:
+                preferred[second].add(first)
+        result = []
+        while pending:
+            remaining = set(pending)
+            ready = [n for n in pending if not deps[n] & remaining]
+            if not ready:
+                # The audit reports explicit cycles separately.
+                return result + pending
+            pick = next((n for n in ready if not preferred[n] & remaining), ready[0])
+            result.append(pick)
+            pending.remove(pick)
+        return result
 
 
 def build_graph(catalog: dict) -> Graph:

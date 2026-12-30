@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Prüfe die Stiltreue unserer Spielwelt und finde Stilbrüche zwischen Fahrzeugen, Gebäuden und Referenzbildern.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit art direction consistency across game characters and props against approved concept art at gameplay scale.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check a GLB export for triangle counts and missing UVs.",
+    "should_trigger": false
+  }
+]

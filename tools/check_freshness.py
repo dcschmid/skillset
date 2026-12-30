@@ -7,6 +7,8 @@ from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
+ASSETS = "game-asset-pipeline-shaders/SKILL.md"
+QA_MAIN = "ultimate-testing-qa/SKILL.md"
 POLICY = "react-nextjs/references/version-policy.md"
 QA = "ultimate-testing-qa/references/standards.md"
 # First entry is authoritative offline. Only match designated baseline declarations.
@@ -24,13 +26,33 @@ BASELINES = {
     "next": [(POLICY, r"^NEXT += "), ("react-nextjs/SKILL.md", r"\*\*Next\.js ")],
     "typescript": [(POLICY, r"^TYPESCRIPT += ")],
     "godot": [("godot/SKILL.md", r"^Target baseline: \*\*Godot "),
-              ("game-audio-sound-design/SKILL.md", r"Godot ")],
+              ("game-audio-sound-design/SKILL.md", r"Godot "), (ASSETS, r"^\*\*Godot ")],
     "defold": [("defold-development/SKILL.md", r"^Target baseline: \*\*Defold "),
-              ("game-audio-sound-design/SKILL.md", r"Defold ")],
+              ("game-audio-sound-design/SKILL.md", r"Defold "), (ASSETS, r"^Adapter targets: \*\*Defold ")],
     "cwe": [("ultimate-security-hardening/references/security-standards.md", r"^\| CWE Top 25 \| ")],
     **{pkg: [(QA, rf"^\| {pkg}(?: / [^|]+)? \| ")] for pkg in
        ("playwright", "vitest", "axe-core", "msw", "@vitest/coverage-v8")},
 }
+for package, label in (("playwright", "Playwright"), ("vitest", "Vitest"),
+                       ("axe-core", "axe-core"), ("msw", "MSW")):
+    BASELINES[package].append((QA_MAIN, rf"\*\*{label} "))
+BASELINES.update({
+    "lighthouse": [(QA, r"^\| lighthouse / @lhci/cli \| "), (QA_MAIN, r"\*\*Lighthouse ")],
+    "@lhci/cli": [(QA, r"^\| lighthouse / @lhci/cli \| [\d.]+ / "), (QA_MAIN, r" / @lhci/cli ")],
+    "vite": [(QA, r"^nuxt [\d.]+, svelte [\d.]+, vite ")],
+})
+BASELINES["vitest"].append((QA, r"^\| @vitest/coverage-v8 \| [\d.]+ \| coverage \| requires vitest "))
+
+# Read declared compatibility for the documented versions, independent of npm latest.
+COMPATIBILITY = (
+    ("astro", "engines", "node", "astro/references/versions.md",
+     r"^\(([\d.]+) declares `([^`]+)`"),
+    ("vitest", "peerDependencies", "vite", QA,
+     r"^\| vitest \| ([\d.]+) \| unit/integration \| peer `vite ([^`]+)`"),
+    ("@vitest/coverage-v8", "peerDependencies", "vitest", QA,
+     r"^\| @vitest/coverage-v8 \| ([\d.]+) \| coverage \| requires vitest ([\d.]+)"),
+)
+
 CONFLICTS = {
     "seo-performance": r"INP (?:is )?(?:field.only|not lab.reproducible)",
     "ultimate-testing-qa": r"Vitest major (?:MUST match|follows)|matching Vitest major|matching vitest minor",
@@ -55,6 +77,60 @@ def latest(key):
         url = f"https://api.github.com/repos/{owner}/{key}/releases/latest"
         return json.loads(fetch(url))["tag_name"].removeprefix("v").removesuffix("-stable")
     return json.loads(fetch(f"https://registry.npmjs.org/{key}/latest"))["version"]
+
+
+def check_compatibility(root=ROOT, online=False, get=fetch, rules=COMPATIBILITY):
+    status = 0
+    for package, field, peer, path, pattern in rules:
+        file = root / path
+        matches = re.findall(pattern, file.read_text() if file.is_file() else "", re.M)
+        if len(matches) != 1:
+            print(f"CHECK {path} expected one {package} compatibility declaration")
+            status = max(status, 1)
+            continue
+        version, declared = matches[0]
+        declared = declared.replace(r"\|", "|")
+        if not online:
+            continue
+        try:
+            meta = json.loads(get(f"https://registry.npmjs.org/{package}/{version}"))
+            actual = meta[field][peer]
+        except (OSError, ValueError, TypeError, KeyError) as err:
+            print(f"SKIP {package}@{version} {peer} metadata unavailable: {err}")
+            status = 2
+            continue
+        if declared != actual:
+            print(f"CHECK {path} {package}@{version} {peer} {declared} expected {actual}")
+            status = max(status, 1)
+        else:
+            print(f"COMPAT {package}@{version} {peer} {actual}")
+    return status
+
+
+def check_profiles(root, projects):
+    """Check declared project inputs without running project code."""
+    status = 0
+    checked = 0
+    for profile in sorted(root.glob("*/profiles/*.md")):
+        _, marker, inputs = profile.read_text().partition("\nLocal inputs\n")
+        if not marker:
+            continue
+        paths = re.findall(r"^- `([^`]+)`$", inputs, re.M)
+        if not paths:
+            print(f"CHECK {profile.relative_to(root)} missing input list")
+            status = max(status, 1)
+        project = projects / profile.stem
+        if not project.is_dir():
+            print(f"SKIP {profile.relative_to(root)} project unavailable")
+            status = 2
+            continue
+        for path in paths:
+            checked += 1
+            if ".." in Path(path).parts or Path(path).is_absolute() or not (project / path).is_file():
+                print(f"CHECK {profile.relative_to(root)} missing or invalid {path}")
+                status = max(status, 1)
+    print(f"Checked {checked} project input references")
+    return status
 
 
 def check(root=ROOT, online=False, rules=BASELINES, probe=latest):
@@ -98,8 +174,11 @@ def check(root=ROOT, online=False, rules=BASELINES, probe=latest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--online", action="store_true")
+    parser.add_argument("--projects", type=Path, help="parent of local project checkouts")
     args = parser.parse_args()
-    result = check(online=args.online)
+    result = max(check(online=args.online), check_compatibility(online=args.online))
+    if args.projects:
+        result = max(result, check_profiles(ROOT, args.projects))
     print(("PASS", "REVIEW", "INCOMPLETE")[result], len(BASELINES), "baselines",
           "online" if args.online else "offline")
     raise SystemExit(result)

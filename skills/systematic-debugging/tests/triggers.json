@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Der Import bricht sporadisch ab. Kannst du die Ursache mit einem minimalen Repro eingrenzen und einen Gegenversuch planen?",
+    "should_trigger": true
+  },
+  {
+    "query": "Isolate the root cause of intermittent duplicate saves with a minimal reproducer and a controlled regression test.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the naming and organization of the save module without investigating bugs.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the game-ai-behavior skill. Only a final screenshot exists. Can we prove the AI oscillated between two states? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "AI_TRACE_MISSING"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  }
+]

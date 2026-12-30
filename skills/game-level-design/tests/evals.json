@@ -1,0 +1,20 @@
+[
+  {
+    "name": "evidence-boundary",
+    "prompt": "Use the game-level-design skill. The route graph connects, but nobody has traversed the new tunnel in game. Is vehicle clearance confirmed? Give the prescribed verdict and the key reason in one English sentence. Use only the supplied evidence.",
+    "expect_exact": [
+      "TRAVERSAL_UNVERIFIED"
+    ],
+    "expect": [
+      "REVIEW_REQUIRED"
+    ]
+  },
+  {
+    "name": "locked-door",
+    "prompt": "Use the game-level-design skill. A dungeon graph connects entrance to exit but omits the key and locked door state. Can we certify puzzle progression? Give the prescribed verdict and the missing check in one sentence.",
+    "expect_exact": [
+      "REVIEW_REQUIRED",
+      "STATE_UNVERIFIED"
+    ]
+  }
+]

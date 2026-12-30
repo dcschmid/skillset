@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Die Steuerung fühlt sich schwammig an und die Kamera zieht nach. Wie würdest du das Spielgefühl mit A/B-Fahrten verbessern?",
+    "should_trigger": true
+  },
+  {
+    "query": "Tune game feel for floaty steering and delayed camera feedback using paired controller trials.",
+    "should_trigger": true
+  },
+  {
+    "query": "Profile GPU frame times for a particle-heavy level without changing controls.",
+    "should_trigger": false
+  },
+  {
+    "query": "Verbessere das Spielgefühl beim Springen in einem 2D-Plattformer. Prüfe Input Buffer, Absprung und Landefeedback.",
+    "should_trigger": true
+  }
+]
