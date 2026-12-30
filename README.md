@@ -371,6 +371,8 @@ Review dependency upgrades and runtime constraints. Available in both profiles.
 
 ### `lowpoly-reference-to-blender`
 
+[Usage and verification guide](skills/lowpoly-reference-to-blender/README.md) · `tools/verify.sh lowpoly-reference-to-blender`
+
 Turn concept art into a stylized low-poly Blender asset, from reference analysis and reconstructed views to mesh validation and GLB export.
 
 Profile: Private. Preparation: Provide the reference image, asset type, polygon budget, and target engine. Extra views help resolve hidden shapes.
@@ -417,18 +419,21 @@ blender -b --python skills/lowpoly-reference-to-blender/tests/test_e2e_pipeline.
 
 ### `forma-character-production`
 
-Produce one complete low-poly racing driver and their vehicle from an approved reference sheet: reference analysis, adaptive modelling (Forma for vehicles and technical parts, direct Blender mesh modelling for faces, anatomy, hair, clothing and footwear, hybrids allowed), rigs, face controls, correctives, the 25 standard driving and personality animations, validated GLB exports and a clean `drivers/NN-name/` folder. Built from the approved Mika Blaze pilot of Riff Racers, which is the quality benchmark, not a template. Workflow V2.0 adds component gates, an iteration limit with a method switch, and separate scoring of geometry and presentation, learned from Daniel Stormforge and Tex Rivers.
+[Usage and verification guide](skills/forma-character-production/README.md) · `tools/verify.sh forma-character-production`
+
+Produce one complete low-poly racing driver and their vehicle from an approved reference sheet: reference analysis, adaptive modelling (Forma for vehicles and technical parts, direct Blender mesh modelling for faces, anatomy, hair, clothing and footwear, hybrids allowed), rigs, face controls, correctives, the 25 standard driving and personality animations, validated GLB exports and a clean `drivers/NN-name/` folder. Built from the approved Mika Blaze pilot of Riffcharged Racing (formerly Riff Racers), which is the quality benchmark, not a template. Workflow V2.0 adds component gates, an iteration limit with a method switch, and separate scoring of geometry and presentation, learned from Daniel Stormforge and Tex Rivers.
 
 Profile: Private. Preparation: Provide the driver ID, name, music genre, personality / biography and the approved master reference sheet. Needs the Forma CLI, Blender (Blender MCP add-on or background), Python 3 with numpy and Pillow; ffmpeg for preview videos.
 
 Expected result: A reviewed driver folder with the Blender master and its builder scripts, Forma sources where Forma was used, driver and vehicle GLBs, previews and documentation, delivered through eleven review gates: design lock, vehicle, base silhouette, head and identity, clothing and final geometry, final visual approval (before rigging), rigs and face, seated pose, driving clips, personality clips, delivery.
 
-Requirements and limits: The reference sheet is the only design source; each driver keeps an individual identity. Visual accuracy of at least 90/100 for character and vehicle separately needs rendered comparisons, otherwise VISUAL_REVIEW_REQUIRED; facial identity, anatomy and silhouette cannot be compensated by accessories. The direct-mesh techniques are in production use but not yet approved at a gate. Approved models are design-locked and checked by signature and GLB comparison. Defold runtime behaviour is not tested. At most 3 parallel EEVEE renders on this machine.
+Requirements and limits: The reference sheet is the only design source; each driver keeps an individual identity. Visual accuracy of at least 90/100 for character and vehicle separately needs rendered comparisons, otherwise VISUAL_REVIEW_REQUIRED; facial identity, anatomy and silhouette cannot be compensated by accessories. The direct-mesh techniques are in production use but not yet approved at a gate. Approved models are design-locked and checked by signature and GLB comparison. Verify Defold playback separately with `defold_runtime_test.py` or the game. At most 3 parallel EEVEE renders on this machine.
 
 #### forma-character-production: Installation and examples
 
 ```bash
 # from the repository root
+# Only if enabled in the local profile
 tools/install-skills.sh forma-character-production
 # Claude Code: syncs the whole private profile, not just this skill
 tools/install-skills.sh --claude private
@@ -474,6 +479,8 @@ python3 skills/brimframe-pixel-art-animation-factory/tests/test_skill.py
 ```
 
 ### `defold-development`
+
+[Usage and verification guide](skills/defold-development/README.md) · `tools/verify.sh defold-development`
 
 Work on Defold gameplay, Lua lifecycle, GUI, rendering, imports, and builds using the existing project architecture and art style.
 
@@ -521,6 +528,8 @@ python3 skills/defold-development/tests/test_skill.py
 
 ### `godot`
 
+[Usage and verification guide](skills/godot/README.md) · `tools/verify.sh godot`
+
 Build and maintain Godot scenes, controls, physics, UI, audio, shaders, and exports in GDScript or C#. Choose rendering and gameplay systems to suit the project.
 
 Profile: Private. Preparation: Provide project.godot, the affected scene, engine version, target platform, and expected behavior.
@@ -566,6 +575,8 @@ python3 skills/godot/tests/test_skill.py
 ```
 
 ### `game-asset-pipeline-shaders`
+
+[Usage and verification guide](skills/game-asset-pipeline-shaders/README.md) · `tools/verify.sh game-asset-pipeline-shaders`
 
 Audit the technical path from authored assets to runtime: materials, textures, shaders, glTF/GLB, and memory budgets. Defold and Godot adapters are included.
 
@@ -614,6 +625,8 @@ python3 skills/game-asset-pipeline-shaders/tests/test_skill.py
 The modes `audit`, `validate`, `fix`, `optimize`, `material`, `textures`, `shader`, `export`, `benchmark`, and `compare` describe workflows. Local installation targets are recorded in `.installed-manifest`.
 
 ### `game-audio-sound-design`
+
+[Usage and verification guide](skills/game-audio-sound-design/README.md) · `tools/verify.sh game-audio-sound-design`
 
 The Defold adapter accepts project-relative WAV/OGG files. Use `--music` for looping components or `--sound` for one-shot playback.
 
@@ -665,6 +678,8 @@ Prerequisites: configure game-audio-forge before generating audio. Installing th
 
 ### `astro`
 
+[Usage and verification guide](skills/astro/README.md) · `tools/verify.sh astro`
+
 Develop new and existing Astro sites, including content, routing, islands, server features, and deployment. Start by inspecting the project and installed version.
 
 Profile: Private. Preparation: Provide the project, affected route, and task. Include measurements and target devices for performance work.
@@ -710,6 +725,8 @@ python3 skills/astro/tests/test_skill.py
 ```
 
 ### `react-nextjs`
+
+[Usage and verification guide](skills/react-nextjs/README.md) · `tools/verify.sh react-nextjs`
 
 Work on React SPAs and Next.js App or Pages Router projects, including components, data flow, caching, forms, and server boundaries.
 
@@ -757,6 +774,8 @@ python3 skills/react-nextjs/tests/test_skill.py
 
 ### `backend-api-engineering`
 
+[Usage and verification guide](skills/backend-api-engineering/README.md) · `tools/verify.sh backend-api-engineering`
+
 Implement APIs, authentication, authorization, databases, migrations, and background jobs using the existing stack and contracts.
 
 Profile: Private and Working. Preparation: Provide the service path, route or job, expected behavior, and relevant database structure.
@@ -800,6 +819,8 @@ python3 skills/backend-api-engineering/tests/test_skill.py
 ```
 
 ### `ultimate-security-hardening`
+
+[Usage and verification guide](skills/ultimate-security-hardening/README.md) · `tools/verify.sh ultimate-security-hardening`
 
 The secrets check scans current files with Gitleaks when available. Run `gitleaks git --redact .` separately for Git history.
 
@@ -848,6 +869,8 @@ python3 skills/ultimate-security-hardening/tests/test_skill.py
 
 ### `ultimate-testing-qa`
 
+[Usage and verification guide](skills/ultimate-testing-qa/README.md) · `tools/verify.sh ultimate-testing-qa`
+
 Inspect existing tests, fill meaningful coverage gaps, and reproduce bugs in real browser flows. Follow issues through reproduction, repair, and retesting.
 
 Profile: Private and Working. Preparation: Provide the URL or project path, start command, and critical user flow. Describe expected and actual results for bugs.
@@ -892,6 +915,8 @@ node skills/ultimate-testing-qa/tests/run.mjs
 
 ### `ultimate-code-quality-refactoring`
 
+[Usage and verification guide](skills/ultimate-code-quality-refactoring/README.md) · `tools/verify.sh ultimate-code-quality-refactoring`
+
 Find complex code, duplication, dead code, and problematic module boundaries. Preserve behavior during refactoring and verify each step against a baseline.
 
 Profile: Private and Working. Preparation: Specify directories or files, audit versus implementation, and public interfaces that must remain stable.
@@ -935,6 +960,8 @@ python3 skills/ultimate-code-quality-refactoring/tests/test_skill.py
 ```
 
 ### `ultimate-code-review`
+
+[Usage and verification guide](skills/ultimate-code-review/README.md) · `tools/verify.sh ultimate-code-review`
 
 Review standards, requirements, bugs, security, testing, and performance. Findings include severity, confidence, and verifiable locations.
 
@@ -982,6 +1009,8 @@ Corrections belong to the explicitly requested fix mode (`--fix`); a normal revi
 
 ### `ultimate-i18n-localization`
 
+[Usage and verification guide](skills/ultimate-i18n-localization/README.md) · `tools/verify.sh ultimate-i18n-localization`
+
 Check translation catalogs, placeholders, plurals, and locale routing in web and game projects. Use pseudolocalization to expose cramped layouts and untranslated text.
 
 Profile: Private and Working. Preparation: Specify the project, reference language, target languages, and task: audit, additive fixes, translation drafts, or validation.
@@ -1026,6 +1055,8 @@ node skills/ultimate-i18n-localization/tests/run.mjs
 
 ### `documentation-technical-writing`
 
+[Usage and verification guide](skills/documentation-technical-writing/README.md) · `tools/verify.sh documentation-technical-writing`
+
 Create and maintain READMEs, API documentation, architecture notes, and guides. Check claims and commands against source files, manifests, and actual verification.
 
 Profile: Private and Working. Preparation: Specify documents, audience, language, and scope. Explain the expected outcome of important steps.
@@ -1069,6 +1100,8 @@ python3 skills/documentation-technical-writing/tests/test_skill.py
 ```
 
 ### `accessibility`
+
+[Usage and verification guide](skills/accessibility/README.md) · `tools/verify.sh accessibility`
 
 The audit and keyboard commands default to Firefox. Set `browser` in the project config or pass `--browser` to override it.
 
@@ -1116,7 +1149,7 @@ python3 skills/accessibility/tests/test_skill.py
 
 ### `seo-performance`
 
-For trusted sites, `node skills/seo-performance/scripts/seo.mjs audit URL --render` compares HTML with a Firefox snapshot at load.
+For trusted sites, follow the [Firefox comparison instructions](skills/seo-performance/README.md) to compare delivered HTML with the DOM at load.
 
 Audit technical SEO, metadata, structured data, and web performance. Distinguish delivered HTML from rendered DOM and lab results from field data.
 
@@ -1161,6 +1194,8 @@ node skills/seo-performance/tests/run.mjs
 ```
 
 ### `ci-triage`
+
+[Usage and verification guide](skills/ci-triage/README.md) · `tools/verify.sh ci-triage`
 
 Read actual job logs and CI configuration, distinguish code regressions from infrastructure, dependency, and permission problems, and reproduce the relevant failure locally when possible.
 
@@ -1218,6 +1253,8 @@ verified against a live pipeline. Behavior cases: `tests/evals.json`.
 
 ### `review-followup`
 
+[Usage and verification guide](skills/review-followup/README.md) · `tools/verify.sh review-followup`
+
 Check requested PR or MR comments against the current code and implement relevant corrections. Identify outdated comments and unresolved design questions.
 
 Profile: Private and Working. Preparation: Provide the PR/MR or comment text and the requested scope. Remote work requires an authenticated forge tool.
@@ -1274,6 +1311,8 @@ live instance). Behavior cases: `tests/evals.json`.
 
 ### `semgrep-security`
 
+[Usage and verification guide](skills/semgrep-security/README.md) · `tools/verify.sh semgrep-security`
+
 Use Semgrep as a reproducible security check after relevant code changes. Investigate whether findings apply to the actual project.
 
 Profile: Private and Working. Preparation: Specify the changed area and existing Semgrep configuration. State whether confirmed findings should also be fixed.
@@ -1319,8 +1358,13 @@ python3 skills/semgrep-security/tests/test_skill.py
 #### semgrep-security: Direct tool
 
 ```bash
-python3 skills/semgrep-security/scripts/run_semgrep.py --config .semgrep.yml src/
-python3 skills/semgrep-security/scripts/run_semgrep.py --baseline-commit origin/main
+# Start at the skillset repository root and substitute the target path.
+scanner="$PWD/skills/semgrep-security/scripts/run_semgrep.py"
+(
+  cd /path/to/target-project || exit 1
+  python3 "$scanner" --config .semgrep.yml src/
+  python3 "$scanner" --baseline-commit origin/main
+)
 ```
 
 Prints one status line: `PASS`, `FINDINGS`, `INCOMPLETE` or `NOT RUN` (exit
@@ -1330,6 +1374,8 @@ Prints one status line: `PASS`, `FINDINGS`, `INCOMPLETE` or `NOT RUN` (exit
 skill-orchestrator `eval` command.
 
 ### `playwright`
+
+[Usage and verification guide](skills/playwright/README.md) · `tools/verify.sh playwright`
 
 Use existing terminal browser tools to open pages, inspect states, reproduce interactions, and capture screenshots or traces.
 
@@ -1375,6 +1421,8 @@ python3 skills/playwright/tests/test_skill.py
 
 ### `agent-harness-engineering`
 
+[Usage and verification guide](skills/agent-harness-engineering/README.md) · `tools/verify.sh agent-harness-engineering`
+
 Audit tools, observation formats, context budgets, error handling, loops, and agent coordination. Python tools analyze real configurations and recorded traces.
 
 Profile: Private and Working. Preparation: Provide the harness directory, tool definitions, and traces or benchmarks for runtime questions.
@@ -1418,6 +1466,8 @@ python3 skills/agent-harness-engineering/tests/test_skill.py
 ```
 
 ### `lean-engineering`
+
+[Usage and verification guide](skills/lean-engineering/README.md) · `tools/verify.sh lean-engineering`
 
 Avoid unnecessary abstractions, dependencies, and configuration during implementation and refactoring. Preserve requirements and architecture that the project needs.
 
@@ -1482,6 +1532,8 @@ structure is necessary.
 
 ### `design-authenticity`
 
+[Usage and verification guide](skills/design-authenticity/README.md) · `tools/verify.sh design-authenticity`
+
 Create or review a visual identity based on the product, audience, and use. Assess typography, color, layout, and generic patterns against actual interfaces.
 
 Profile: Private. Preparation: Provide the product context, audience, existing brand, and surface. Visual reviews require screenshots or browser access.
@@ -1528,6 +1580,8 @@ python3 skills/design-authenticity/tests/test_skill.py
 
 ### `design-system-ui`
 
+[Usage and verification guide](skills/design-system-ui/README.md) · `tools/verify.sh design-system-ui`
+
 Create and audit design tokens, themes, and reusable components. Find duplicate colors, inconsistent spacing, and components that bypass the existing system.
 
 Profile: Private. Preparation: Provide the project, token sources, themes, and affected components. Specify audit versus implementation.
@@ -1573,6 +1627,8 @@ node skills/design-system-ui/tests/run.mjs
 ```
 
 ### `figma-source-of-truth`
+
+[Usage and verification guide](skills/figma-source-of-truth/README.md) · `tools/verify.sh figma-source-of-truth`
 
 Keep the Figma design system, variables, and Code Connect mappings authoritative during UI implementation. Reuse production components and report concrete deviations.
 
@@ -1668,6 +1724,8 @@ Article integrations can call `hw_text.editorial_orthography(text, language)` fo
 
 ### `story-writing`
 
+[Usage and verification guide](skills/story-writing/README.md) · `tools/verify.sh story-writing`
+
 Plan, draft, continue and revise short stories and novels in any genre: arcs, story bibles, chapter and scene plans, characters, dialogue, pacing and continuity checks.
 
 Profile: Private and Working. Preparation: Provide language, point of view, genre, length and any existing chapters or canon. Approve the arc before the skill drafts chapters in sequence.
@@ -1712,6 +1770,8 @@ python3 -m unittest discover -s skills/story-writing/tests
 
 ### `article-writing`
 
+[Usage and verification guide](skills/article-writing/README.md) · `tools/verify.sh article-writing`
+
 Plan, research, write, fact-check and revise articles, tutorials, interviews, editorials, devlogs and researched long-form pieces in German or English. Claims stay tied to source passages and to the experience you supply.
 
 Profile: Private and Working. Preparation: Provide the topic or draft, audience, purpose, language and target format (Markdown or MDX), plus a research dossier or access to research tools. For a devlog, supply your actual decisions, observations and test status.
@@ -1755,6 +1815,8 @@ python3 -m unittest discover -s skills/article-writing/tests
 ```
 
 ### `skill-orchestrator`
+
+[Usage and verification guide](skills/skill-orchestrator/README.md) · `tools/verify.sh skill-orchestrator`
 
 `test --all` validates the format of supplied trigger and behavior cases. Use `eval` for live model responses.
 

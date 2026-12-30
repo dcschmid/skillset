@@ -36,9 +36,14 @@ Use the ultimate-i18n-localization skill. Add only missing catalog entries. Pres
 Use the ultimate-i18n-localization skill. Plan English and Arabic support for the existing shop. Include locale routing, hreflang, and RTL. Mark new translations as drafts.
 ```
 
+## What to verify
+
+Compare placeholders and plural branches across locales, then inspect long strings and right-to-left layouts in the target interface. See [localization testing](references/testing-strategy.md).
+
 ## ultimate-i18n-localization: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh ultimate-i18n-localization` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 node skills/ultimate-i18n-localization/tests/run.mjs

@@ -36,9 +36,14 @@ Use the ultimate-security-hardening skill. Fix the confirmed IDOR in order acces
 Use the ultimate-security-hardening skill. Check dependencies, containers, and configuration before release. List available scanners, missing coverage, and remaining blockers.
 ```
 
+## What to verify
+
+Record the edition of each standard used in the report. Check the applicable release before citing a requirement. See [security standards](references/security-standards.md).
+
 ## ultimate-security-hardening: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh ultimate-security-hardening` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/ultimate-security-hardening/tests/test_skill.py

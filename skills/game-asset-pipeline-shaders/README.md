@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh game-asset-pipeline-shaders
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the game-asset-pipeline-shaders skill. Plan texture optimization for mobile 
 Use the game-asset-pipeline-shaders skill. Validate ./assets/vehicle.glb for material and reference errors. Separate static checks from results obtained in an actual engine run.
 ```
 
+## What to verify
+
+Check the repository’s importer and renderer before applying engine-specific advice. For a custom Rust pipeline, record the actual crate versions and validate a representative asset in the running build. See [engine adapters](references/engine-adapters.md).
+
 ## game-asset-pipeline-shaders: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh game-asset-pipeline-shaders` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/game-asset-pipeline-shaders/tests/test_skill.py

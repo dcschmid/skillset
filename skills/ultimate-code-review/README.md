@@ -36,9 +36,14 @@ Use the ultimate-code-review skill. Review this branch against main using docs/s
 Use the ultimate-code-review skill. Review the last commit for API compatibility and performance. Separate confirmed issues from open questions.
 ```
 
+## What to verify
+
+Tie each finding to a changed line, a reachable scenario and its consequence. Keep suggestions separate from blocking defects. See [severity guidance](references/severity-model.md).
+
 ## ultimate-code-review: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh ultimate-code-review` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/ultimate-code-review/tests/test_skill.py

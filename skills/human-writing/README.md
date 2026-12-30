@@ -36,9 +36,14 @@ Use the human-writing skill. Audit these three posts for repetition and empty ph
 Use the human-writing skill. Rewrite the introduction using my supplied samples as a voice reference. Preserve my tone and do not invent product promises.
 ```
 
+## What to verify
+
+Compare the revision with the source for names, amounts, dates and qualifications. Flag uncertain meaning instead of silently resolving it. See [fidelity rules](references/fidelity-rules.md).
+
 ## human-writing: Self-test
 
-Run from the repository root:
+Run `tools/verify.sh human-writing` from the repository root for the full suite.
+For the text linter alone, run the following command there.
 
 ```bash
 python3 skills/human-writing/tests/test_lint_text.py

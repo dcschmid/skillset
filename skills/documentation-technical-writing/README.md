@@ -36,9 +36,14 @@ Use the documentation-technical-writing skill. Check docs/ against the API imple
 Use the documentation-technical-writing skill. Update the guides affected by this change. Preserve valid examples and identify commands you could not execute.
 ```
 
+## What to verify
+
+Run the documented command from the stated working directory. Distinguish a missing prerequisite from an obsolete command. See [documentation audit](references/documentation-audit.md).
+
 ## documentation-technical-writing: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh documentation-technical-writing` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/documentation-technical-writing/tests/test_skill.py
@@ -70,5 +75,7 @@ existing paths. Set up required programs before running the commands.
 
 ```bash
 python3 scripts/docs_audit.py /path/to/project
-python3 scripts/docs_check.py /path/to/project
+python3 scripts/docs_check.py --max-files 10000 /path/to/project
 ```
+
+The checker defaults to 500 Markdown files. Set `--max-files` above the size of the documentation set and compare the reported file count with the inventory. External checks marked `NOT RUN` have no result.

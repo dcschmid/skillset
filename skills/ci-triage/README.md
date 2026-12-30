@@ -36,9 +36,14 @@ Use the ci-triage skill. The build fails only in CI. Compare the workflow, lockf
 Use the ci-triage skill. Analyze these GitLab CI logs without remote access. Explain the cause supported by the logs and identify what remains unverified.
 ```
 
+## What to verify
+
+Compare the first failing step with the same job on the base branch before assigning the failure to the change. See [failure classification](references/classification.md).
+
 ## ci-triage: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh ci-triage` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/ci-triage/tests/test_skill.py
@@ -57,10 +62,18 @@ contains the usage guide, host examples, and direct tool instructions.
 
 Needs an authenticated `gh`. Read-only: it never reruns jobs or changes settings.
 
+Start at the skillset repository root. Set the tool path before switching to
+the target checkout. Replace the example paths and identifiers before running.
+Without explicit identifiers, `gh` uses the target checkout and its current branch.
+
 ```bash
-python3 skills/ci-triage/scripts/ci_failures.py                      # PR of this branch
-python3 skills/ci-triage/scripts/ci_failures.py --repo OWNER/NAME --pr 123
-python3 skills/ci-triage/scripts/ci_failures.py --repo OWNER/NAME --run 45714459990
+tool="$PWD/skills/ci-triage/scripts/ci_failures.py"
+(
+  cd /path/to/target-project || exit 1
+  python3 "$tool"                      # PR of this branch
+  python3 "$tool" --repo OWNER/NAME --pr 123
+  python3 "$tool" --repo OWNER/NAME --run 45714459990
+)
 ```
 
 For each failing job it shows the `##[error]` annotations, failure markers

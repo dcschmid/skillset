@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh game-audio-sound-design
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the game-audio-sound-design skill. Generate a 45-second boss-fight loop thro
 Use the game-audio-sound-design skill. Plan adaptive exploration, combat, and pause music for this Godot project. Verify scene changes and restart behavior against the installed engine version.
 ```
 
+## What to verify
+
+Trace a sound from its event to the mixer and output device. Metering alone cannot establish that mute, volume and device recovery work in the game. See [engine integration](references/engine-integration.md).
+
 ## game-audio-sound-design: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh game-audio-sound-design` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/game-audio-sound-design/tests/test_skill.py

@@ -6,7 +6,7 @@ Analyzed pages: 2 ok, 1 fetch_error (missing fixture page — honest error,
 no guessing). Problem categories seen: signposting, empty-conclusion,
 pseudo-profundity, plus SEO layer (2 generic link texts "click here").
 
-### https://test.example/  (95w, de)
+## https://test.example/  (95w, de)
 
 | Element | Original | Priority | Recommendation |
 |---|---|---|---|

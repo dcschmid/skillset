@@ -36,9 +36,14 @@ Use the accessibility skill. Fix the existing dialog so it receives sensible ini
 Use the accessibility skill. Check save-status announcements with a screen reader if the environment allows it. Record missing evidence instead of reporting a blanket PASS.
 ```
 
+## What to verify
+
+After the automated audit, traverse the page in both directions. Check focus return after closing a dialog and record any step that could not be exercised. See [keyboard testing](references/keyboard-testing.md).
+
 ## accessibility: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh accessibility` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/accessibility/tests/test_skill.py

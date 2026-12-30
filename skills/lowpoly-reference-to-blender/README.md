@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh lowpoly-reference-to-blender
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the lowpoly-reference-to-blender skill. Compare ./assets/kart.blend with ./r
 Use the lowpoly-reference-to-blender skill. Check the existing prop export for Defold. Verify scale, axes, and mesh integrity, and keep new outputs separate.
 ```
 
+## What to verify
+
+Compare scale, facing and transforms in the target runtime after export. Apply project-specific axis exceptions only when that project is named. See [game engine export](references/game-engine-export.md).
+
 ## lowpoly-reference-to-blender: Self-test
 
-Run from the repository root:
+Run `tools/verify.sh lowpoly-reference-to-blender` from the repository root for the full suite.
+For the Blender end-to-end pipeline alone, run the following command there.
 
 ```bash
 blender -b --python skills/lowpoly-reference-to-blender/tests/test_e2e_pipeline.py

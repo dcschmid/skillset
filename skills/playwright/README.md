@@ -36,9 +36,14 @@ Use the playwright skill. Reproduce the search-dialog bug: after Escape, it cann
 Use the playwright skill. Check the local login flow with the designated test data. Use a separate project session and record the result.
 ```
 
+## What to verify
+
+Wait for the user-visible outcome. When a flow fails, retain a trace and record which interaction first diverged from the expected behavior. See [browser workflows](references/workflows.md).
+
 ## playwright: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh playwright` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/playwright/tests/test_skill.py

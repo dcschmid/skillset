@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh astro
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the astro skill. Add an article page backed by the existing content collecti
 Use the astro skill. Migrate content configuration for the installed Astro version. Preserve existing URLs and content.
 ```
 
+## What to verify
+
+Read the installed Astro version and its Node engine range before following an upgrade example. Check the target patch release even if the major version stays the same. See [version policy](references/versions.md).
+
 ## astro: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh astro` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/astro/tests/test_skill.py

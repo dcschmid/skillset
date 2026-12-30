@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh defold-development
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the defold-development skill. Music plays twice after a scene change. Reprod
 Use the defold-development skill. Check GLB imports for our HTML5 build. Identify compression supported by the project version and list missing verification.
 ```
 
+## What to verify
+
+Start with game.project and the affected collection. For a build failure, record the engine and Bob versions used by the failing job. See [Defold architecture](references/architecture.md).
+
 ## defold-development: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh defold-development` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/defold-development/tests/test_skill.py

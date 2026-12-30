@@ -35,9 +35,15 @@ Use the article-writing skill. Fact-check ./drafts/podman-quadlets.md: record ea
 Use the article-writing skill. Turn ./notes/replay-devlog.md into a devlog post. Keep what we decided and measured, mark the desync as unsolved, and validate the MDX build.
 ```
 
-Invoke it with `$article-writing` in Claude Code or Codex, or name the workflow in oh-my-pi.
+Invoke it with `/article-writing` in Claude Code or `$article-writing` in Codex, or name the workflow in oh-my-pi.
+
+## What to verify
+
+Before publication, trace each claim to the supplied evidence. Mark unresolved claims and keep measurements separate from estimates. See [fact-checking](references/fact-checking.md).
 
 ## article-writing: Self-test
+
+From the repository root, `tools/verify.sh article-writing` runs the skill’s local tests.
 
 ```bash
 # from the repository root

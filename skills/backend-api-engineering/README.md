@@ -36,9 +36,14 @@ Use the backend-api-engineering skill. Add pagination to the existing order list
 Use the backend-api-engineering skill. Plan an expand-and-contract migration for a new tenant ID. Check backward compatibility and show deployment steps without changing production data.
 ```
 
+## What to verify
+
+Test the same operation as the owner and as another authenticated user. Check the response and any resulting writes. See [authorization](references/authorization.md).
+
 ## backend-api-engineering: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh backend-api-engineering` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/backend-api-engineering/tests/test_skill.py

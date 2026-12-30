@@ -36,9 +36,14 @@ Use the ultimate-code-quality-refactoring skill. Simplify packages/core/pricing.
 Use the ultimate-code-quality-refactoring skill. Investigate the duplicated parsers. Check their differences first and consolidate only if existing contracts can be preserved.
 ```
 
+## What to verify
+
+Capture externally visible behavior before changing structure. Repeat the same cases afterward, including failure paths. See [behavior preservation](references/behavior-preservation.md).
+
 ## ultimate-code-quality-refactoring: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh ultimate-code-quality-refactoring` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/ultimate-code-quality-refactoring/tests/test_skill.py

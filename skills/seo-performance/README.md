@@ -2,8 +2,15 @@
 
 Audit technical SEO, metadata, structured data, and web performance. Distinguish delivered HTML from rendered DOM and lab results from field data.
 
-Run `node scripts/seo.mjs audit http://localhost:3000 --render` from a project
-with Playwright and Firefox installed. This executes site scripts and samples
+For a trusted site, start in `skills/seo-performance` and replace the project path.
+Run the audit from the project where Playwright and Firefox are installed.
+
+```bash
+seo_cli="$PWD/scripts/seo.mjs"
+cd /path/to/project && node "$seo_cli" audit http://localhost:3000 --render
+```
+
+The URL must already be reachable. This executes site scripts and samples
 the DOM at load. Verify delayed content separately. Serve directories first.
 An incomplete requested comparison exits 2.
 
@@ -41,9 +48,14 @@ Use the seo-performance skill. The home page has poor LCP. Measure under compara
 Use the seo-performance skill. Check the rendered output in the existing build directory for missing titles and conflicting metadata. Produce a report first.
 ```
 
+## What to verify
+
+Label scripted interaction measurements as lab evidence. Use CrUX or real user monitoring for field INP and report missing data explicitly. See [Core Web Vitals](references/core-web-vitals.md).
+
 ## seo-performance: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh seo-performance` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 node skills/seo-performance/tests/run.mjs

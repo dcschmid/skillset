@@ -3,6 +3,8 @@
 Plan, produce and review Defold sprites, terrain and animations. Keep the approved
 master and editable sources. Load the Fenrir profile only for that project.
 
+See [SKILL.md](SKILL.md) for the production workflow.
+
 ## Use
 
 Run `tools/install-skills.sh brimframe-pixel-art-animation-factory` from the
@@ -13,7 +15,13 @@ profile with `tools/install-skills.sh --claude private`.
 - Claude Code — `/brimframe-pixel-art-animation-factory Check the walk cycle.`
 - oh-my-pi — Ask for `brimframe-pixel-art-animation-factory` to plan a terrain pilot.
 
+## What to verify
+
+Compare the animation at gameplay scale against the approved master. Keep the visual decision separate from structural validation. See [asset quality gates](references/quality-gates.md).
+
 ## Validate
+
+From the repository root, `tools/verify.sh brimframe-pixel-art-animation-factory` runs the skill’s local tests.
 
 With Python 3 and Pillow, run from this directory. Adapt
 `templates/asset-manifest.json` beside the asset's source and frames.

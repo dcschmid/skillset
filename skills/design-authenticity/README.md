@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh design-authenticity
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the design-authenticity skill. CREATE a visual direction for a research tool
 Use the design-authenticity skill. Use GUARD mode to check the new component against our identity rules. Compare its screenshot with existing screens.
 ```
 
+## What to verify
+
+Choose a direction from the audience and product goals. Identify which decisions must respect existing brand constraints. See [design directions](references/design-directions.md).
+
 ## design-authenticity: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh design-authenticity` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/design-authenticity/tests/test_skill.py

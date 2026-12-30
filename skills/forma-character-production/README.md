@@ -3,7 +3,7 @@
 Produce a complete low-poly game driver and their vehicle from an approved reference sheet: reference analysis,
 adaptive modelling (Forma for vehicles and technical parts, direct Blender mesh modelling for faces, anatomy, hair,
 clothing and footwear, hybrids allowed), rigs, face controls, the 25 standard animations, validated GLB exports and a
-clean driver folder. Built from the approved Mika Blaze pilot of Riff Racers, which stays the quality benchmark;
+clean driver folder. Built from the approved Mika Blaze pilot of Riffcharged Racing (formerly Riff Racers), which stays the quality benchmark;
 workflow V2.0 (2026-12-05) adds what Daniel Stormforge and Tex Rivers taught.
 
 Profile: Private. Preparation: Forma CLI, Blender with the Blender MCP add-on (or background Blender), Python 3 with
@@ -29,15 +29,20 @@ Workflow V2.0 compared with V1:
 Requirements and limits: the reference sheet is the only design source; Mika is never a template. Every gate stops
 for the reviewer. The direct-mesh techniques come from the Tex Rivers corrective pass: their meshes are clean, but
 the look was not yet approved at a gate when V2.0 was written (status "Used" in the references). Scores need rendered comparison images; otherwise the result is `VISUAL_REVIEW_REQUIRED`. Defold
-runtime behaviour is not tested by this skill (see `references/export-validation.md`). At most 3 EEVEE renders in
+runtime behavior requires a separate run of `scripts/defold_runtime_test.py` or the game. At most 3 EEVEE renders in
 parallel on this machine.
 
 ## forma-character-production: Installation and examples
 
-Install from the repository root:
+Check the local `.disabled-skills` file first. If it lists this skill, the installer
+respects that opt-out. The repository tests still work without installation.
+
+For an enabled private profile, run from the repository root. The second command
+synchronizes the entire private profile for Claude Code.
 
 ```bash
 tools/install-skills.sh forma-character-production
+tools/install-skills.sh --claude private
 ```
 
 Try these prompts in the production project (the folder that holds `drivers/`):
@@ -107,9 +112,14 @@ python3 scripts/defold_runtime_test.py drivers/02-nova-pulse --bob PATH/bob.jar 
 python3 scripts/check_driver_dir.py drivers/02-nova-pulse --stage final --blender blender
 ```
 
+## What to verify
+
+Compare each export with the approved master. Check animation playback separately in the intended runtime. See [export validation](references/export-validation.md).
+
 ## forma-character-production: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh forma-character-production` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/forma-character-production/tests/test_skill.py
@@ -127,7 +137,7 @@ repository): `bake_export.py` re-exported the Mika Blaze driver GLB byte-identic
 surface-identical; `compare_signatures.py` against the Task 08 baseline IDENTICAL except the three relinked texture
 paths; `check_driver_dir.py` PASS on every item except the brief, which the pilot predates.
 
-`defold_runtime_test.py` needs Java, Defold's `bob.jar` and a display, so it is not part of the self-test. Verified on
+`defold_runtime_test.py` needs Java and Defold's `bob.jar`. Without `--engine-run`, exit 0 means `BUILD_ONLY`. Add `--engine-run` on a machine with a display to test playback. The self-test does not run this integration. Verified on
 2026-12-06 with Defold 1.14.1 (Linux, Vulkan) on the four delivered drivers (Mika, Daniel, Tex, Nia): VERDICT PASS
 each, all 42 clips, morph targets 37–40, vehicle and podium.
 

@@ -36,9 +36,14 @@ Use the ultimate-testing-qa skill. Review existing login and checkout tests. Add
 Use the ultimate-testing-qa skill. Inspect the running site for console errors and failed requests. Test navigation and forms at narrow and wide viewports.
 ```
 
+## What to verify
+
+Capture the failing case, rerun it after the fix and check surrounding behavior. Verify Vitest and coverage provider peer ranges before changing the test stack. See [fix and retest workflow](references/fix-retest.md).
+
 ## ultimate-testing-qa: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh ultimate-testing-qa` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 node skills/ultimate-testing-qa/tests/run.mjs

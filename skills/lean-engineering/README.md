@@ -36,9 +36,14 @@ Use the lean-engineering skill. Audit src/ for unnecessary abstractions. Also ex
 Use the lean-engineering skill. Simplify the configuration parser without changing behavior. Preserve the file format and public API and check existing error cases.
 ```
 
+## What to verify
+
+Before adding a dependency, identify the simplest existing facility that meets the task and document any concrete constraint that rules it out. See [engineering ladder](references/engineering-ladder.md).
+
 ## lean-engineering: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh lean-engineering` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/lean-engineering/tests/test_skill.py

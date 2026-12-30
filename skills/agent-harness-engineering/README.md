@@ -36,9 +36,14 @@ Use the agent-harness-engineering skill. Analyze trace.json for repeated identic
 Use the agent-harness-engineering skill. Compare stored benchmarks before and after the tool change. Report regressions and label the comparison as offline.
 ```
 
+## What to verify
+
+Compare the same tasks and tool permissions before and after a harness change. Report retries separately from first-attempt success. See [benchmarking](references/benchmarking.md).
+
 ## agent-harness-engineering: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh agent-harness-engineering` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/agent-harness-engineering/tests/test_skill.py

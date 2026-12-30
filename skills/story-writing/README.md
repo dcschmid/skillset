@@ -35,9 +35,15 @@ Use the story-writing skill. Check ./novel/ch03.md and ./novel/ch04.md against .
 Use the story-writing skill. Rework the dialogue between the two detectives in ./novel/ch07.md so each has a distinct voice. Keep the plot beats.
 ```
 
-Invoke it with `$story-writing` in Claude Code or Codex, or name the workflow in oh-my-pi.
+Invoke it with `/story-writing` in Claude Code or `$story-writing` in Codex, or name the workflow in oh-my-pi.
+
+## What to verify
+
+Before advancing a scene, check what each character knows, where they are and which earlier promises remain unresolved. See [continuity checks](references/continuity.md).
 
 ## story-writing: Self-test
+
+From the repository root, `tools/verify.sh story-writing` runs the skill’s local tests.
 
 ```bash
 # from the repository root

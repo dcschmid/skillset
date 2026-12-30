@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh react-nextjs
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude working
@@ -43,9 +42,14 @@ Use the react-nextjs skill. Audit cache usage in this Next.js App Router project
 Use the react-nextjs skill. Fix the form that hides server errors. Preserve existing validation and test success, invalid input, and server failure.
 ```
 
+## What to verify
+
+Check the project lockfile, runtime pin and installed Next.js documentation before applying guidance for a newer release. See [version policy](references/version-policy.md).
+
 ## react-nextjs: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh react-nextjs` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/react-nextjs/tests/test_skill.py

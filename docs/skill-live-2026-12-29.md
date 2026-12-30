@@ -138,27 +138,27 @@ A control pass means the expected text also appeared with skills disabled.
 
 ## Queries with at least one miss
 
-- [game-audio-sound-design #4](../skills/game-audio-sound-design/tests/triggers.json#L15) · add separate music, SFX and voice volume sliders and captions for accessibility to our Godot game
+- [game-audio-sound-design #4](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/game-audio-sound-design/tests/triggers.json#L15) · add separate music, SFX and voice volume sliders and captions for accessibility to our Godot game
   - Run 1 · godot
   - Run 2 · godot
-- [human-writing #4](../skills/human-writing/tests/triggers.json#L17) · rewrite this email so it is shorter and warmer but keeps the deadline and the price: 'Dear customer,…
+- [human-writing #4](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/human-writing/tests/triggers.json#L15) · rewrite this email so it is shorter and warmer but keeps the deadline and the price: 'Dear customer,…
   - Run 1 · No Skill call in the observation window
   - Run 2 · No Skill call in the observation window
-- [lean-engineering #4](../skills/lean-engineering/tests/triggers.json#L19) · before I build an ExporterPlugin interface with a registry for the orders export (we only export CSV…
+- [lean-engineering #4](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/lean-engineering/tests/triggers.json#L18) · before I build an ExporterPlugin interface with a registry for the orders export (we only export CSV…
   - Run 1 · No Skill call in the observation window
   - Run 2 · No Skill call in the observation window
-- [lowpoly-reference-to-blender #4](../skills/lowpoly-reference-to-blender/tests/triggers.json#L15) · prepare this Blender asset for Godot: apply scale, check normals and export glTF with +Y up
+- [lowpoly-reference-to-blender #4](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/lowpoly-reference-to-blender/tests/triggers.json#L15) · prepare this Blender asset for Godot: apply scale, check normals and export glTF with +Y up
   - Run 1 · game-asset-pipeline-shaders
   - Run 2 · game-asset-pipeline-shaders
-- [skill-orchestrator #4](../skills/skill-orchestrator/tests/triggers.json#L16) · check how many description characters all our skills add to the context on every turn
+- [skill-orchestrator #4](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/skill-orchestrator/tests/triggers.json#L15) · check how many description characters all our skills add to the context on every turn
   - Run 1 · No Skill call in the observation window
   - Run 2 · No Skill call in the observation window
-- [ultimate-code-review #2](../skills/ultimate-code-review/tests/triggers.json#L8) · code review the staged changes only, report findings but don't fix anything
+- [ultimate-code-review #2](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/ultimate-code-review/tests/triggers.json#L7) · code review the staged changes only, report findings but don't fix anything
   - Run 1 · No Skill call in the observation window
-- [ultimate-code-review #4](../skills/ultimate-code-review/tests/triggers.json#L17) · audit this diff for compliance with the ticket description I will paste
+- [ultimate-code-review #4](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/ultimate-code-review/tests/triggers.json#L15) · audit this diff for compliance with the ticket description I will paste
   - Run 1 · No Skill call in the observation window
   - Run 2 · No Skill call in the observation window
-- [ultimate-i18n-localization #4](../skills/ultimate-i18n-localization/tests/triggers.json#L16) · validate hreflang and canonical tags for our en, de and fr site
+- [ultimate-i18n-localization #4](https://github.com/dcschmid/skillset/blob/7fbd5cf895e795b54f32ddf5918e298ec5169d4b/skills/ultimate-i18n-localization/tests/triggers.json#L15) · validate hreflang and canonical tags for our en, de and fr site
   - Run 1 · seo-performance
   - Run 2 · seo-performance
 

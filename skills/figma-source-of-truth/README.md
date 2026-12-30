@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh figma-source-of-truth
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude working
@@ -43,9 +42,14 @@ Use the figma-source-of-truth skill. Compare our button with the supplied librar
 Use the figma-source-of-truth skill. Before implementation, check which components already have mappings. Identify missing mappings and unresolved design decisions.
 ```
 
+## What to verify
+
+Match the supplied node and variant to a production component. If two mappings disagree, record the conflicting properties and the source of each value. See [scope and decision rules](SKILL.md#scope-gate).
+
 ## figma-source-of-truth: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh figma-source-of-truth` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/figma-source-of-truth/tests/test_skill.py

@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh godot
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the godot skill. A signal is handled twice after reloading the scene. Find t
 Use the godot skill. Check this project for web export. Inspect the renderer, resources, and export configuration, and identify untested browser paths.
 ```
 
+## What to verify
+
+Identify the owning scene, node lifecycle and signal connections. Reproduce the issue in the smallest relevant scene before changing a shared autoload. See [Godot architecture](references/architecture.md).
+
 ## godot: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh godot` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/godot/tests/test_skill.py

@@ -36,9 +36,14 @@ Use the semgrep-security skill. Rerun the relevant Semgrep check after the authe
 Use the semgrep-security skill. Assess this Semgrep finding using the data flow. Explain whether it applies and briefly document a false positive if appropriate.
 ```
 
+## What to verify
+
+Record the ruleset and scan scope. Distinguish findings introduced by the change from those already present on the comparison branch. See [finding triage](references/triage.md).
+
 ## semgrep-security: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh semgrep-security` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/semgrep-security/tests/test_skill.py
@@ -55,12 +60,17 @@ contains the usage guide, host examples, and direct tool instructions.
 
 ## Run the scan directly
 
-Run from the project you are checking; adjust the path to this skill.
+Start at the skillset repository root. Set the tool path before switching to
+the target checkout. Replace the example paths and identifiers before running.
 
 ```bash
-python3 skills/semgrep-security/scripts/run_semgrep.py --config .semgrep.yml src/
-python3 skills/semgrep-security/scripts/run_semgrep.py --baseline-commit origin/main
-python3 skills/semgrep-security/scripts/run_semgrep.py --json-out /tmp/semgrep.json
+tool="$PWD/skills/semgrep-security/scripts/run_semgrep.py"
+(
+  cd /path/to/target-project || exit 1
+  python3 "$tool" --config .semgrep.yml src/
+  python3 "$tool" --baseline-commit origin/main
+  python3 "$tool" --json-out /tmp/semgrep.json
+)
 ```
 
 The first output line is the status: `PASS`, `FINDINGS`, `INCOMPLETE` or

@@ -36,9 +36,14 @@ Use the review-followup skill. Review these pasted comments. Apply valid bug fix
 Use the review-followup skill. Two reviewers propose conflicting API changes. Compare both with project requirements and explain the decision that still needs to be made.
 ```
 
+## What to verify
+
+Check the current revision and thread status before making changes. Track whether a fix was verified separately from whether the discussion was resolved. See [forge-specific workflows](references/forges.md).
+
 ## review-followup: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh review-followup` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/review-followup/tests/test_skill.py
@@ -57,10 +62,18 @@ contains the usage guide, host examples, and direct tool instructions.
 
 Needs an authenticated `gh`. Read-only: it never replies, resolves or pushes.
 
+Start at the skillset repository root. Set the tool path before switching to
+the target checkout. Replace the example paths and identifiers before running.
+Without explicit identifiers, `gh` uses the target checkout and its current branch.
+
 ```bash
-python3 skills/review-followup/scripts/review_threads.py                    # PR of this branch
-python3 skills/review-followup/scripts/review_threads.py --repo OWNER/NAME --pr 123
-python3 skills/review-followup/scripts/review_threads.py --include-resolved --json
+tool="$PWD/skills/review-followup/scripts/review_threads.py"
+(
+  cd /path/to/target-project || exit 1
+  python3 "$tool"                    # PR of this branch
+  python3 "$tool" --repo OWNER/NAME --pr 123
+  python3 "$tool" --include-resolved --json
+)
 ```
 
 Each thread shows open/resolved, current/outdated, `path:line` and every

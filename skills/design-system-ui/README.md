@@ -16,8 +16,7 @@ Install from the repository root:
 tools/install-skills.sh design-system-ui
 ```
 
-For Claude Code, also synchronize its shared skill directory with this profile.
-This command synchronizes the full profile, rather than just this skill:
+For Claude Code, synchronize the full profile in its shared skill directory.
 
 ```bash
 tools/install-skills.sh --claude private
@@ -43,9 +42,14 @@ Use the design-system-ui skill. Dark mode is broken in three components. Find to
 Use the design-system-ui skill. Create a DTCG token model from our existing palette for light and dark themes. Use a build step and document semantic tokens.
 ```
 
+## What to verify
+
+Trace one component state from the semantic token to its resolved value in each supported theme before changing a shared token. See [design tokens](references/design-tokens.md).
+
 ## design-system-ui: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh design-system-ui` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 node skills/design-system-ui/tests/run.mjs

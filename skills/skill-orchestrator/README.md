@@ -36,9 +36,14 @@ Use the skill-orchestrator skill. Which skills fit an accessible Astro website w
 Use the skill-orchestrator skill. Check human-writing and documentation-technical-writing for conflicting responsibilities. Propose focused corrections without editing files.
 ```
 
+## What to verify
+
+Check selection and execution order separately. Explicit dependencies take precedence over suggested handoffs. A generic gameplay task does not select an engine by itself. See [routing and handoffs](references/routing.md).
+
 ## skill-orchestrator: Self-test
 
-Run from the repository root:
+From the repository root, `tools/verify.sh skill-orchestrator` runs the skill’s local tests.
+The following command runs the individual test from the same directory.
 
 ```bash
 python3 skills/skill-orchestrator/tests/test_orchestrator.py
@@ -73,6 +78,17 @@ python3 scripts/skill-orchestrator scan
 
 `test --all` validates the format of supplied trigger and behavior cases. Use `eval` for live model responses.
 
+From the repository root, try the routing and maintenance checks directly.
+
+```bash
+skills/skill-orchestrator/scripts/skill-orchestrator route "Rust game frame pacing, game feel and gameplay playtest"
+skills/skill-orchestrator/scripts/skill-orchestrator test --all
+python3 tools/check_freshness.py --online
+```
+
+The route should put profiling before game feel and the playtest last.
+The freshness checker belongs to the repository and is independent of model evaluations.
+
 The launcher works without package installation and reads the actual collection
 files. Check subcommand help before use. A scan inventories files; executing
 tests and evaluating agent behavior are separate steps.
@@ -97,9 +113,7 @@ case passes only when every expected string appears in the agent's answer (for
 `claude`, the `result` field, not run metadata). A run without expectations is
 `SKIPPED`, because nothing was asserted. Results are model output and can vary
 between runs; they are not counted in the static audit score. Prompts must be
-self-contained, since the agent starts in an empty directory. In `claude -p` the
-agent is not granted permission to read files, so it cannot open a skill's
-`references/`: a case can only assert what `SKILL.md` itself states.
+self-contained, since the agent starts in an empty directory. In a run restricted to the Skill tool, reference files cannot be opened. Keep expectations for that setup in `SKILL.md` and record the tool permissions used.
 
 **Baseline control (`--baseline`, Claude CLI only).** Every case is repeated with all
 skills disabled (`--disable-slash-commands`). The extra `:control` row says
